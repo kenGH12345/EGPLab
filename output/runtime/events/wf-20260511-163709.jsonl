@@ -1,0 +1,2 @@
+{"schemaVersion":"2.0","sessionId":"wf-20260511-163709","createdAt":"2026-05-11T08:37:10.129Z"}
+{"seq":1,"ts":"2026-05-11T08:37:10.129Z","sessionId":"wf-20260511-163709","kind":"stage_started","stage":"DEVELOP","taskId":null,"attempt":null,"payload":{"stageInput":"output/execution-plan.md §5.2 T-13; output/architecture.md §12.3 Matrix 1; principles §6 C1-C8; baseline 85 tests must stay green"},"causationId":null,"correlationId":null,"snapshotHint":false,"schemaVersion":"2.0"}

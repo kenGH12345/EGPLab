@@ -1,0 +1,342 @@
+[
+  {
+    "id": "TH-1778547026399-9GCPZ",
+    "timestamp": "2026-05-12T00:50:26.399Z",
+    "mode": "sequential",
+    "projectId": "EGPLab",
+    "goal": "P1+P2 framework governance: factory uplift + ComponentMeta surgical excision (28 files, 8->0 reverse deps, 309 LOC dead code removed, 124->123 tests with -1 dead test by design)",
+    "taskCount": 1,
+    "taskTitles": [],
+    "outcome": "success",
+    "summary": "P1+P2 framework governance: factory uplift + ComponentMeta surgical excision (28 files, 8->0 reverse — completed",
+    "metrics": {
+      "durationMs": null,
+      "errorCount": 0,
+      "expRecorded": 0
+    },
+    "sessionMemory": null
+  },
+  {
+    "id": "TH-1778553989721-QM447",
+    "timestamp": "2026-05-12T02:46:29.721Z",
+    "mode": "sequential",
+    "projectId": "EGPLab",
+    "goal": "EGPLab P3-P5 governance: Provider decoupling, BaseDomain extraction, IInteractiveDomain capability",
+    "taskCount": 1,
+    "taskTitles": [],
+    "outcome": "success",
+    "summary": "EGPLab P3-P5 governance: Provider decoupling, BaseDomain extraction, IInteractiveDomain capability — completed",
+    "metrics": {
+      "durationMs": null,
+      "errorCount": 0,
+      "expRecorded": 0
+    },
+    "sessionMemory": null
+  },
+  {
+    "id": "TH-1778559040339-FPMR2",
+    "timestamp": "2026-05-12T04:10:40.339Z",
+    "mode": "sequential",
+    "projectId": "EGPLab",
+    "goal": "重新生成代码图谱后再进行专家skill生成",
+    "taskCount": 1,
+    "taskTitles": [],
+    "outcome": "success",
+    "summary": "重新生成代码图谱后再进行专家skill生成 — completed",
+    "metrics": {
+      "durationMs": null,
+      "errorCount": 0,
+      "expRecorded": 0
+    },
+    "sessionMemory": null
+  },
+  {
+    "id": "TH-1778689314150-EGMWR",
+    "timestamp": "2026-05-13T16:21:54.150Z",
+    "mode": "sequential",
+    "projectId": "EGPLab",
+    "goal": "Circuit domain render-state decoupling (CircuitRenderSnapshot)",
+    "taskCount": 1,
+    "taskTitles": [],
+    "outcome": "success",
+    "summary": "Circuit domain render-state decoupling (CircuitRenderSnapshot) — completed",
+    "metrics": {
+      "durationMs": null,
+      "errorCount": 0,
+      "expRecorded": 0
+    },
+    "sessionMemory": null
+  },
+  {
+    "id": "TH-1778897738561-61D1F",
+    "timestamp": "2026-05-16T02:15:38.561Z",
+    "mode": "sequential",
+    "projectId": "EGPLab",
+    "goal": "Phase 1 core simulation infrastructure: SimulationClock, Integrator Euler/RK4, EventQueueResource, Provider dt propagation, immutable components, circuit event queue adoption, system ordering/dt tests",
+    "taskCount": 1,
+    "taskTitles": [],
+    "outcome": "success",
+    "summary": "Phase 1 core simulation infrastructure: SimulationClock, Integrator Euler/RK4, EventQueueResource, P — completed",
+    "metrics": {
+      "durationMs": null,
+      "errorCount": 0,
+      "expRecorded": 0
+    },
+    "sessionMemory": null
+  },
+  {
+    "id": "TH-1779106904233-2V5JW",
+    "timestamp": "2026-05-18T12:21:44.233Z",
+    "mode": "sequential",
+    "projectId": "EGPLab",
+    "goal": "治理物理本质违背问题类别：T1-T8全链路落地",
+    "taskCount": 1,
+    "taskTitles": [],
+    "outcome": "success",
+    "summary": "治理物理本质违背问题类别：T1-T8全链路落地 — completed",
+    "metrics": {
+      "durationMs": null,
+      "errorCount": 0,
+      "expRecorded": 0
+    },
+    "sessionMemory": null
+  },
+  {
+    "id": "TH-1779168142480-ZNWNM",
+    "timestamp": "2026-05-19T05:22:22.480Z",
+    "mode": "sequential",
+    "projectId": "EGPLab",
+    "goal": "Phase 2: Extend domain.json schema with 4 new fields (referenceBenchmarks, phenomena, invariants, solverProfiles) + Dart model/loader/validator sync",
+    "taskCount": 1,
+    "taskTitles": [],
+    "outcome": "success",
+    "summary": "Phase 2: Extend domain.json schema with 4 new fields (referenceBenchmarks, phenomena, invariants, so — completed",
+    "metrics": {
+      "durationMs": null,
+      "errorCount": 0,
+      "expRecorded": 0
+    },
+    "sessionMemory": null
+  },
+  {
+    "id": "TH-1779168677910-4G0J0",
+    "timestamp": "2026-05-19T05:31:17.910Z",
+    "mode": "sequential",
+    "projectId": "EGPLab",
+    "goal": "Phase 2: Extend domain.json schema - 4 new fields (referenceBenchmarks, phenomena, invariants, solverProfiles) + Dart model/loader/validator sync",
+    "taskCount": 1,
+    "taskTitles": [],
+    "outcome": "success",
+    "summary": "Phase 2: Extend domain.json schema - 4 new fields (referenceBenchmarks, phenomena, invariants, solve — completed",
+    "metrics": {
+      "durationMs": null,
+      "errorCount": 0,
+      "expRecorded": 0
+    },
+    "sessionMemory": null
+  },
+  {
+    "id": "TH-1779194349160-66O2L",
+    "timestamp": "2026-05-19T12:39:09.160Z",
+    "mode": "sequential",
+    "projectId": "EGPLab",
+    "goal": "Phase 3: 接入 Reference/Phenomenon 校验 — 实验加载时检测没参考/没现象/没验收",
+    "taskCount": 1,
+    "taskTitles": [],
+    "outcome": "success",
+    "summary": "Phase 3: 接入 Reference/Phenomenon 校验 — 实验加载时检测没参考/没现象/没验收 — completed",
+    "metrics": {
+      "durationMs": null,
+      "errorCount": 0,
+      "expRecorded": 0
+    },
+    "sessionMemory": null
+  },
+  {
+    "id": "TH-1779431392437-71BEP",
+    "timestamp": "2026-05-22T06:29:52.437Z",
+    "mode": "sequential",
+    "projectId": "EGPLab",
+    "goal": "P0-2 fix: Migrate m=density*volume physics from buoyancy_canvas.dart:595 to BuoyantBodyComponent.withVolume static factory; complies with §4.5.4/§4.5.5/§6 C37; 2 files modified, 265 tests pass, zero regression",
+    "taskCount": 1,
+    "taskTitles": [],
+    "outcome": "success",
+    "summary": "P0-2 fix: Migrate m=density*volume physics from buoyancy_canvas.dart:595 to BuoyantBodyComponent.wit — completed",
+    "metrics": {
+      "durationMs": null,
+      "errorCount": 0,
+      "expRecorded": 0
+    },
+    "sessionMemory": null
+  },
+  {
+    "id": "TH-1779510385084-B1RKZ",
+    "timestamp": "2026-05-23T04:26:25.084Z",
+    "mode": "sequential",
+    "projectId": "EGPLab",
+    "goal": "引入Forge2D 作为运动，力，杠杆，浮体，碰撞，关节等物理知识的引擎",
+    "taskCount": 1,
+    "taskTitles": [],
+    "outcome": "success",
+    "summary": "引入Forge2D 作为运动，力，杠杆，浮体，碰撞，关节等物理知识的引擎 — completed",
+    "metrics": {
+      "durationMs": null,
+      "errorCount": 0,
+      "expRecorded": 0
+    },
+    "sessionMemory": null
+  },
+  {
+    "id": "TH-1779528550781-ELK44",
+    "timestamp": "2026-05-23T09:29:10.781Z",
+    "mode": "sequential",
+    "projectId": "EGPLab",
+    "goal": "P0: 创建 PhysicsEnhancedSolverRegistry 注册中心接入 Forge2DMechanicsSolver; P1: 新增 ExperimentType.mechanics 修正通用物理类型声明",
+    "taskCount": 1,
+    "taskTitles": [],
+    "outcome": "success",
+    "summary": "P0: 创建 PhysicsEnhancedSolverRegistry 注册中心接入 Forge2DMechanicsSolver; P1: 新增 ExperimentType.mechanics  — completed",
+    "metrics": {
+      "durationMs": null,
+      "errorCount": 0,
+      "expRecorded": 0
+    },
+    "sessionMemory": null
+  },
+  {
+    "id": "TH-1779631661927-IEJIC",
+    "timestamp": "2026-05-24T14:07:41.927Z",
+    "mode": "sequential",
+    "projectId": "EGPLab",
+    "goal": "使用forge2d引擎实现浮力实验",
+    "taskCount": 1,
+    "taskTitles": [],
+    "outcome": "success",
+    "summary": "使用forge2d引擎实现浮力实验 — completed",
+    "metrics": {
+      "durationMs": null,
+      "errorCount": 0,
+      "expRecorded": 0
+    },
+    "sessionMemory": null
+  },
+  {
+    "id": "TH-1779633567493-W4ZPW",
+    "timestamp": "2026-05-24T14:39:27.493Z",
+    "mode": "sequential",
+    "projectId": "EGPLab",
+    "goal": "将 Forge2D 与 ECS 的融合模式提炼为强制架构规范 §4.7，写入 architecture-principles.md，并更新 §5 准入门禁、§6 C38/C39、§7 D32/D33 检查项，确保未来所有第三方引擎接入都遵循此规范",
+    "taskCount": 1,
+    "taskTitles": [],
+    "outcome": "success",
+    "summary": "将 Forge2D 与 ECS 的融合模式提炼为强制架构规范 §4.7，写入 architecture-principles.md，并更新 §5 准入门禁、§6 C38/C39、§7 D32/D33  — completed",
+    "metrics": {
+      "durationMs": null,
+      "errorCount": 0,
+      "expRecorded": 0
+    },
+    "sessionMemory": null
+  },
+  {
+    "id": "TH-1779667658175-5O5QK",
+    "timestamp": "2026-05-25T00:07:38.175Z",
+    "mode": "sequential",
+    "projectId": "EGPLab",
+    "goal": "修复 lever_solver_registration.dart 编译错误：使用正确的 registerEnhanced API，添加缺失的 assembly.dart 导入，修复 SolverMetadata/SolverMatch 参数错误",
+    "taskCount": 1,
+    "taskTitles": [],
+    "outcome": "success",
+    "summary": "修复 lever_solver_registration.dart 编译错误：使用正确的 registerEnhanced API，添加缺失的 assembly.dart 导入，修复 SolverMe — completed",
+    "metrics": {
+      "durationMs": null,
+      "errorCount": 0,
+      "expRecorded": 0
+    },
+    "sessionMemory": null
+  },
+  {
+    "id": "TH-1779669312185-LUWFB",
+    "timestamp": "2026-05-25T00:35:12.185Z",
+    "mode": "sequential",
+    "projectId": "EGPLab",
+    "goal": "重构杠杆原理实验，使用Forge2D物理引擎",
+    "taskCount": 1,
+    "taskTitles": [],
+    "outcome": "success",
+    "summary": "重构杠杆原理实验，使用Forge2D物理引擎 — completed",
+    "metrics": {
+      "durationMs": null,
+      "errorCount": 0,
+      "expRecorded": 0
+    },
+    "sessionMemory": null
+  },
+  {
+    "id": "TH-1779669326059-WCIFS",
+    "timestamp": "2026-05-25T00:35:26.059Z",
+    "mode": "sequential",
+    "projectId": "EGPLab",
+    "goal": "重构杠杆原理实验，使用Forge2D物理引擎",
+    "taskCount": 1,
+    "taskTitles": [],
+    "outcome": "success",
+    "summary": "重构杠杆原理实验，使用Forge2D物理引擎 — completed",
+    "metrics": {
+      "durationMs": null,
+      "errorCount": 0,
+      "expRecorded": 0
+    },
+    "sessionMemory": null
+  },
+  {
+    "id": "TH-1779687866967-8AXES",
+    "timestamp": "2026-05-25T05:44:26.967Z",
+    "mode": "sequential",
+    "projectId": "EGPLab",
+    "goal": "实现优化P0-P2 (T1-T5 落地优化)",
+    "taskCount": 1,
+    "taskTitles": [],
+    "outcome": "success",
+    "summary": "实现优化P0-P2 (T1-T5 落地优化) — completed",
+    "metrics": {
+      "durationMs": null,
+      "errorCount": 0,
+      "expRecorded": 0
+    },
+    "sessionMemory": null
+  },
+  {
+    "id": "TH-1779702037136-0AO2A",
+    "timestamp": "2026-05-25T09:40:37.136Z",
+    "mode": "sequential",
+    "projectId": "EGPLab",
+    "goal": "为 PositionReconciler 添加动力学模式支持 + 为浮力实验启用 Forge2D",
+    "taskCount": 1,
+    "taskTitles": [],
+    "outcome": "success",
+    "summary": "为 PositionReconciler 添加动力学模式支持 + 为浮力实验启用 Forge2D — completed",
+    "metrics": {
+      "durationMs": null,
+      "errorCount": 0,
+      "expRecorded": 0
+    },
+    "sessionMemory": null
+  },
+  {
+    "id": "TH-1779711075336-SFU57",
+    "timestamp": "2026-05-25T12:11:15.336Z",
+    "mode": "sequential",
+    "projectId": "EGPLab",
+    "goal": "Implement PhysicsContactListener, circle shape support, fix extractResultFromWorld params",
+    "taskCount": 1,
+    "taskTitles": [],
+    "outcome": "success",
+    "summary": "Implement PhysicsContactListener, circle shape support, fix extractResultFromWorld params — completed",
+    "metrics": {
+      "durationMs": null,
+      "errorCount": 0,
+      "expRecorded": 0
+    },
+    "sessionMemory": null
+  }
+]

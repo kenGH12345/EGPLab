@@ -1,0 +1,18 @@
+kind: water
+aliases: [fluid_water]
+overrides:
+  - density
+  - gravity
+
+components:
+  - type: FluidComponent
+    props:
+      density: 1000.0
+      gravity: 9.8
+  - type: VisualComponent
+    props:
+      shape: rectangle
+      icon: water_drop
+      primaryColor: blue
+      width: 320
+      height: 200

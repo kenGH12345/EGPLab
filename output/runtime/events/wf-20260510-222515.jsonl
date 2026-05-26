@@ -1,0 +1,2 @@
+{"schemaVersion":"2.0","sessionId":"wf-20260510-222515","createdAt":"2026-05-10T14:25:15.815Z"}
+{"seq":1,"ts":"2026-05-10T14:25:15.815Z","sessionId":"wf-20260510-222515","kind":"stage_started","stage":"ANALYSE","taskId":null,"attempt":null,"payload":{"stageInput":"前序对话：用户已对方案B/B+/B-Lite评估，并询问跨学科支持，最终选择'方案B + 多学科扩展'。代码事实：lib/domains/circuit/ 已就位、AssemblySpec.domain字段已存在但未被消费、main.dart硬编码domain='circuit'。"},"causationId":null,"correlationId":null,"snapshotHint":false,"schemaVersion":"2.0"}

@@ -1,0 +1,101 @@
+{
+  "domain": "optics",
+  "expectedPhenomena": ["PH-O1", "PH-O2", "PH-O5"],
+  "referenceReview": {
+    "benchmarkIds": ["PhET Bending Light Simulation", "人教版八年级上册 §4.2 光的反射"],
+    "reviewNoteZh": "光的反射定律验证，对标 PhET 反射/折射模拟"
+  },
+  "solverProfile": {
+    "profileId": "SOLVER-O1",
+    "overrideParams": {}
+  },
+  "metadata": {
+    "title": "光的反射：单镜面",
+    "description": "光源以 30° 角发射光线，命中水平镜面后按反射定律反射；可通过 mirror 端点构造夹角验证 i = r。",
+    "difficulty": "beginner",
+    "tags": ["optics", "reflection", "starter"],
+    "objectives": {
+      "knowledge": [
+        "理解光的反射定律：反射角等于入射角（θ反射 = θ入射）",
+        "理解入射角和反射角都是相对于法线（垂直于镜面）测量的",
+        "知道镜面反射和漫反射的区别"
+      ],
+      "ability": [
+        "能通过实验验证反射角等于入射角",
+        "会根据入射光线和镜面位置画出反射光线"
+      ],
+      "literacy": [
+        "体会光路可逆的物理思想",
+        "认识反射定律在潜望镜、后视镜等中的应用"
+      ]
+    },
+    "procedure": [
+      {
+        "phase": "intro",
+        "title": "认识光的反射",
+        "description": "观察光线以30°入射角射向水平镜面后的反射路径",
+        "relatedFormulas": ["Law of Reflection"],
+        "relatedComponents": ["light_source", "mirror"],
+        "objectivesServed": ["knowledge[0]"]
+      },
+      {
+        "phase": "hypothesis",
+        "title": "猜想反射规律",
+        "description": "猜想入射角与反射角之间的数量关系",
+        "relatedFormulas": ["Law of Reflection"],
+        "relatedComponents": ["light_source", "mirror"],
+        "objectivesServed": ["knowledge[0]"]
+      },
+      {
+        "phase": "explore",
+        "title": "探究反射定律",
+        "description": "改变入射角大小，测量对应的反射角，记录数据",
+        "relatedFormulas": ["Law of Reflection"],
+        "relatedComponents": ["light_source", "mirror"],
+        "objectivesServed": ["ability[0]", "knowledge[1]"]
+      },
+      {
+        "phase": "verify",
+        "title": "验证反射定律",
+        "description": "验证多组数据均满足 θ反射 = θ入射，确认反射定律",
+        "relatedFormulas": ["Law of Reflection"],
+        "relatedComponents": ["light_source", "mirror"],
+        "objectivesServed": ["ability[0]", "ability[1]"]
+      },
+      {
+        "phase": "conclude",
+        "title": "总结与应用",
+        "description": "归纳反射定律三要素，联系潜望镜、后视镜等应用",
+        "relatedFormulas": ["Law of Reflection"],
+        "relatedComponents": ["light_source", "mirror"],
+        "objectivesServed": ["knowledge[2]", "literacy[0]", "literacy[1]"]
+      }
+    ]
+  },
+  "components": [
+    {
+      "id": "lamp",
+      "kind": "light_source",
+      "props": { "directionDeg": 35.0, "maxDistance": 600.0 },
+      "anchor": { "x": 100, "y": 100 }
+    },
+    {
+      "id": "mirror_h",
+      "kind": "mirror",
+      "props": { "x1": 50, "y1": 350, "x2": 600, "y2": 350 },
+      "anchor": { "x": 50, "y": 350 }
+    }
+  ],
+  "adaptation": {
+    "simplified": "固定光源角度，只观察反射角等于入射角的基本规律",
+    "extended": "引入曲面镜反射，增加多角度入射的定量测量，探究镜面反射与漫反射的区别",
+    "forSpecialNeeds": "提供角度预设选项，替代精确拖拽光源操作"
+  },
+  "organization": {
+    "groupSize": 2,
+    "roles": ["光源操作员", "角度测量记录员"],
+    "timeAllocation": { "intro": 5, "hypothesis": 5, "explore": 15, "verify": 10, "conclude": 5 },
+    "materials": "每组1套光学元件（光源、平面镜、量角器、光屏）、记录表"
+  },
+  "connections": []
+}

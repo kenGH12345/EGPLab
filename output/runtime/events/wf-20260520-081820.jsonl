@@ -1,0 +1,2 @@
+{"schemaVersion":"2.0","sessionId":"wf-20260520-081820","createdAt":"2026-05-20T00:18:21.091Z"}
+{"seq":1,"ts":"2026-05-20T00:18:21.091Z","sessionId":"wf-20260520-081820","kind":"stage_started","stage":"PLAN","taskId":null,"attempt":null,"payload":{"stageInput":"ARCHITECT approved: Fail-fast策略, SolverProfile.backend新增, 3校验方法改造, 加载器集成"},"causationId":null,"correlationId":null,"snapshotHint":false,"schemaVersion":"2.0"}

@@ -1,0 +1,121 @@
+{
+  "version": 1,
+  "stage": "CODE",
+  "source": {
+    "path": "output/code.diff",
+    "sourceHash": "97a4ab660e16bb9bf1cc617609fb7b5cf7f86a3a321307fc8d74c4b605124545",
+    "artifactSize": 771,
+    "updatedAt": "2026-05-22T15:39:10.236Z"
+  },
+  "scope": {
+    "session": "wf-20260522-232935",
+    "requirementFingerprint": "作为运动 关节等物理知识的引擎 引入forge2d 杠杆 浮体 碰撞"
+  },
+  "content": {
+    "summary": "# Code Changes for Forge2D Integration\r\n\r\n## Added Files\r\n- `lib/core/physics/forge2d/forge2d_shape_builder.dart`\r\n- `lib/core/physics/forge2d/forge2d_body_mapper.dart`\r\n- `lib/core/physics/forge2d/forge2d_solver.dart`\r\n- `test/core/physics/forge2d/forge2d_solver_test.dart`\r\n\r\n## Modified Files\r\n- `pubspec.yaml` (added forge2d dependency)\r\n\r\n## Summary\r\nImplemented the Forge2D integration according to the execution plan.\r\n1. `Forge2DShapeBuilder`: Parses ECS metadata into Forge2D Shape and Fixtu",
+    "outline": [],
+    "keyPoints": [],
+    "rootCause": [],
+    "decisions": [],
+    "risks": [],
+    "downstreamConsumers": [],
+    "tasks": [],
+    "acceptanceCriteria": [
+      "| Criteria | Status | Evidence |",
+      "| AC-T1.1 fixedStep <= 0 rejected | PASS | `simulation_clock_test.dart` |",
+      "| AC-T1.2 50ms at 16ms consumes 3 fixed steps | PASS | `simulation_clock_test.dart` |",
+      "| AC-T1.3 reset clears accumulator | PASS | `simulation_clock_test.dart` |",
+      "| AC-T1.4 Euler constant derivative | PASS | `integrator_test.dart` |",
+      "| AC-T1.5 RK4 more accurate than Euler | PASS | `integrator_test.dart` |",
+      "| AC-T1.6 invalid dt / length mismatch rejected | PASS | `integrator_test.dart` |",
+      "| AC-T1.7 EventQueue drain snapshot + clear | PASS | `event_queue_resource_test.dart` |",
+      "| AC-T1.8 primitives exported | PASS | `ecs_index.dart`; tests import via `ecs_index.dart` |",
+      "| AC-T2.1 `tick()` compatible default | PASS | existing provider tests still pass |",
+      "| AC-T2.2 `tick(dt:)` propagation | PASS | `experiment_provider_test.dart` fake domain recorder |",
+      "| AC-T2.3 `advanceFixedStep()` returns count | PASS | `experiment_provider_test.dart` |"
+    ],
+    "testEvidence": [
+      "### Command: targeted tests",
+      "```text",
+      "flutter test test/core/ecs/simulation_clock_test.dart test/core/ecs/integrator_test.dart test/core/ecs/event_queue_resource_test.dart test/experiment_provider_test.dart test/ecs_test.dart test/yaml_and_mutable_test.dart test/k2_lighting_state_system_test.dart test/system_dependency_test.dart",
+      "```",
+      "Final output:",
+      "00:01 +56: All tests passed!",
+      "### Command: format",
+      "dart format lib/core/ecs/simulation_clock.dart lib/core/ecs/integrator.dart lib/core/ecs/event_queue_resource.dart lib/core/ecs/ecs_index.dart lib/providers/experiment_provider.dart lib/domains/circuit/circuit_domain.dart lib/domains/circuit/ecs/circuit_ecs_components.dart lib/domains/circuit/ecs/lighting_state_component.dart lib/domains/circuit/ecs/overload_check_system.dart lib/domains/circuit/ecs/event_apply_system.dart lib/domains/circuit/ecs/lighting_state_system.dart test/core/ecs/simulation_clock_test.dart test/core/ecs/integrator_test.dart test/core/ecs/event_queue_resource_test.dart test/experiment_provider_test.dart test/ecs_test.dart test/yaml_and_mutable_test.dart test/k2_lighting_state_system_test.dart test/system_dependency_test.dart"
+    ],
+    "affectedFiles": [
+      "workspace/EGPLab/output/execution-plan.md"
+    ],
+    "filesChanged": [],
+    "stageOutputReport": {
+      "kind": "diff",
+      "artifact": "code.diff",
+      "filesChanged": [],
+      "additions": 0,
+      "deletions": 5
+    }
+  },
+  "coverage": {
+    "hasSummary": true,
+    "hasOutline": false,
+    "hasKeyPoints": false,
+    "hasRootCause": false,
+    "hasDecisions": false,
+    "hasRisks": false,
+    "hasDownstreamConsumers": false,
+    "hasTasks": false,
+    "hasAcceptanceCriteria": true,
+    "hasAffectedFiles": true,
+    "hasFilesChanged": false,
+    "hasTestEvidence": true
+  },
+  "evidenceRefs": [],
+  "relevance": {
+    "keywords": [
+      "forge2d",
+      "core",
+      "physics",
+      "dart",
+      "added",
+      "lib",
+      "tests",
+      "integration",
+      "files",
+      "ecs",
+      "code",
+      "changes",
+      "forge2d_shape_builder",
+      "forge2d_body_mapper",
+      "forge2d_solver",
+      "test",
+      "forge2d_solver_test",
+      "modified",
+      "pubspec",
+      "yaml",
+      "dependency",
+      "summary",
+      "implemented",
+      "according",
+      "execution",
+      "plan",
+      "forge2dshapebuilder",
+      "parses",
+      "metadata",
+      "into",
+      "shape",
+      "fixturedef",
+      "forge2dbodymapper",
+      "syncs",
+      "mechanicsstate",
+      "body",
+      "extracts",
+      "results",
+      "back",
+      "forge2dmechanicssolver"
+    ],
+    "files": [],
+    "modules": []
+  },
+  "generatedAt": "2026-05-22T15:39:23.164Z"
+}

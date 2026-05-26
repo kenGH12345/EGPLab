@@ -1,0 +1,24 @@
+kind: wire
+aliases: []
+overrides:
+  - resistance
+
+components:
+  - type: ResistanceComponent
+    props:
+      resistance: 0.001
+  - type: PortComponent
+    props:
+      key: a
+      direction: bidirectional
+  - type: PortComponent
+    props:
+      key: b
+      direction: bidirectional
+  - type: VisualComponent
+    props:
+      shape: rectangle
+      icon: electrical_services
+      primaryColor: grey
+      width: 48
+      height: 8

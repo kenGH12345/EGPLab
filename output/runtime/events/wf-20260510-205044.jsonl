@@ -1,0 +1,2 @@
+{"schemaVersion":"2.0","sessionId":"wf-20260510-205044","createdAt":"2026-05-10T12:50:44.665Z"}
+{"seq":1,"ts":"2026-05-10T12:50:44.664Z","sessionId":"wf-20260510-205044","kind":"stage_started","stage":"ANALYSE","taskId":null,"attempt":null,"payload":{"stageInput":"output/architecture.md, output/analysis.md, lib/domains/circuit/ecs/"},"causationId":null,"correlationId":null,"snapshotHint":false,"schemaVersion":"2.0"}

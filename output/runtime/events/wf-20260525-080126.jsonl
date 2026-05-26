@@ -1,0 +1,2 @@
+{"schemaVersion":"2.0","sessionId":"wf-20260525-080126","createdAt":"2026-05-25T00:01:26.382Z"}
+{"seq":1,"ts":"2026-05-25T00:01:26.382Z","sessionId":"wf-20260525-080126","kind":"stage_started","stage":"ARCHITECT","taskId":null,"attempt":null,"payload":{"stageInput":""},"causationId":null,"correlationId":null,"snapshotHint":false,"schemaVersion":"2.0"}

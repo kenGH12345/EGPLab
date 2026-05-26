@@ -1,0 +1,2 @@
+{"schemaVersion":"2.0","sessionId":"wf-20260518-192412","createdAt":"2026-05-18T11:24:13.086Z"}
+{"seq":1,"ts":"2026-05-18T11:24:13.086Z","sessionId":"wf-20260518-192412","kind":"stage_started","stage":"ANALYSE","taskId":null,"attempt":null,"payload":{"stageInput":""},"causationId":null,"correlationId":null,"snapshotHint":false,"schemaVersion":"2.0"}

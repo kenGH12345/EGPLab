@@ -1,0 +1,116 @@
+{
+  "domain": "lever",
+  "expectedPhenomena": ["PH-L1", "PH-L2", "PH-L3"],
+  "referenceReview": {
+    "benchmarkIds": ["PhET Balancing Act Simulation", "人教版八年级下册 §12.1 杠杆"],
+    "reviewNoteZh": "杠杆平衡条件探究，对标 PhET 杠杆平衡模拟"
+  },
+  "solverProfile": {
+    "profileId": "SOLVER-L1",
+    "overrideParams": {}
+  },
+  "metadata": {
+    "title": "杠杆原理：力矩平衡 m₁·L₁ = m₂·L₂",
+    "description": "对称等臂杠杆 + 不等砝码组合：左侧 2kg 距支点 0.3m，右侧 3kg 距支点 0.2m，力矩相等达到平衡 (2·0.3 = 3·0.2 = 0.6 kg·m)。Canvas 实时渲染左右扭矩与平衡状态。",
+    "difficulty": "intermediate",
+    "tags": ["lever", "torque", "physics", "balance"],
+    "objectives": {
+      "knowledge": [
+        "理解杠杆平衡条件：F₁·L₁ = F₂·L₂（动力×动力臂 = 阻力×阻力臂）",
+        "理解力矩的概念：力与力臂的乘积决定转动效果",
+        "能区分省力杠杆、费力杠杆和等臂杠杆"
+      ],
+      "ability": [
+        "能通过实验探究杠杆平衡条件，会记录和处理实验数据",
+        "会利用杠杆平衡条件进行简单计算"
+      ],
+      "literacy": [
+        "体会从具体到抽象的科学思维方法",
+        "认识杠杆在生活中的广泛应用（天平、撬棒、筷子等）"
+      ]
+    },
+    "procedure": [
+      {
+        "phase": "intro",
+        "title": "认识杠杆",
+        "description": "观察杠杆结构：杠杆梁、支点、砝码，理解支点、动力臂、阻力臂概念",
+        "relatedFormulas": ["Torque / Moment"],
+        "relatedComponents": ["lever_beam", "fulcrum", "weight"],
+        "objectivesServed": ["knowledge[1]"]
+      },
+      {
+        "phase": "hypothesis",
+        "title": "猜想平衡条件",
+        "description": "猜想杠杆平衡时动力×动力臂与阻力×阻力臂的关系",
+        "relatedFormulas": ["Lever equilibrium"],
+        "relatedComponents": ["weight", "lever_beam"],
+        "objectivesServed": ["knowledge[0]"]
+      },
+      {
+        "phase": "explore",
+        "title": "探究杠杆平衡",
+        "description": "调整左右砝码质量和位置，观察力矩变化与杠杆平衡状态",
+        "relatedFormulas": ["Torque / Moment", "Lever equilibrium"],
+        "relatedComponents": ["weight", "lever_beam", "fulcrum"],
+        "objectivesServed": ["ability[0]", "knowledge[0]"]
+      },
+      {
+        "phase": "verify",
+        "title": "验证平衡条件",
+        "description": "通过多组数据验证 F₁·L₁ = F₂·L₂，如 2kg×0.3m = 3kg×0.2m = 0.6 kg·m",
+        "relatedFormulas": ["Lever equilibrium"],
+        "relatedComponents": ["weight", "lever_beam"],
+        "objectivesServed": ["knowledge[0]", "ability[1]"]
+      },
+      {
+        "phase": "conclude",
+        "title": "总结与应用",
+        "description": "归纳杠杆平衡条件，分析生活中的杠杆类型（省力/费力/等臂）",
+        "relatedFormulas": ["Lever equilibrium"],
+        "relatedComponents": ["weight", "lever_beam", "fulcrum"],
+        "objectivesServed": ["knowledge[2]", "literacy[0]", "literacy[1]"]
+      }
+    ]
+  },
+  "components": [
+    {
+      "id": "main_beam",
+      "kind": "lever_beam",
+      "props": {
+        "length": 1.0,
+        "pivotX": 0.5
+      },
+      "anchor": { "x": 280, "y": 280 }
+    },
+    {
+      "id": "left_weight",
+      "kind": "weight",
+      "props": {
+        "mass": 2.0,
+        "anchorX": 0.2
+      },
+      "anchor": { "x": 220, "y": 320 }
+    },
+    {
+      "id": "right_weight",
+      "kind": "weight",
+      "props": {
+        "mass": 3.0,
+        "anchorX": 0.7
+      },
+      "anchor": { "x": 460, "y": 320 }
+    }
+  ],
+  "adaptation": {
+    "simplified": "减少砝码种类，固定砝码位置，只调整质量大小",
+    "extended": "增加不等臂杠杆探究，引入多支点位置对比，支持学生自主设计平衡方案",
+    "forSpecialNeeds": "提供预设平衡组合选项卡，降低操作精度要求"
+  },
+  "organization": {
+    "groupSize": 2,
+    "roles": ["操作员", "记录员"],
+    "timeAllocation": { "intro": 5, "hypothesis": 5, "explore": 15, "verify": 10, "conclude": 5 },
+    "materials": "每组1套杠杆装置、砝码若干、刻度尺、记录表"
+  },
+  "connections": []
+}

@@ -1,0 +1,2 @@
+{"schemaVersion":"2.0","sessionId":"wf-20260511-175000","createdAt":"2026-05-11T09:50:00.696Z"}
+{"seq":1,"ts":"2026-05-11T09:50:00.696Z","sessionId":"wf-20260511-175000","kind":"stage_started","stage":"TEST","taskId":null,"attempt":null,"payload":{"stageInput":"output/execution-plan.md, lib/domains/lever/, lib/domains/buoyancy/"},"causationId":null,"correlationId":null,"snapshotHint":false,"schemaVersion":"2.0"}

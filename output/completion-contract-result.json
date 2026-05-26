@@ -1,0 +1,235 @@
+{
+  "passed": true,
+  "source": "output/completion-contract.json",
+  "contract": {
+    "commands": {
+      "all": [
+        "flutter analyze",
+        "flutter test"
+      ],
+      "userEntry": [
+        "flutter test"
+      ],
+      "verification": [
+        "flutter analyze",
+        "flutter test",
+        "Select-String -Path lib\\domains\\circuit\\**\\*.dart -Pattern \"switchComp.isOpen =|burnout.destroyed =|burnout.actualPower =|existing.state =|existing.brightness =\""
+      ],
+      "control": []
+    },
+    "expectedArtifacts": [
+      "lib/core/ecs/simulation_clock.dart",
+      "lib/core/ecs/integrator.dart",
+      "lib/core/ecs/event_queue_resource.dart",
+      "output/code.diff",
+      "output/test-report.md"
+    ],
+    "mustNotContain": [
+      "lib/domains/circuit/**/*.dart::switchComp.isOpen =",
+      "lib/domains/circuit/**/*.dart::burnout.destroyed =",
+      "lib/domains/circuit/**/*.dart::burnout.actualPower =",
+      "lib/domains/circuit/**/*.dart::existing.state =",
+      "lib/domains/circuit/**/*.dart::existing.brightness ="
+    ],
+    "logFiles": [
+      "output/test-report.md",
+      "output/health/prod/workflow-trace.jsonl"
+    ],
+    "timeoutMs": 180000,
+    "featureAdoption": {
+      "capabilities": [
+        {
+          "capability": "SimulationClock fixed-step dt propagation",
+          "producer": "lib/core/ecs/simulation_clock.dart",
+          "consumers": [
+            "ExperimentProvider.advanceFixedStep",
+            "EcsSystemDriver.tick(dt)",
+            "fake provider dt propagation tests"
+          ],
+          "adoptionTest": "test/experiment_provider_test.dart verifies fixed-step dt reaches an EcsSystem"
+        },
+        {
+          "capability": "Integrator Euler/RK4",
+          "producer": "lib/core/ecs/integrator.dart",
+          "consumers": [
+            "test/core/ecs/integrator_test.dart",
+            "future ODE systems"
+          ],
+          "adoptionTest": "Euler and RK4 are invoked through the Integrator contract with analytic ODE expectations"
+        },
+        {
+          "capability": "EventQueueResource discrete event pipeline",
+          "producer": "lib/core/ecs/event_queue_resource.dart",
+          "consumers": [
+            "OverloadCheckSystem",
+            "EventApplySystem",
+            "CircuitDomain"
+          ],
+          "adoptionTest": "test/ecs_test.dart and test/yaml_and_mutable_test.dart verify enqueue, drain, and burnout update"
+        },
+        {
+          "capability": "Immutable runtime component replacement",
+          "producer": "SwitchComponent, BurnoutComponent, LightingStateComponent copyWith",
+          "consumers": [
+            "CircuitDomain toggle handlers",
+            "EventApplySystem",
+            "LightingStateSystem"
+          ],
+          "adoptionTest": "static mutation scan plus tests prove replacement instead of direct field mutation"
+        }
+      ]
+    },
+    "downstreamConsumers": [
+      {
+        "name": "ExperimentProvider fixed-step dt propagation",
+        "evidence": [
+          "test/experiment_provider_test.dart",
+          "lib/providers/experiment_provider.dart"
+        ]
+      },
+      {
+        "name": "Circuit overload events use EventQueueResource",
+        "evidence": [
+          "lib/domains/circuit/ecs/overload_check_system.dart",
+          "lib/domains/circuit/ecs/event_apply_system.dart",
+          "test/yaml_and_mutable_test.dart"
+        ]
+      },
+      {
+        "name": "Immutable runtime state components are consumed by circuit systems",
+        "evidence": [
+          "lib/domains/circuit/circuit_domain.dart",
+          "lib/domains/circuit/ecs/lighting_state_system.dart",
+          "test/k2_lighting_state_system_test.dart"
+        ]
+      }
+    ],
+    "semanticQuality": {
+      "mustProve": [
+        "fixed-step dt is greater than zero and reaches EcsSystem.update",
+        "Rk4Integrator is more accurate than EulerIntegrator on the selected analytic ODE",
+        "Circuit overload events are enqueued into EventQueueResource and drained by EventApplySystem",
+        "Runtime state components are replaced through copyWith and replaceComponent instead of direct field mutation"
+      ]
+    },
+    "semanticRegression": {
+      "baselineTests": {
+        "expected": "Existing Flutter tests remain green unless environment reports a pre-existing failure",
+        "verifiedBy": "flutter test"
+      },
+      "noRegressionGuards": [
+        "flutter analyze has no errors",
+        "flutter test passes",
+        "direct mutation scan finds no forbidden production code assignments"
+      ]
+    },
+    "fallbackPolicy": {
+      "perTaskFailure": "If full tests fail, identify whether failure is introduced by this workflow or pre-existing; fix introduced failures within three rounds.",
+      "rollbackProcedure": "Use IDE tool commit history for edited files; do not use git because the workspace is not a git repository.",
+      "downgradeTriggers": [
+        {
+          "condition": "EventQueueResource adoption breaks circuit overload behavior",
+          "action": "Stop and report root cause after targeted circuit tests"
+        },
+        {
+          "condition": "Provider fixed-step breaks existing no-argument tick behavior",
+          "action": "Restore tick compatibility and isolate advanceFixedStep path"
+        }
+      ]
+    },
+    "capabilityChange": true
+  },
+  "checks": [
+    {
+      "type": "command",
+      "command": "flutter test",
+      "passed": true,
+      "output": "Resolving dependencies...\nDownloading packages...\n  matcher 0.12.19 (0.12.20 available)\n  meta 1.17.0 (1.18.2 available)\n  test_api 0.7.10 (0.7.12 available)\n  vector_math 2.2.0 (2.3.0 available)\nGot dependencies!\n4 packages have newer versions incompatible with dependency constraints.\nTry `flutter pub outdated` for more information.\n00:00 +0: loading C:/workspace/EGPLab/test/canvas/buoyancy_canvas_test.dart\n00:00 +0: C:/workspace/EGPLab/test/canvas/buoyancy_canvas_test.dart: (setUpAll)\n00:00 +0: C:/workspace/EGPLab/test/canvas/buoyancy_canvas_test.dart: BuoyancyCanvas widget tests AC-T4-B1: renders InteractiveViewer\n00:00 +1: C:/workspace/EGPLab/test/canvas/buoyancy_canvas_test.dart: BuoyancyCanvas widget tests AC-T4-B1: renders InteractiveViewer\n00:00 +2: C:/workspace/EGPLab/test/canvas/buoyancy_canvas_test.dart: BuoyancyCanvas widget tests AC-T4-B1: renders InteractiveViewer\n00:00 +3: C:/workspace/EGPLab/test/canvas/buoyancy_canvas_test.dart: BuoyancyCanvas widget tests AC-T4-B1: renders InteractiveViewer\n00:00 +4: C:/workspace/EGPLab/test/canvas/buoyancy_canvas_test.dart: BuoyancyCanvas widget tests AC-T4-B1: renders InteractiveViewer\n00:00 +5: C:/workspace/EGPLab/test/canvas/buoyancy_canvas_test.dart: BuoyancyCanvas widget tests AC-T4-B1: renders InteractiveViewer\n00:00 +6: C:/workspace/EGPLab/test/canvas/buoyancy_canvas_test.dart: BuoyancyCanvas widget tests AC-T4-B1: renders InteractiveViewer\n00:00 +7: C:/workspace/EGPLab/test/canvas/buoyancy_canvas_test.dart: BuoyancyCanvas widget tests AC-T4-B1: renders InteractiveViewer\n00:00 +8: C:/workspace/EGPLab/test/canvas/buoyancy_canvas_test.dart: BuoyancyCanvas widget tests AC-T4-B1: renders InteractiveViewer\n00:00 +9: C:/workspace/EGPLab/test/canvas/buoyancy_canvas_test.dart: BuoyancyCanvas widget tests AC-T4-B1: renders InteractiveViewer\n00:00 +10: C:/workspace/EGPLab/test/canvas/buoyancy_canvas_test.dart: BuoyancyCanvas widget tests AC-T4-B1: renders InteractiveViewer\n00:00 +11: C:/workspace/EGPLab/test/canvas/b"
+    },
+    {
+      "type": "artifact",
+      "path": "lib/core/ecs/simulation_clock.dart",
+      "passed": true
+    },
+    {
+      "type": "artifact",
+      "path": "lib/core/ecs/integrator.dart",
+      "passed": true
+    },
+    {
+      "type": "artifact",
+      "path": "lib/core/ecs/event_queue_resource.dart",
+      "passed": true
+    },
+    {
+      "type": "artifact",
+      "path": "output/code.diff",
+      "passed": true
+    },
+    {
+      "type": "artifact",
+      "path": "output/test-report.md",
+      "passed": true
+    },
+    {
+      "type": "mustNotContain",
+      "pattern": "lib/domains/circuit/**/*.dart::switchComp.isOpen =",
+      "passed": true,
+      "hits": []
+    },
+    {
+      "type": "mustNotContain",
+      "pattern": "lib/domains/circuit/**/*.dart::burnout.destroyed =",
+      "passed": true,
+      "hits": []
+    },
+    {
+      "type": "mustNotContain",
+      "pattern": "lib/domains/circuit/**/*.dart::burnout.actualPower =",
+      "passed": true,
+      "hits": []
+    },
+    {
+      "type": "mustNotContain",
+      "pattern": "lib/domains/circuit/**/*.dart::existing.state =",
+      "passed": true,
+      "hits": []
+    },
+    {
+      "type": "mustNotContain",
+      "pattern": "lib/domains/circuit/**/*.dart::existing.brightness =",
+      "passed": true,
+      "hits": []
+    },
+    {
+      "type": "downstreamConsumer",
+      "name": "ExperimentProvider fixed-step dt propagation",
+      "evidence": [
+        "test/experiment_provider_test.dart",
+        "lib/providers/experiment_provider.dart"
+      ],
+      "passed": true
+    },
+    {
+      "type": "downstreamConsumer",
+      "name": "Circuit overload events use EventQueueResource",
+      "evidence": [
+        "lib/domains/circuit/ecs/overload_check_system.dart",
+        "lib/domains/circuit/ecs/event_apply_system.dart",
+        "test/yaml_and_mutable_test.dart"
+      ],
+      "passed": true
+    },
+    {
+      "type": "downstreamConsumer",
+      "name": "Immutable runtime state components are consumed by circuit systems",
+      "evidence": [
+        "lib/domains/circuit/circuit_domain.dart",
+        "lib/domains/circuit/ecs/lighting_state_system.dart",
+        "test/k2_lighting_state_system_test.dart"
+      ],
+      "passed": true
+    }
+  ],
+  "finishedAt": "2026-05-24T14:38:47.974Z"
+}

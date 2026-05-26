@@ -1,0 +1,101 @@
+{
+  "domain": "buoyancy",
+  "expectedPhenomena": ["PH-B2", "PH-B3", "PH-B4", "PH-B6"],
+  "referenceReview": {
+    "benchmarkIds": ["PhET Buoyancy Simulation", "人教版八年级下册 §10.1 浮力"],
+    "reviewNoteZh": "阿基米德原理定量验证，对标 PhET 浮力探究模式"
+  },
+  "solverProfile": {
+    "profileId": "SOLVER-B1",
+    "overrideParams": {}
+  },
+  "metadata": {
+    "title": "阿基米德原理：浮力与浮沉",
+    "description": "调节物体密度和液体密度，观察浮沉状态随参数的变化，感知参数与浮力的因果关系。",
+    "difficulty": "intermediate",
+    "tags": ["buoyancy", "archimedes", "physics", "floating"],
+    "objectives": {
+      "knowledge": [
+        "理解阿基米德原理：浮力等于物体排开液体所受的重力 F_b = ρ_液·g·V_排",
+        "理解漂浮平衡条件：浮力等于重力时物体处于平衡状态",
+        "理解浸没分数与密度比的关系 f = ρ_物体 / ρ_液体"
+      ],
+      "ability": [
+        "能通过实验验证浮力等于排开液体的重量",
+        "会计算漂浮物体的浸没分数和排开液体体积"
+      ],
+      "literacy": [
+        "体会从定性观察到定量验证的科学探究过程",
+        "认识阿基米德原理在船舶设计中的应用价值"
+      ]
+    },
+    "procedure": [
+      {
+        "phase": "intro",
+        "title": "观察浮沉现象",
+        "description": "调节物体密度，观察不同密度时物体在水中的浮沉状态",
+        "relatedFormulas": ["Archimedes Principle"],
+        "relatedComponents": ["body", "water"],
+        "objectivesServed": ["knowledge[0]"]
+      },
+      {
+        "phase": "hypothesis",
+        "title": "猜想浮力与排开液体的关系",
+        "description": "猜想浮力大小等于被物体排开的那部分液体所受的重力",
+        "relatedFormulas": ["Archimedes Principle"],
+        "relatedComponents": ["body", "water"],
+        "objectivesServed": ["knowledge[1]"]
+      },
+      {
+        "phase": "explore",
+        "title": "探究漂浮平衡",
+        "description": "观察漂浮时浮力 F浮 与重力 G 的数值，验证 F浮 ≈ G",
+        "relatedFormulas": ["Archimedes Principle", "Submersion fraction (floating)"],
+        "relatedComponents": ["body", "water"],
+        "objectivesServed": ["knowledge[1]", "ability[0]"]
+      },
+      {
+        "phase": "verify",
+        "title": "验证浸没分数公式",
+        "description": "对比不同密度时物体的浸没分数与密度比，验证 f = ρ_物体/ρ_液体",
+        "relatedFormulas": ["Submersion fraction (floating)"],
+        "relatedComponents": ["body", "water"],
+        "objectivesServed": ["knowledge[2]", "ability[1]"]
+      },
+      {
+        "phase": "conclude",
+        "title": "总结阿基米德原理",
+        "description": "归纳阿基米德原理与漂浮条件，联系船舶排水量等实际应用",
+        "relatedFormulas": ["Archimedes Principle", "Submersion fraction (floating)"],
+        "relatedComponents": ["body", "water"],
+        "objectivesServed": ["literacy[0]", "literacy[1]"]
+      }
+    ]
+  },
+  "components": [
+    {
+      "id": "water",
+      "kind": "water",
+      "props": {},
+      "anchor": { "x": 80, "y": 200 }
+    },
+    {
+      "id": "body",
+      "kind": "wood",
+      "props": {},
+      "anchor": { "x": 350, "y": 260 }
+    }
+  ],
+  "adaptation": {
+    "simplified": "固定物体密度和液体密度，只观察浮沉状态切换",
+    "extended": "增加排水量测量，引入半潜/悬浮状态的定量分析，探究密度与浮力的精确关系",
+    "forSpecialNeeds": "提供密度快捷选择按钮，替代连续滑块操作"
+  },
+  "organization": {
+    "groupSize": 2,
+    "roles": ["操作员", "数据记录员"],
+    "timeAllocation": { "intro": 5, "hypothesis": 5, "explore": 15, "verify": 10, "conclude": 5 },
+    "materials": "每组1套阿基米德装置、密度可调物体、不同密度液体、量筒、记录表"
+  },
+  "connections": []
+}

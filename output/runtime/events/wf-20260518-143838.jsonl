@@ -1,0 +1,2 @@
+{"schemaVersion":"2.0","sessionId":"wf-20260518-143838","createdAt":"2026-05-18T06:38:38.865Z"}
+{"seq":1,"ts":"2026-05-18T06:38:38.865Z","sessionId":"wf-20260518-143838","kind":"stage_started","stage":"PLAN","taskId":null,"attempt":null,"payload":{"stageInput":"ARCHITECT approved, EDD complete, 5 issues identified, 2-system pipeline retained"},"causationId":null,"correlationId":null,"snapshotHint":false,"schemaVersion":"2.0"}

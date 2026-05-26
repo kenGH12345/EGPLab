@@ -1,0 +1,31 @@
+kind: led
+aliases: []
+overrides:
+  - resistance
+  - ratedPower
+
+components:
+  - type: ResistanceComponent
+    props:
+      resistance: 50.0
+  - type: RatedPowerComponent
+    props:
+      ratedPower: 0.1
+  - type: BurnoutComponent
+    props:
+      destroyed: false
+  - type: PortComponent
+    props:
+      key: anode
+      direction: input
+  - type: PortComponent
+    props:
+      key: cathode
+      direction: output
+  - type: VisualComponent
+    props:
+      shape: circle
+      icon: highlight
+      primaryColor: red
+      width: 32
+      height: 32

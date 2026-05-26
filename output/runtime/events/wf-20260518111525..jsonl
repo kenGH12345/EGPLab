@@ -1,0 +1,2 @@
+{"schemaVersion":"2.0","sessionId":"wf-20260518111525.","createdAt":"2026-05-18T11:15:30.973Z"}
+{"seq":1,"ts":"2026-05-18T11:15:30.973Z","sessionId":"wf-20260518111525.","kind":"stage_started","stage":"ANALYSE","taskId":null,"attempt":null,"payload":{"stageInput":"architecture-principles.md §3-§4"},"causationId":null,"correlationId":null,"snapshotHint":false,"schemaVersion":"2.0"}

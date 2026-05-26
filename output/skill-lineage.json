@@ -1,0 +1,72 @@
+{
+  "project-standards": [
+    {
+      "version": "1.0.0",
+      "parentVersion": null,
+      "type": "create",
+      "timestamp": "2026-05-09T04:04:07.146Z",
+      "summary": "Initial creation: Auto-discovered project conventions, coding standards, and toolchain configuration",
+      "sourceExpId": null
+    }
+  ],
+  "workflow-orchestration": [
+    {
+      "version": "1.0.0",
+      "parentVersion": null,
+      "type": "create",
+      "timestamp": "2026-05-12T04:02:45.160Z",
+      "summary": "Initial creation: Multi-agent workflow orchestration SOP",
+      "sourceExpId": null
+    }
+  ],
+  "code-review": [
+    {
+      "version": "1.0.0",
+      "parentVersion": null,
+      "type": "create",
+      "timestamp": "2026-05-12T04:02:45.164Z",
+      "summary": "Initial creation: Code review checklist and best practices",
+      "sourceExpId": null
+    }
+  ],
+  "flutter-dev": [
+    {
+      "version": "1.0.0",
+      "parentVersion": null,
+      "type": "create",
+      "timestamp": "2026-05-12T04:02:45.166Z",
+      "summary": "Initial creation: Flutter/Dart development patterns",
+      "sourceExpId": null
+    }
+  ],
+  "EGPLab": [
+    {
+      "version": "1.0.0",
+      "parentVersion": null,
+      "type": "create",
+      "timestamp": "2026-05-12T04:02:45.168Z",
+      "summary": "Initial creation: Project-expert skill for EGPLab / library (flat). Covers 4 modules, key reusable utilities, design patterns, and common pitfalls detected from static analysis. Auto-generated from code-graph signals.",
+      "sourceExpId": null
+    }
+  ],
+  "EGPLab Skill Knowledge": [
+    {
+      "version": "1.0.0",
+      "parentVersion": null,
+      "type": "create",
+      "timestamp": "2026-05-12T04:02:45.171Z",
+      "summary": "Initial creation: Unified project knowledge skill for EGPLab — fused from 1 source(s): skill-discovery. Covers conventions, architecture patterns, and reusable components discovered through static analysis.",
+      "sourceExpId": null
+    }
+  ],
+  "experiment-design": [
+    {
+      "version": "1.0.0",
+      "parentVersion": null,
+      "type": "create",
+      "timestamp": "2026-05-13T02:14:38.000Z",
+      "summary": "Initial creation: EGPLab experiment design skill — 7-question knowledge retrieval methodology, data mapping (Q1-Q5→physics.json, Q6-Q7→experiment JSON), search strategies by domain, 3 completed examples (buoyancy/lever/circuit), pitfalls from past experiments",
+      "sourceExpId": null
+    }
+  ]
+}

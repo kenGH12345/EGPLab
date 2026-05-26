@@ -1,0 +1,18 @@
+kind: weight
+aliases: [load, mass_block]
+overrides:
+  - mass
+  - anchorX
+
+components:
+  - type: WeightComponent
+    props:
+      mass: 1.0
+      anchorX: 0.5
+  - type: VisualComponent
+    props:
+      shape: rectangle
+      icon: square
+      primaryColor: blueGrey
+      width: 32
+      height: 32

@@ -1,0 +1,3 @@
+{"schemaVersion":"2.0","sessionId":"wf-20260513-082405","createdAt":"2026-05-13T00:24:06.007Z"}
+{"seq":1,"ts":"2026-05-13T00:24:06.007Z","sessionId":"wf-20260513-082405","kind":"stage_started","stage":"ANALYSE","taskId":null,"attempt":null,"payload":{"stageInput":""},"causationId":null,"correlationId":null,"snapshotHint":false,"schemaVersion":"2.0"}
+{"seq":2,"ts":"2026-05-13T00:26:24.657Z","sessionId":"wf-20260513-082405","kind":"stage_started","stage":"ARCHITECT","taskId":null,"attempt":null,"payload":{"stageInput":""},"causationId":null,"correlationId":null,"snapshotHint":false,"schemaVersion":"2.0"}

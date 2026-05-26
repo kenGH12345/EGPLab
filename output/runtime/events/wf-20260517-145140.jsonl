@@ -1,0 +1,2 @@
+{"schemaVersion":"2.0","sessionId":"wf-20260517-145140","createdAt":"2026-05-17T06:51:40.653Z"}
+{"seq":1,"ts":"2026-05-17T06:51:40.653Z","sessionId":"wf-20260517-145140","kind":"stage_started","stage":"ANALYSE","taskId":null,"attempt":null,"payload":{"stageInput":"experiment-design.md,architecture-principles.md,lever_basic.json,physics.json"},"causationId":null,"correlationId":null,"snapshotHint":false,"schemaVersion":"2.0"}

@@ -1,0 +1,20 @@
+kind: cork
+aliases: [cork_block, soft_wood]
+overrides:
+  - mass
+  - volume
+
+components:
+  - type: BuoyantBodyComponent
+    props:
+      density: 240
+      mass: 0.24
+      volume: 0.001
+      submergence: partial
+  - type: VisualComponent
+    props:
+      shape: rectangle
+      icon: spa
+      primaryColor: deepOrange
+      width: 80
+      height: 64

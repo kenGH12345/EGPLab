@@ -1,0 +1,3 @@
+{"schemaVersion":"2.0","sessionId":"wf-20260511-154546","createdAt":"2026-05-11T07:45:46.637Z"}
+{"seq":1,"ts":"2026-05-11T07:45:46.637Z","sessionId":"wf-20260511-154546","kind":"stage_started","stage":"ANALYSE","taskId":null,"attempt":null,"payload":{"stageInput":"principles read; buoyancy domain exists; need to decide reuse vs new domain"},"causationId":null,"correlationId":null,"snapshotHint":false,"schemaVersion":"2.0"}
+{"seq":2,"ts":"2026-05-11T07:53:25.815Z","sessionId":"wf-20260511-154546","kind":"stage_completed","stage":"ANALYSE","taskId":null,"attempt":null,"payload":{"stageOutput":"output/analysis.md"},"causationId":null,"correlationId":null,"snapshotHint":false,"schemaVersion":"2.0"}

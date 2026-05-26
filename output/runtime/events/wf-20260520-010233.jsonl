@@ -1,0 +1,2 @@
+{"schemaVersion":"2.0","sessionId":"wf-20260520-010233","createdAt":"2026-05-19T17:02:34.184Z"}
+{"seq":1,"ts":"2026-05-19T17:02:34.184Z","sessionId":"wf-20260520-010233","kind":"stage_started","stage":"ARCHITECT","taskId":null,"attempt":null,"payload":{"stageInput":"ANALYSE完成: AssemblySpec扩展3字段(expectedPhenomena/referenceReview/solverProfile)已完成; KnowledgeBackedValidator需新增3类跨数据源校验(现象存在性/基准存在性/求解器能力匹配); 实验JSON已含新字段; DomainKnowledgeModel已支持phenomena/referenceBenchmarks/solverProfiles"},"causationId":null,"correlationId":null,"snapshotHint":false,"schemaVersion":"2.0"}

@@ -1,0 +1,2 @@
+{"schemaVersion":"2.0","sessionId":"wf-20260513-220249","createdAt":"2026-05-13T14:02:50.072Z"}
+{"seq":1,"ts":"2026-05-13T14:02:50.072Z","sessionId":"wf-20260513-220249","kind":"stage_started","stage":"PLAN","taskId":null,"attempt":null,"payload":{"stageInput":""},"causationId":null,"correlationId":null,"snapshotHint":false,"schemaVersion":"2.0"}

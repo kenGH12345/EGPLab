@@ -1,0 +1,2 @@
+{"schemaVersion":"2.0","sessionId":"wf-20260521-082101","createdAt":"2026-05-21T00:21:02.110Z"}
+{"seq":1,"ts":"2026-05-21T00:21:02.110Z","sessionId":"wf-20260521-082101","kind":"stage_started","stage":"ANALYSE","taskId":null,"attempt":null,"payload":{"stageInput":"检查以下6个需求的完成状态：1.创建 MechanicsSolverRegistry 类；2.在 Domain 层统一注册求解器；3.加强 MechanicsResult 的渲染快照规范；4.实现 SolverState 序列化；5.实现 SpecValidator 参数验证；6.完善彻底分离描述/渲染模式"},"causationId":null,"correlationId":null,"snapshotHint":false,"schemaVersion":"2.0"}

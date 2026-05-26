@@ -1,0 +1,26 @@
+kind: spring
+aliases: [spring_element]
+overrides:
+  - springConstant
+  - k
+  - naturalLength
+
+components:
+  - type: SpringParamsComponent
+    props:
+      k: 10.0
+      m: 1.0
+      x0: 0.1
+      v0: 0.0
+      integratorType: rk4
+  - type: VisualComponent
+    props:
+      shape: line
+      icon: linear_scale
+      primaryColor: grey
+      width: 200
+      height: 28
+  - type: PositionComponent
+    props:
+      x: 80.0
+      y: 300.0

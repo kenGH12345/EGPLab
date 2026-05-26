@@ -1,0 +1,4 @@
+{"schemaVersion":"2.0","sessionId":"wf-20260509053742.","createdAt":"2026-05-09T05:37:48.123Z"}
+{"seq":1,"ts":"2026-05-09T05:37:48.123Z","sessionId":"wf-20260509053742.","kind":"stage_started","stage":"ANALYSE","taskId":null,"attempt":null,"payload":{"stageInput":""},"causationId":null,"correlationId":null,"snapshotHint":false,"schemaVersion":"2.0"}
+{"seq":2,"ts":"2026-05-09T05:41:07.269Z","sessionId":"wf-20260509053742.","kind":"stage_completed","stage":"ANALYSE","taskId":null,"attempt":null,"payload":{"stageOutput":"output/analysis-component-atomicity.md"},"causationId":null,"correlationId":null,"snapshotHint":false,"schemaVersion":"2.0"}
+{"seq":3,"ts":"2026-05-09T05:41:42.959Z","sessionId":"wf-20260509053742.","kind":"stage_started","stage":"ARCHITECT","taskId":null,"attempt":null,"payload":{"stageInput":"output/analysis-component-atomicity.md"},"causationId":null,"correlationId":null,"snapshotHint":false,"schemaVersion":"2.0"}

@@ -1,0 +1,19 @@
+﻿Resolving dependencies...
+Downloading packages...
+  matcher 0.12.19 (0.12.20 available)
+  meta 1.17.0 (1.18.2 available)
+  test_api 0.7.10 (0.7.12 available)
+  vector_math 2.2.0 (2.3.0 available)
+Got dependencies!
+4 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+00:00 +0: loading C:/workspace/EGPLab/test/diagnostics_test.dart
+00:00 +0: T-9: ResultReporter actualPower < 30% rated 鈫?BULB_DIM
+00:00 +1: T-9: ResultReporter 30%~110% 鈫?BULB_NORMAL
+00:00 +2: T-9: ResultReporter >110% 鏈儳姣?鈫?BULB_OVERLOAD
+00:00 +3: T-9: ResultReporter destroyed 鈫?BULB_BURNT (浼樺厛绾ф渶楂?
+00:00 +4: T-10: AnomalyDetector Burnout.destroyed 鈫?OVERLOAD_BURNOUT
+00:00 +5: T-10: AnomalyDetector 澶х數娴?+ 浣庣數闃?鈫?SHORT_CIRCUIT
+00:00 +6: T-10: AnomalyDetector 鐢垫簮 + 闂悎寮€鍏?+ 鍏?0 鐢垫祦 鈫?OPEN_CIRCUIT
+00:00 +7: T-10: AnomalyDetector 鏈湪 SolveResult 涓殑鐢甸樆鍏冧欢 鈫?ISOLATED_COMPONENT
+00:00 +8: All tests passed!

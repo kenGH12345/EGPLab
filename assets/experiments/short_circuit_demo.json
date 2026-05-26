@@ -1,0 +1,104 @@
+{
+  "domain": "circuit",
+  "expectedPhenomena": ["PH-C2", "PH-C4"],
+  "referenceReview": {
+    "benchmarkIds": ["PhET Circuit Construction Kit Simulation", "人教版九年级 §15.3 串并联电路"],
+    "reviewNoteZh": "短路现象观察，对标 PhET 电路搭建模拟"
+  },
+  "solverProfile": {
+    "profileId": "SOLVER-C1",
+    "overrideParams": {}
+  },
+  "metadata": {
+    "title": "短路演示",
+    "description": "9V 电池正负极通过一段低阻导线直接相连，演示短路状态及诊断告警。",
+    "difficulty": "intermediate",
+    "tags": ["circuit", "short-circuit", "diagnostics"],
+    "objectives": {
+      "knowledge": [
+        "理解短路的定义：电流不经过用电器直接构成回路",
+        "理解短路的危害：电流急剧增大，可能烧毁电源或引发火灾",
+        "知道家庭电路中短路的常见原因及预防措施"
+      ],
+      "ability": [
+        "能识别电路中的短路状态",
+        "能根据诊断信息分析短路原因"
+      ],
+      "literacy": [
+        "树立安全用电意识，认识到短路的危险性",
+        "体会物理知识在安全保障中的价值"
+      ]
+    },
+    "procedure": [
+      {
+        "phase": "intro",
+        "title": "认识短路",
+        "description": "观察9V电池正负极通过低阻导线直接相连的电路结构",
+        "relatedFormulas": ["Ohms Law"],
+        "relatedComponents": ["battery", "wire"],
+        "objectivesServed": ["knowledge[0]"]
+      },
+      {
+        "phase": "hypothesis",
+        "title": "猜想短路后果",
+        "description": "猜想当电路中没有用电器时电流会怎样变化",
+        "relatedFormulas": ["Ohms Law"],
+        "relatedComponents": ["battery", "wire"],
+        "objectivesServed": ["knowledge[1]"]
+      },
+      {
+        "phase": "explore",
+        "title": "探究短路现象",
+        "description": "观察短路状态下的诊断告警，分析电流急剧增大的原因",
+        "relatedFormulas": ["Ohms Law"],
+        "relatedComponents": ["battery", "wire"],
+        "objectivesServed": ["knowledge[1]", "ability[0]"]
+      },
+      {
+        "phase": "verify",
+        "title": "验证短路危害",
+        "description": "通过诊断信息确认短路电流远超正常值，理解烧毁风险",
+        "relatedFormulas": ["Ohms Law"],
+        "relatedComponents": ["battery", "wire"],
+        "objectivesServed": ["knowledge[2]", "ability[1]"]
+      },
+      {
+        "phase": "conclude",
+        "title": "总结与安全意识",
+        "description": "归纳短路的定义和危害，讨论家庭防短路措施（保险丝、断路器）",
+        "relatedFormulas": ["Ohms Law"],
+        "relatedComponents": ["battery", "wire"],
+        "objectivesServed": ["literacy[0]", "literacy[1]"]
+      }
+    ]
+  },
+  "components": [
+    {
+      "id": "battery",
+      "kind": "battery",
+      "props": { "voltage": 9.0 },
+      "anchor": { "x": 100, "y": 100 }
+    },
+    {
+      "id": "wire1",
+      "kind": "wire",
+      "props": { "resistance": 0.001 },
+      "anchor": { "x": 250, "y": 100 }
+    }
+  ],
+  "adaptation": {
+    "simplified": "只用1根导线演示短路，固定电源电压，观察灯泡熄灭和导线发热",
+    "extended": "引入保险丝保护机制，增加短路前后电流对比测量，探究短路危害及保护原理",
+    "forSpecialNeeds": "提供短路动画模拟选项，避免实际操作风险"
+  },
+  "organization": {
+    "groupSize": 2,
+    "roles": ["操作员", "安全观察员"],
+    "timeAllocation": { "intro": 5, "hypothesis": 5, "explore": 10, "verify": 10, "conclude": 5 },
+    "materials": "每组1套电路元件（电池、灯泡、保险丝、导线若干）、电流表、记录表"
+  },
+  "connections": [
+    { "from": "battery/positive", "to": "wire1/a" },
+    { "from": "wire1/b", "to": "battery/negative" }
+  ]
+}

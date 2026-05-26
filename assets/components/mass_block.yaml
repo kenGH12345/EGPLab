@@ -1,0 +1,29 @@
+kind: mass_block
+aliases: [load, mass]
+overrides:
+  - mass
+  - m
+  - initialDisplacement
+  - x0
+  - initialVelocity
+  - v0
+
+components:
+  - type: SpringParamsComponent
+    props:
+      k: 10.0
+      m: 1.0
+      x0: 0.1
+      v0: 0.0
+      integratorType: rk4
+  - type: VisualComponent
+    props:
+      shape: rectangle
+      icon: crop_square
+      primaryColor: blueGrey
+      width: 48
+      height: 48
+  - type: PositionComponent
+    props:
+      x: 380.0
+      y: 300.0

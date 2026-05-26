@@ -1,0 +1,316 @@
+﻿Resolving dependencies...
+Downloading packages...
+  matcher 0.12.19 (0.12.20 available)
+  meta 1.17.0 (1.18.2 available)
+  test_api 0.7.10 (0.7.12 available)
+  vector_math 2.2.0 (2.3.0 available)
+Got dependencies!
+4 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+00:00 +0: loading C:/workspace/EGPLab/test/canvas/buoyancy_canvas_test.dart
+00:00 +0: C:/workspace/EGPLab/test/canvas/buoyancy_canvas_test.dart: (setUpAll)
+00:00 +0: C:/workspace/EGPLab/test/canvas/buoyancy_canvas_test.dart: BuoyancyCanvas widget tests AC-T4-B1: renders InteractiveViewer
+00:00 +1: C:/workspace/EGPLab/test/canvas/buoyancy_canvas_test.dart: BuoyancyCanvas widget tests AC-T4-B1: renders InteractiveViewer
+00:00 +2: C:/workspace/EGPLab/test/canvas/buoyancy_canvas_test.dart: BuoyancyCanvas widget tests AC-T4-B1: renders InteractiveViewer
+00:00 +3: C:/workspace/EGPLab/test/canvas/buoyancy_canvas_test.dart: BuoyancyCanvas widget tests AC-T4-B1: renders InteractiveViewer
+00:00 +4: C:/workspace/EGPLab/test/canvas/buoyancy_canvas_test.dart: BuoyancyCanvas widget tests AC-T4-B1: renders InteractiveViewer
+00:00 +5: C:/workspace/EGPLab/test/canvas/buoyancy_canvas_test.dart: BuoyancyCanvas widget tests AC-T4-B1: renders InteractiveViewer
+00:00 +6: C:/workspace/EGPLab/test/canvas/buoyancy_canvas_test.dart: BuoyancyCanvas widget tests AC-T4-B1: renders InteractiveViewer
+00:00 +7: C:/workspace/EGPLab/test/canvas/buoyancy_canvas_test.dart: BuoyancyCanvas widget tests AC-T4-B1: renders InteractiveViewer
+00:00 +8: C:/workspace/EGPLab/test/canvas/buoyancy_canvas_test.dart: BuoyancyCanvas widget tests AC-T4-B1: renders InteractiveViewer
+00:00 +9: C:/workspace/EGPLab/test/canvas/buoyancy_canvas_test.dart: BuoyancyCanvas widget tests AC-T4-B1: renders InteractiveViewer
+00:00 +10: C:/workspace/EGPLab/test/canvas/buoyancy_canvas_test.dart: BuoyancyCanvas widget tests AC-T4-B1: renders InteractiveViewer
+00:00 +11: C:/workspace/EGPLab/test/canvas/buoyancy_canvas_test.dart: BuoyancyCanvas widget tests AC-T4-B1: renders InteractiveViewer
+00:00 +12: C:/workspace/EGPLab/test/canvas/circuit_canvas_test.dart: CircuitCanvas widget tests AC-T4-C1: renders InteractiveViewer
+00:00 +13: C:/workspace/EGPLab/test/canvas/circuit_canvas_test.dart: CircuitCanvas widget tests AC-T4-C1: renders InteractiveViewer
+00:00 +14: C:/workspace/EGPLab/test/canvas/circuit_canvas_test.dart: CircuitCanvas widget tests AC-T4-C1: renders InteractiveViewer
+00:00 +15: C:/workspace/EGPLab/test/canvas/circuit_canvas_test.dart: CircuitCanvas widget tests AC-T4-C1: renders InteractiveViewer
+00:00 +16: C:/workspace/EGPLab/test/canvas/circuit_canvas_test.dart: CircuitCanvas widget tests AC-T4-C1: renders InteractiveViewer
+00:00 +17: C:/workspace/EGPLab/test/canvas/circuit_canvas_test.dart: CircuitCanvas widget tests AC-T4-C1: renders InteractiveViewer
+00:00 +18: C:/workspace/EGPLab/test/canvas/circuit_canvas_test.dart: CircuitCanvas widget tests AC-T4-C1: renders InteractiveViewer
+00:00 +19: C:/workspace/EGPLab/test/canvas/lever_canvas_test.dart: LeverCanvas widget tests AC-T4-L1: renders InteractiveViewer
+00:00 +20: C:/workspace/EGPLab/test/canvas/lever_canvas_test.dart: LeverCanvas widget tests AC-T4-L1: renders InteractiveViewer
+00:00 +21: C:/workspace/EGPLab/test/canvas/lever_canvas_test.dart: LeverCanvas widget tests AC-T4-L1: renders InteractiveViewer
+00:00 +22: C:/workspace/EGPLab/test/canvas/lever_canvas_test.dart: LeverCanvas widget tests AC-T4-L1: renders InteractiveViewer
+00:00 +23: C:/workspace/EGPLab/test/canvas/lever_canvas_test.dart: LeverCanvas widget tests AC-T4-L1: renders InteractiveViewer
+00:00 +24: C:/workspace/EGPLab/test/canvas/lever_canvas_test.dart: LeverCanvas widget tests AC-T4-L1: renders InteractiveViewer
+00:00 +25: C:/workspace/EGPLab/test/canvas/lever_canvas_test.dart: LeverCanvas widget tests AC-T4-L1: renders InteractiveViewer
+00:00 +26: C:/workspace/EGPLab/test/canvas/lever_canvas_test.dart: LeverCanvas widget tests AC-T4-L1: renders InteractiveViewer
+00:00 +27: C:/workspace/EGPLab/test/canvas/lever_canvas_test.dart: LeverCanvas widget tests AC-T4-L1: renders InteractiveViewer
+00:00 +28: C:/workspace/EGPLab/test/canvas/lever_canvas_test.dart: LeverCanvas widget tests AC-T4-L1: renders InteractiveViewer
+00:00 +29: C:/workspace/EGPLab/test/canvas/lever_canvas_test.dart: LeverCanvas widget tests AC-T4-L1: renders InteractiveViewer
+00:00 +30: C:/workspace/EGPLab/test/canvas/lever_canvas_test.dart: LeverCanvas widget tests AC-T4-L1: renders InteractiveViewer
+00:00 +31: C:/workspace/EGPLab/test/canvas/lever_canvas_test.dart: LeverCanvas widget tests AC-T4-L1: renders InteractiveViewer
+00:00 +32: C:/workspace/EGPLab/test/canvas/lever_canvas_test.dart: LeverCanvas widget tests AC-T4-L1: renders InteractiveViewer
+00:00 +33: C:/workspace/EGPLab/test/canvas/lever_canvas_test.dart: LeverCanvas widget tests AC-T4-L1: renders InteractiveViewer
+Shell: Failed to init NativeSymbolResolver (SymInitialize 3221225476)
+00:00 +34: C:/workspace/EGPLab/test/canvas/optics_canvas_test.dart: OpticsCanvas widget tests AC-T4-O1: renders InteractiveViewer
+00:00 +35: C:/workspace/EGPLab/test/canvas/optics_canvas_test.dart: OpticsCanvas widget tests AC-T4-O1: renders InteractiveViewer
+00:00 +36: C:/workspace/EGPLab/test/canvas/optics_canvas_test.dart: OpticsCanvas widget tests AC-T4-O1: renders InteractiveViewer
+00:00 +37: C:/workspace/EGPLab/test/canvas/lever_canvas_test.dart: LeverCanvas widget tests AC-T4-L2: beam entity renders after assembly
+00:00 +38: C:/workspace/EGPLab/test/canvas/optics_canvas_test.dart: OpticsCanvas widget tests AC-T4-O2: light source entity renders after assembly
+00:01 +39: C:/workspace/EGPLab/test/canvas/optics_canvas_test.dart: OpticsCanvas widget tests AC-T4-O2: light source entity renders after assembly
+00:01 +40: C:/workspace/EGPLab/test/core/ecs/event_queue_resource_test.dart: EventQueueResource enqueue and drain preserve order and clear the queue
+00:01 +41: C:/workspace/EGPLab/test/canvas/optics_canvas_test.dart: OpticsCanvas widget tests AC-T4-O3: mirror entity renders after assembly
+00:01 +42: C:/workspace/EGPLab/test/canvas/optics_canvas_test.dart: OpticsCanvas widget tests AC-T4-O3: mirror entity renders after assembly
+00:01 +43: C:/workspace/EGPLab/test/canvas/optics_canvas_test.dart: (tearDownAll)
+00:01 +43: C:/workspace/EGPLab/test/core/ecs/integrator_test.dart: Integrator EulerIntegrator advances constant derivative
+00:01 +44: C:/workspace/EGPLab/test/core/ecs/integrator_test.dart: Integrator Rk4Integrator is more accurate than Euler on exponential growth
+00:01 +45: C:/workspace/EGPLab/test/core/ecs/integrator_test.dart: Integrator empty state is valid and returns empty state
+00:01 +46: C:/workspace/EGPLab/test/core/ecs/integrator_test.dart: Integrator rejects invalid dt values
+00:01 +47: C:/workspace/EGPLab/test/core/ecs/integrator_test.dart: Integrator rejects derivative length mismatch
+00:01 +48: C:/workspace/EGPLab/test/core/ecs/simulation_clock_test.dart: SimulationClock rejects non-positive fixed step
+00:01 +49: C:/workspace/EGPLab/test/core/ecs/simulation_clock_test.dart: SimulationClock consumes deterministic fixed steps and keeps remainder
+00:01 +50: C:/workspace/EGPLab/test/core/ecs/simulation_clock_test.dart: SimulationClock reset clears accumulator
+00:01 +51: C:/workspace/EGPLab/test/core/ecs/simulation_clock_test.dart: SimulationClock rejects negative elapsed duration
+00:01 +52: C:/workspace/EGPLab/test/core/interactive/gesture_router_test.dart: GestureRouter lifecycle emits hoverExit when hover target changes
+00:01 +53: C:/workspace/EGPLab/test/core/interactive/gesture_router_test.dart: GestureRouter lifecycle clearHover emits hoverExit for current target
+00:01 +54: C:/workspace/EGPLab/test/core/interactive/gesture_router_test.dart: GestureRouter lifecycle routeToElement emits drag update with delta
+00:01 +55: C:/workspace/EGPLab/test/core/mechanics/buoyancy_solver_adapter_test.dart: BuoyancyMechanicsSolver Integration Tests AC15-1: solve() returns non-null MechanicsResult
+00:01 +56: C:/workspace/EGPLab/test/core/mechanics/buoyancy_solver_adapter_test.dart: BuoyancyMechanicsSolver Integration Tests AC15-2: MechanicsResult.newStates contains correct state updates
+00:01 +56 -1: C:/workspace/EGPLab/test/core/mechanics/buoyancy_solver_adapter_test.dart: BuoyancyMechanicsSolver Integration Tests AC15-2: MechanicsResult.newStates contains correct state updates [E]
+  Expected: true
+    Actual: <false>
+  
+  package:matcher                                             expect
+  package:flutter_test/src/widget_tester.dart 473:18          expect
+  test\core\mechanics\buoyancy_solver_adapter_test.dart 60:9  main.<fn>.<fn>
+  
+00:01 +56 -1: C:/workspace/EGPLab/test/core/mechanics/buoyancy_solver_adapter_test.dart: BuoyancyMechanicsSolver Integration Tests AC15-3: MechanicsResult.forceAnalysis contains force breakdown
+00:01 +57 -1: C:/workspace/EGPLab/test/core/mechanics/buoyancy_solver_adapter_test.dart: BuoyancyMechanicsSolver Integration Tests AC15-4: reset() correctly resets state
+00:01 +57 -2: C:/workspace/EGPLab/test/core/mechanics/buoyancy_solver_adapter_test.dart: BuoyancyMechanicsSolver Integration Tests AC15-4: reset() correctly resets state [E]
+  Expected: <1>
+    Actual: <0>
+  
+  package:matcher                                             expect
+  package:flutter_test/src/widget_tester.dart 473:18          expect
+  test\core\mechanics\buoyancy_solver_adapter_test.dart 93:7  main.<fn>.<fn>
+  
+00:01 +57 -2: C:/workspace/EGPLab/test/core/mechanics/lever_solver_adapter_test.dart: LeverMechanicsSolver Integration Tests AC16-1: solve() returns non-null MechanicsResult
+00:01 +58 -2: C:/workspace/EGPLab/test/core/mechanics/lever_solver_adapter_test.dart: LeverMechanicsSolver Integration Tests AC16-1: solve() returns non-null MechanicsResult
+00:01 +59 -2: C:/workspace/EGPLab/test/core/mechanics/lever_solver_adapter_test.dart: LeverMechanicsSolver Integration Tests AC16-2: isEquilibrium correctly reflects lever balance
+00:01 +60 -2: C:/workspace/EGPLab/test/core/mechanics/lever_solver_adapter_test.dart: LeverMechanicsSolver Integration Tests AC16-2b: unbalanced lever returns isEquilibrium=false
+00:01 +60 -3: C:/workspace/EGPLab/test/core/mechanics/lever_solver_adapter_test.dart: LeverMechanicsSolver Integration Tests AC16-2b: unbalanced lever returns isEquilibrium=false [E]
+  Expected: false
+    Actual: <true>
+  
+  package:matcher                                          expect
+  package:flutter_test/src/widget_tester.dart 473:18       expect
+  test\core\mechanics\lever_solver_adapter_test.dart 69:7  main.<fn>.<fn>
+  
+00:01 +60 -3: C:/workspace/EGPLab/test/core/mechanics/lever_solver_adapter_test.dart: LeverMechanicsSolver Integration Tests AC16-3: forceAnalysis contains torque calculation
+00:01 +61 -3: C:/workspace/EGPLab/test/core/mechanics/lever_solver_adapter_test.dart: LeverMechanicsSolver Integration Tests Solver metadata is correct
+00:01 +62 -3: C:/workspace/EGPLab/test/diagnostics_test.dart: T-9: ResultReporter actualPower < 30% rated 鈫?BULB_DIM
+00:01 +63 -3: C:/workspace/EGPLab/test/diagnostics_test.dart: T-9: ResultReporter 30%~110% 鈫?BULB_NORMAL
+00:01 +64 -3: C:/workspace/EGPLab/test/diagnostics_test.dart: T-9: ResultReporter >110% 鏈儳姣?鈫?BULB_OVERLOAD
+00:01 +65 -3: C:/workspace/EGPLab/test/diagnostics_test.dart: T-9: ResultReporter destroyed 鈫?BULB_BURNT (浼樺厛绾ф渶楂?
+00:01 +66 -3: C:/workspace/EGPLab/test/diagnostics_test.dart: T-10: AnomalyDetector Burnout.destroyed 鈫?OVERLOAD_BURNOUT
+00:01 +67 -3: C:/workspace/EGPLab/test/diagnostics_test.dart: T-10: AnomalyDetector 澶х數娴?+ 浣庣數闃?鈫?SHORT_CIRCUIT
+00:01 +68 -3: C:/workspace/EGPLab/test/diagnostics_test.dart: T-10: AnomalyDetector 鐢垫簮 + 闂悎寮€鍏?+ 鍏?0 鐢垫祦 鈫?OPEN_CIRCUIT
+00:01 +69 -3: C:/workspace/EGPLab/test/diagnostics_test.dart: T-10: AnomalyDetector 鏈湪 SolveResult 涓殑鐢甸樆鍏冧欢 鈫?ISOLATED_COMPONENT
+00:01 +70 -3: C:/workspace/EGPLab/test/domains/circuit/interactive_domain_test.dart: CircuitDomain interactive capability rejects unknown action and missing switch targets
+00:01 +71 -3: C:/workspace/EGPLab/test/domains/circuit/interactive_domain_test.dart: CircuitDomain interactive capability toggles SwitchComponent for a valid target
+00:01 +72 -3: C:/workspace/EGPLab/test/domains/circuit/interactive_domain_test.dart: CircuitDomain interactive capability returns empty snapshot when no solve result exists
+00:01 +73 -3: C:/workspace/EGPLab/test/domains/circuit/interactive_domain_test.dart: CircuitDomain interactive capability returns node voltages and per-component values from solve result
+Shell: Failed to init NativeSymbolResolver (SymInitialize 3221225476)
+00:01 +74 -3: C:/workspace/EGPLab/test/domains/circuit/interactive_protocol_test.dart: CircuitRenderSnapshot InteractiveElementProtocol discovers switch as controlHandle with tap gesture
+00:01 +75 -3: C:/workspace/EGPLab/test/domains/circuit/interactive_protocol_test.dart: CircuitRenderSnapshot InteractiveElementProtocol discovers battery and bulb as physicalBody
+00:01 +76 -3: C:/workspace/EGPLab/test/domains/circuit/interactive_protocol_test.dart: CircuitDomain InteractionHandlerCapable toggle handler flips SwitchComponent.isOpen
+00:01 +77 -3: C:/workspace/EGPLab/test/domains/circuit/interactive_protocol_test.dart: CircuitDomain InteractionHandlerCapable toggle handler returns false when entityId is missing
+00:01 +78 -3: C:/workspace/EGPLab/test/domains/interactive_render_snapshot_test.dart: Interactive render snapshots buoyancy body hitBox is centered on rendered widget bounds
+00:01 +79 -3: C:/workspace/EGPLab/test/domains/interactive_render_snapshot_test.dart: Interactive render snapshots lever elements use system render reports instead of physical meter coordinates
+00:01 +80 -3: C:/workspace/EGPLab/test/domains/interactive_render_snapshot_test.dart: Interactive render snapshots optics exposes refractive surfaces as stable interactive reference lines
+00:01 +81 -3: C:/workspace/EGPLab/test/domains/interactive_render_snapshot_test.dart: Interactive render snapshots optics line fallback id remains deterministic without entityId
+00:02 +82 -3: C:/workspace/EGPLab/test/ecs_test.dart: (setUpAll)
+00:02 +82 -3: C:/workspace/EGPLab/test/ecs_test.dart: ECS 鏍稿績鍔熻兘 T-1: battery 瀹炰綋鍖呭惈 VoltageSource + Resistance + 2xPort
+00:02 +83 -3: C:/workspace/EGPLab/test/ecs_test.dart: ECS 鏍稿績鍔熻兘 T-2: bulb 瀹炰綋鍖呭惈 Resistance + RatedPower + Burnout
+00:02 +84 -3: C:/workspace/EGPLab/test/ecs_test.dart: ECS 鏍稿績鍔熻兘 T-3: position + switch component corresponds to ECS components
+00:02 +85 -3: C:/workspace/EGPLab/test/ecs_test.dart: ECS 鏍稿績鍔熻兘 T-4: query2 杩斿洖鍚屾椂鍚?Resistance 鍜?Burnout 鐨勫疄浣?00:02 +86 -3: C:/workspace/EGPLab/test/ecs_test.dart: ECS 鏍稿績鍔熻兘 T-5: query2 绛涢€?Burnout + RatedPower 瀹炰綋
+00:02 +87 -3: C:/workspace/EGPLab/test/ecs_test.dart: ECS 鏍稿績鍔熻兘 T-6: switch open 鏃?StampSystem 璺宠繃璇ョ數闃?stamp锛堣涓哄紑璺級
+00:02 +88 -3: C:/workspace/EGPLab/test/ecs_test.dart: ECS 鏍稿績鍔熻兘 T-8: OverloadCheckSystem 鐢熸垚鐑ф瘉浜嬩欢骞跺啓鍏?EventQueueResource
+00:02 +89 -3: C:/workspace/EGPLab/test/ecs_test.dart: (tearDownAll)
+00:02 +89 -3: C:/workspace/EGPLab/test/experiment_library_test.dart: T-7: SpecMetadata toJson 鐪佺暐 null 瀛楁
+00:02 +90 -3: C:/workspace/EGPLab/test/experiment_library_test.dart: T-7: SpecMetadata fromJson 澶勭悊绌哄瓧娈?00:02 +91 -3: C:/workspace/EGPLab/test/experiment_library_test.dart: T-7: SpecMetadata AssemblySpec 涓嶅惈 metadata 瀛楁鏃朵粛鑳?fromJson锛堝悜鍚庡吋瀹癸級
+00:02 +92 -3: C:/workspace/EGPLab/test/experiment_library_test.dart: T-7: SpecMetadata AssemblySpec 鍚?metadata 鏃?fromJson 瑙ｆ瀽姝ｇ‘
+00:02 +93 -3: C:/workspace/EGPLab/test/experiment_library_test.dart: T-7: SpecMetadata toJson 鍚?metadata 鏃惰緭鍑?metadata 瀛楁
+00:02 +94 -3: C:/workspace/EGPLab/test/experiment_library_test.dart: T-8: ExperimentLibraryLoader.parseFromJsonString 姝ｅ父 JSON 鈫?AssemblySpec
+00:02 +95 -3: C:/workspace/EGPLab/test/experiment_library_test.dart: T-8: ExperimentLibraryLoader.parseFromJsonString 鎹熷潖 JSON 鈫?鎶?FormatException 鐢辫皟鐢ㄦ柟鎹曡幏
+00:02 +96 -3: C:/workspace/EGPLab/test/experiment_library_test.dart: T-8: ExperimentLibraryLoader.parseFromJsonString 鏍硅妭鐐归潪 Map 鈫?FormatException
+00:02 +97 -3: C:/workspace/EGPLab/test/experiment_provider_test.dart: (setUpAll)
+00:02 +97 -3: C:/workspace/EGPLab/test/experiment_provider_test.dart: valid spec 鈫?瑁呴厤鎴愬姛锛宧asWorld + diagnostics 闈炵┖
+00:02 +98 -3: C:/workspace/EGPLab/test/experiment_provider_test.dart: 鏈敞鍐?domain 鈫?ValidationError.unknownDomain锛屼笉宕╂簝
+00:02 +99 -3: C:/workspace/EGPLab/test/experiment_provider_test.dart: invalid spec (unknown kind) 鈫?ValidationError 鑱氬悎锛屼笉杩涘叆瑁呴厤
+00:02 +100 -3: C:/workspace/EGPLab/test/experiment_provider_test.dart: toggleSwitch wrapper dispatches through interactive domain capability
+00:02 +101 -3: C:/workspace/EGPLab/test/experiment_provider_test.dart: tick(dt) propagates dt to active domain systems
+00:02 +102 -3: C:/workspace/EGPLab/test/experiment_provider_test.dart: advanceFixedStep runs one tick per consumed fixed step
+00:02 +103 -3: C:/workspace/EGPLab/test/k1_port_offset_test.dart: K-1 绔彛鍋忕Щ瑙勫垯 battery: positive 绔彛鍦?X 璐熶晶锛宯egative 绔彛鍦?X 姝ｄ晶
+00:02 +104 -3: C:/workspace/EGPLab/test/k1_port_offset_test.dart: K-1 绔彛鍋忕Щ瑙勫垯 battery: positive 绔彛鍦?X 璐熶晶锛宯egative 绔彛鍦?X 姝ｄ晶
+00:02 +104 -3: C:/workspace/EGPLab/test/experiment_provider_test.dart: initialize() 鍔犺浇 0 璧勪骇鏃?library 涓虹┖浣嗕笉宕╂簝
+[ExperimentLibrary] AssetManifest.loadFromAssetBundle failed: Binding has not yet been initialized.
+The "instance" getter on the ServicesBinding binding mixin is only available once that binding has been initialized.
+Typically, this is done by calling "WidgetsFlutterBinding.ensureInitialized()" or "runApp()" (the latter calls the former). Typically this call is done in the "void main()" method. The "ensureInitialized" method is idempotent; calling it multiple times is not harmful. After calling that method, the "instance" getter will return the binding.
+In a test, one can call "TestWidgetsFlutterBinding.ensureInitialized()" as the first line in the test's "main()" method to initialize the binding.
+If ServicesBinding is a custom binding mixin, there must also be a custom binding class, like WidgetsFlutterBinding, but that mixes in the selected binding, and that is the class that must be constructed before using the "instance" getter.
+00:02 +105 -3: C:/workspace/EGPLab/test/k1_port_offset_test.dart: K-1 绔彛鍋忕Щ瑙勫垯 battery: positive 绔彛鍦?X 璐熶晶锛宯egative 绔彛鍦?X 姝ｄ晶
+00:02 +106 -3: C:/workspace/EGPLab/test/experiment_provider_test.dart: view runtime setters update conceptual aid visibility and transition duration
+00:02 +107 -3: C:/workspace/EGPLab/test/k1_port_offset_test.dart: K-1 绔彛鍋忕Щ瑙勫垯 骞惰仈锛氫袱涓伅娉″叡浜悓涓€瀵圭數姹犵鍙ｏ紝杩炵嚎璧风偣涓嶅叏閮ㄩ噸鍚?00:02 +108 -3: C:/workspace/EGPLab/test/k1_port_offset_test.dart: K-1 绔彛鍋忕Щ瑙勫垯 骞惰仈锛氫袱涓伅娉″叡浜悓涓€瀵圭數姹犵鍙ｏ紝杩炵嚎璧风偣涓嶅叏閮ㄩ噸鍚?00:02 +109 -3: C:/workspace/EGPLab/test/experiment_provider_test.dart: setMotionTraceEnabled toggles motion trace overlay
+00:02 +110 -3: C:/workspace/EGPLab/test/k1_port_offset_test.dart: K-1 绔彛鍋忕Щ瑙勫垯 鏈煡绔彛閿€€鍖栦负鍏冧欢涓績锛堝悜鍚庡吋瀹癸級
+00:02 +111 -3: C:/workspace/EGPLab/test/experiment_provider_test.dart: toggleAidVisibility flips from true鈫抐alse鈫抰rue
+00:02 +112 -3: C:/workspace/EGPLab/test/experiment_provider_test.dart: physics library entries load into worlds instead of failing silently
+00:02 +113 -3: C:/workspace/EGPLab/test/experiment_provider_test.dart: (tearDownAll)
+00:02 +113 -3: C:/workspace/EGPLab/test/k2_lighting_state_system_test.dart: (setUpAll)
+00:02 +113 -3: C:/workspace/EGPLab/test/k2_lighting_state_system_test.dart: K-2 LightingStateSystem AC-K-2-1: power < rated 鈫?state = normal
+00:02 +114 -3: C:/workspace/EGPLab/test/k2_lighting_state_system_test.dart: K-2 LightingStateSystem AC-K-2-2: power > rated 鈫?state = overload, brightness > normal max
+00:02 +115 -3: C:/workspace/EGPLab/test/k2_lighting_state_system_test.dart: K-2 LightingStateSystem AC-K-2-3: BurnoutComponent.destroyed = true 鈫?state = destroyed
+00:02 +116 -3: C:/workspace/EGPLab/test/k2_lighting_state_system_test.dart: K-2 LightingStateSystem AC-K-2-4a: SolveResult 涓嶅瓨鍦?鈫?state = off
+00:02 +117 -3: C:/workspace/EGPLab/test/k2_lighting_state_system_test.dart: K-2 LightingStateSystem AC-K-2-4b: 鐢垫祦 鈮?0 鈫?state = off
+00:02 +118 -3: C:/workspace/EGPLab/test/k2_lighting_state_system_test.dart: K-2 LightingStateSystem AC-K-2-5: CircuitDomain.setupSystems 娉ㄥ唽 7 涓?system 鍚?LightingStateSystem
+00:02 +119 -3: C:/workspace/EGPLab/test/k2_lighting_state_system_test.dart: K-2 LightingStateSystem 澶?tick 鐘舵€佹洿鏂帮細normal 鈫?overload 鈫?destroyed 渚濇鍒囨崲
+00:02 +120 -3: C:/workspace/EGPLab/test/k2_lighting_state_system_test.dart: K-2 LightingStateSystem 闈炵數璺厓浠讹紙鏃?RatedPower锛変笉鍐?LightingStateComponent
+00:02 +121 -3: C:/workspace/EGPLab/test/k2_lighting_state_system_test.dart: (tearDownAll)
+00:02 +121 -3: C:/workspace/EGPLab/test/k4_lighting_e2e_test.dart: (setUpAll)
+00:02 +121 -3: C:/workspace/EGPLab/test/k4_lighting_e2e_test.dart: K-4 e2e: with_overload.json 鈫?鐏场杩涘叆 overload 鈫?destroyed
+00:02 +122 -3: C:/workspace/EGPLab/test/k4_lighting_e2e_test.dart: K-4 e2e: parallel_bulbs.json 鈫?涓や釜鐏场閮芥槸 normal 鎬侊紙棰濆畾鍖归厤锛?00:02 +123 -3: C:/workspace/EGPLab/test/k4_lighting_e2e_test.dart: (tearDownAll)
+00:02 +123 -3: C:/workspace/EGPLab/test/k6_icon_registry_drift_test.dart: K-6 _resolveIcon 闃叉紓绉?AC-K-6-1+3: 鎵€鏈?yaml icon 瀛楁閮藉懡涓樉寮忔槧灏勶紙< 200ms锛?00:02 +124 -3: C:/workspace/EGPLab/test/k6_icon_registry_drift_test.dart: K-6 _resolveIcon 闃叉紓绉?AC-K-6-1 瀛愰泦: 宸茬煡 yaml icon 鏄惧紡鏍￠獙锛堥槻姝?yaml 瑙ｆ瀽璺宠繃鐨勫洖褰掞級
+00:02 +125 -3: C:/workspace/EGPLab/test/k6_icon_registry_drift_test.dart: K-6 _resolveIcon 闃叉紓绉?AC-K-6-2: question_mark 瀹堝崼璇箟锛堟湭鐭?icon 鍚嶈繑鍥?question_mark锛?00:02 +126 -3: C:/workspace/EGPLab/test/k6_icon_registry_drift_test.dart: K-6 _resolveIcon 闃叉紓绉?battery_full 宸叉槧灏勫埌 battery_charging_full锛圵indows 娓叉煋绋冲畾锛?00:02 +127 -3: C:/workspace/EGPLab/test/phase3_validator_test.dart: (setUpAll)
+00:02 +127 -3: C:/workspace/EGPLab/test/phase3_validator_test.dart: Scenario 1 鈥?bad phenomenon ID 鈫?phenomenonNotFound
+00:02 +128 -3: C:/workspace/EGPLab/test/phase3_validator_test.dart: Scenario 2 鈥?bad benchmark ID 鈫?benchmarkNotFound
+00:02 +129 -3: C:/workspace/EGPLab/test/phase3_validator_test.dart: Scenario 3 鈥?bad solver profile ID 鈫?solverCapabilityMismatch
+00:02 +130 -3: C:/workspace/EGPLab/test/phase3_validator_test.dart: Scenario 4 鈥?all correct IDs 鈫?isValid == true
+00:02 +131 -3: C:/workspace/EGPLab/test/phase3_validator_test.dart: Scenario 5 鈥?legacy spec (no Phase3 fields) 鈫?isValid == true
+00:02 +132 -3: C:/workspace/EGPLab/test/phase3_validator_test.dart: Oscillator anti-patterns (setUpAll)
+00:02 +132 -3: C:/workspace/EGPLab/test/phase3_validator_test.dart: Oscillator anti-patterns Scenario 6 鈥?Anti-S1: F = kx without minus sign 鈫?incorrectFormulaSymbol
+00:02 +133 -3: C:/workspace/EGPLab/test/phase3_validator_test.dart: Oscillator anti-patterns Scenario 7 鈥?Anti-S2: a = -(m/k)*x inverted ratio 鈫?incorrectFormulaSymbol
+00:02 +134 -3: C:/workspace/EGPLab/test/phase3_validator_test.dart: Oscillator anti-patterns Scenario 8 鈥?Anti-S3: period depends on amplitude 鈫?commonSenseViolation
+00:02 +135 -3: C:/workspace/EGPLab/test/phase3_validator_test.dart: Oscillator anti-patterns Scenario 9 鈥?Anti-S4: energy drift 鈫?commonSenseViolation
+00:02 +136 -3: C:/workspace/EGPLab/test/phase3_validator_test.dart: Oscillator anti-patterns (tearDownAll)
+00:02 +136 -3: C:/workspace/EGPLab/test/phase3_validator_test.dart: Oscillator gates (setUpAll)
+00:02 +136 -3: C:/workspace/EGPLab/test/phase3_validator_test.dart: Oscillator gates Scenario 10 鈥?CS-S1: k <= 0 鈫?commonSenseViolation
+00:02 +137 -3: C:/workspace/EGPLab/test/phase3_validator_test.dart: Oscillator gates Scenario 11 鈥?CS-S2: m <= 0 鈫?commonSenseViolation
+00:02 +138 -3: C:/workspace/EGPLab/test/phase3_validator_test.dart: Oscillator gates Scenario 12 鈥?oscillator with valid IDs 鈫?isValid == true
+00:02 +139 -3: C:/workspace/EGPLab/test/phase3_validator_test.dart: Oscillator gates (tearDownAll)
+00:02 +139 -3: C:/workspace/EGPLab/test/phase3_validator_test.dart: Oscillator fail-soft logic (setUpAll)
+00:02 +139 -3: C:/workspace/EGPLab/test/phase3_validator_test.dart: Oscillator fail-soft logic Scenario 13 鈥?legacy oscillator spec (no Phase3 fields) 鈫?isValid == true
+00:02 +140 -3: C:/workspace/EGPLab/test/runtime_state_test.dart: ExperimentViewRuntimeState isAidVisible defaults to true for any key
+00:02 +141 -3: C:/workspace/EGPLab/test/runtime_state_test.dart: ExperimentViewRuntimeState isAidVisible returns false when explicitly turned off
+00:02 +142 -3: C:/workspace/EGPLab/test/runtime_state_test.dart: ExperimentViewRuntimeState isAidVisible returns true for unknown key even when other keys are set
+00:02 +143 -3: C:/workspace/EGPLab/test/runtime_state_test.dart: ExperimentViewRuntimeState copyWith preserves unmodified fields
+00:02 +144 -3: C:/workspace/EGPLab/test/runtime_state_test.dart: ExperimentViewRuntimeState isCategoryVisible returns true when no keys match prefix
+00:02 +145 -3: C:/workspace/EGPLab/test/runtime_state_test.dart: ExperimentViewRuntimeState isCategoryVisible returns true if at least one aid is visible
+00:02 +146 -3: C:/workspace/EGPLab/test/runtime_state_test.dart: ExperimentViewRuntimeState isCategoryVisible returns false when all matching aids are hidden
+00:02 +147 -3: C:/workspace/EGPLab/test/runtime_state_test.dart: ExperimentViewRuntimeState equality works across identical states
+00:02 +148 -3: C:/workspace/EGPLab/test/runtime_state_test.dart: ExperimentViewRuntimeState default state has forceAnalysis and motionTrace off
+00:02 +149 -3: C:/workspace/EGPLab/test/runtime_state_test.dart: ExperimentViewRuntimeState constructor defensively copies visibility map
+00:02 +150 -3: C:/workspace/EGPLab/test/runtime_state_test.dart: ExperimentViewRuntimeState copyWith preserves and updates aid transition duration
+00:02 +151 -3: C:/workspace/EGPLab/test/runtime_state_test.dart: ConceptualAidFilter isVisible returns true for null state (no preference)
+00:02 +152 -3: C:/workspace/EGPLab/test/runtime_state_test.dart: ConceptualAidFilter isVisible returns true when aid is visible in state
+00:02 +153 -3: C:/workspace/EGPLab/test/runtime_state_test.dart: ConceptualAidFilter isVisible returns false when aid is hidden in state
+00:02 +154 -3: C:/workspace/EGPLab/test/runtime_state_test.dart: ConceptualAidFilter visible filters descriptors by visibility map
+00:02 +155 -3: C:/workspace/EGPLab/test/runtime_state_test.dart: ConceptualAidFilter visible returns all descriptors when state is null
+00:02 +156 -3: C:/workspace/EGPLab/test/runtime_state_test.dart: ConceptualAidFilter visible returns all descriptors when state has empty map
+00:02 +157 -3: C:/workspace/EGPLab/test/runtime_state_test.dart: ConceptualAidFilter visible hides all when every aid is turned off
+Shell: Failed to init NativeSymbolResolver (SymInitialize 3221225476)
+00:02 +158 -3: C:/workspace/EGPLab/test/snapshot_delta_test.dart: null previous marks all bodies added
+00:02 +159 -3: C:/workspace/EGPLab/test/snapshot_delta_test.dart: diff reports updated, added, removed, and unchanged keys
+00:02 +160 -3: C:/workspace/EGPLab/test/snapshot_delta_test.dart: identical body is unchanged
+00:02 +161 -3: C:/workspace/EGPLab/test/snapshot_delta_test.dart: empty SnapshotDelta has no changes and isDirty returns false for any key
+00:02 +162 -3: C:/workspace/EGPLab/test/snapshot_delta_test.dart: SnapshotDeltaEntry isDirty is false for unchanged kind
+00:02 +163 -3: C:/workspace/EGPLab/test/snapshot_delta_test.dart: SnapshotDeltaEntry isDirty is true for added/removed/updated
+00:02 +164 -3: C:/workspace/EGPLab/test/snapshot_delta_test.dart: SnapshotDeltaEntry equality and hashCode work
+00:02 +165 -3: C:/workspace/EGPLab/test/snapshot_delta_test.dart: isDirty returns false for key not present in entries
+00:03 +166 -3: C:/workspace/EGPLab/test/spec_validator_test.dart: valid spec 鈫?ValidationResult.valid
+00:03 +167 -3: C:/workspace/EGPLab/test/spec_validator_test.dart: emptyComponents 鐭矾杩斿洖锛堜笉鍐嶇户缁疮璁★級
+00:03 +168 -3: C:/workspace/EGPLab/test/spec_validator_test.dart: unknownKind 閿欒鍚?available 鍒楄〃
+00:03 +169 -3: C:/workspace/EGPLab/test/spec_validator_test.dart: duplicateComponentId 鎶ュ憡姣忎釜閲嶅 id 涓€娆?00:03 +170 -3: C:/workspace/EGPLab/test/spec_validator_test.dart: malformedConnection: 绔偣涓嶅惈鏂滄潬
+00:03 +171 -3: C:/workspace/EGPLab/test/spec_validator_test.dart: componentNotFound: connection 寮曠敤鏈０鏄庣殑 id
+00:03 +172 -3: C:/workspace/EGPLab/test/spec_validator_test.dart: portNotFound: 绔彛鍚嶆湭鍦?kind 澹版槑
+00:03 +173 -3: C:/workspace/EGPLab/test/spec_validator_test.dart: 鏀堕泦澶氱閿欒 鈥斺€?涓€娆¤繑鍥炲畬鏁磋瘖鏂紙DEC-G锛?00:03 +174 -3: C:/workspace/EGPLab/test/system_dependency_test.dart: dependency scheduler reorders systems inside the same stage
+00:03 +175 -3: C:/workspace/EGPLab/test/system_dependency_test.dart: systems without dependencies keep registration order
+00:03 +176 -3: C:/workspace/EGPLab/test/system_dependency_test.dart: dependency cycles throw SystemDependencyCycleError
+00:03 +177 -3: C:/workspace/EGPLab/test/system_dependency_test.dart: three-system chain respects transitive dependency
+00:03 +178 -3: C:/workspace/EGPLab/test/system_dependency_test.dart: before constraint is respected
+00:03 +179 -3: C:/workspace/EGPLab/test/system_dependency_test.dart: system with no after/before returns empty sets
+00:03 +180 -3: C:/workspace/EGPLab/test/system_dependency_test.dart: multiple ticks execute systems in consistent order
+00:03 +181 -3: C:/workspace/EGPLab/test/system_dependency_test.dart: driver propagates dt to every system
+00:03 +182 -3: C:/workspace/EGPLab/test/system_dependency_test.dart: duplicate system id throws SystemDependencyCycleError with id
+00:03 +183 -3: C:/workspace/EGPLab/test/system_dependency_test.dart: cycle error message contains participating system ids
+00:03 +184 -3: C:/workspace/EGPLab/test/t18_t20_lever_test.dart: T-19 LeverEquilibriumSystem physics symmetric beam with equal weights 鈫?balanced
+00:03 +185 -3: C:/workspace/EGPLab/test/t18_t20_lever_test.dart: T-19 LeverEquilibriumSystem physics heavier left weight 鈫?left_heavy with positive netMoment
+00:03 +186 -3: C:/workspace/EGPLab/test/t18_t20_lever_test.dart: T-19 LeverEquilibriumSystem physics heavier right weight 鈫?right_heavy with negative netMoment
+00:03 +187 -3: C:/workspace/EGPLab/test/t18_t20_lever_test.dart: T-19 LeverEquilibriumSystem physics weight on pivot contributes zero torque
+00:03 +188 -3: C:/workspace/EGPLab/test/t18_t20_lever_test.dart: T-19 LeverEquilibriumSystem physics out-of-range anchor is clamped to beam ends
+00:03 +189 -3: C:/workspace/EGPLab/test/t18_t20_lever_test.dart: T-19 LeverEquilibriumSystem physics unequal-arm lever demonstrates mechanical advantage
+00:03 +190 -3: C:/workspace/EGPLab/test/t18_t20_lever_test.dart: T-19 LeverEquilibriumSystem physics no beam in world 鈫?silent no-op
+00:03 +191 -3: C:/workspace/EGPLab/test/t18_t20_lever_test.dart: T-20 LeverResultWriteSystem packs LeverResultComponent into public LeverSolveResult resource
+00:03 +192 -3: C:/workspace/EGPLab/test/t18_t20_lever_test.dart: T-20 LeverResultWriteSystem returns LeverSolveResult.empty() when no beam exists
+00:03 +193 -3: C:/workspace/EGPLab/test/t18_t20_lever_test.dart: T-20 LeverResultWriteSystem tiltDegrees is clamped to [-45, +45] for extreme imbalance
+00:03 +194 -3: C:/workspace/EGPLab/test/t18_t20_lever_test.dart: T-18 LeverDomain IDomain v2 contract implements IDomain v2 contract end-to-end
+00:03 +195 -3: C:/workspace/EGPLab/test/t18_t20_lever_test.dart: T-18 LeverDomain IDomain v2 contract implements IDomain v2 contract end-to-end
+00:03 +196 -3: C:/workspace/EGPLab/test/t18_t20_lever_test.dart: T-18 LeverDomain IDomain v2 contract implements IDomain v2 contract end-to-end
+00:03 +197 -3: C:/workspace/EGPLab/test/t18_t20_lever_test.dart: T-18 LeverDomain IDomain v2 contract implements IDomain v2 contract end-to-end
+00:03 +198 -3: C:/workspace/EGPLab/test/t18_t20_lever_test.dart: T-18 LeverDomain IDomain v2 contract implements IDomain v2 contract end-to-end
+00:03 +199 -3: C:/workspace/EGPLab/test/t18_t20_lever_test.dart: T-18 LeverDomain IDomain v2 contract implements IDomain v2 contract end-to-end
+00:03 +200 -3: C:/workspace/EGPLab/test/t18_t20_lever_test.dart: T-18 LeverDomain IDomain v2 contract implements IDomain v2 contract end-to-end
+00:03 +201 -3: C:/workspace/EGPLab/test/t18_t20_lever_test.dart: T-18 LeverDomain IDomain v2 contract implements IDomain v2 contract end-to-end
+00:03 +202 -3: C:/workspace/EGPLab/test/t18_t20_lever_test.dart: T-18 LeverDomain IDomain v2 contract implements IDomain v2 contract end-to-end
+00:03 +203 -3: C:/workspace/EGPLab/test/t18_t20_lever_test.dart: T-18 LeverDomain IDomain v2 contract implements IDomain v2 contract end-to-end
+00:03 +204 -3: C:/workspace/EGPLab/test/t18_t20_lever_test.dart: T-18 LeverDomain IDomain v2 contract implements IDomain v2 contract end-to-end
+00:03 +205 -3: C:/workspace/EGPLab/test/t18_t20_lever_test.dart: T-18 LeverDomain IDomain v2 contract implements IDomain v2 contract end-to-end
+00:03 +206 -3: C:/workspace/EGPLab/test/t18_t20_lever_test.dart: T-18 LeverDomain IDomain v2 contract implements IDomain v2 contract end-to-end
+00:03 +207 -3: C:/workspace/EGPLab/test/t18_t20_lever_test.dart: T-18 LeverDomain IDomain v2 contract implements IDomain v2 contract end-to-end
+00:03 +208 -3: C:/workspace/EGPLab/test/t18_t20_lever_test.dart: T-18 LeverDomain IDomain v2 contract implements IDomain v2 contract end-to-end
+00:03 +209 -3: C:/workspace/EGPLab/test/t18_t20_lever_test.dart: T-18 LeverDomain IDomain v2 contract implements IDomain v2 contract end-to-end
+00:03 +210 -3: C:/workspace/EGPLab/test/t18_t20_lever_test.dart: T-18 LeverDomain IDomain v2 contract implements IDomain v2 contract end-to-end
+00:03 +211 -3: C:/workspace/EGPLab/test/t18_t20_lever_test.dart: T-18 LeverDomain IDomain v2 contract implements IDomain v2 contract end-to-end
+00:03 +212 -3: C:/workspace/EGPLab/test/t18_t20_lever_test.dart: T-18 LeverDomain IDomain v2 contract implements IDomain v2 contract end-to-end
+00:03 +213 -3: C:/workspace/EGPLab/test/t18_t20_lever_test.dart: T-18 LeverDomain IDomain v2 contract implements IDomain v2 contract end-to-end
+00:03 +214 -3: C:/workspace/EGPLab/test/t18_t20_lever_test.dart: T-18 LeverDomain IDomain v2 contract implements IDomain v2 contract end-to-end
+00:03 +215 -3: C:/workspace/EGPLab/test/t18_t20_lever_test.dart: T-18 LeverDomain IDomain v2 contract implements IDomain v2 contract end-to-end
+00:03 +216 -3: C:/workspace/EGPLab/test/t18_t20_lever_test.dart: T-18 LeverDomain IDomain v2 contract implements IDomain v2 contract end-to-end
+00:03 +217 -3: C:/workspace/EGPLab/test/t2_idomain_v2_test.dart: T-2: CircuitDomain IDomain v2 buildCanvas returns a non-null widget
+00:03 +218 -3: C:/workspace/EGPLab/test/t2_idomain_v2_test.dart: T-2: CircuitDomain IDomain v2 buildCanvas returns a non-null widget
+00:03 +219 -3: C:/workspace/EGPLab/test/t2_idomain_v2_test.dart: T-2: CircuitDomain IDomain v2 buildCanvas returns a non-null widget
+00:03 +220 -3: C:/workspace/EGPLab/test/t2_idomain_v2_test.dart: T-2: CircuitDomain IDomain v2 buildCanvas returns a non-null widget
+00:03 +221 -3: C:/workspace/EGPLab/test/t2_idomain_v2_test.dart: T-2: CircuitDomain IDomain v2 buildCanvas returns a non-null widget
+00:03 +222 -3: C:/workspace/EGPLab/test/t2_idomain_v2_test.dart: T-2: CircuitDomain IDomain v2 buildCanvas returns a non-null widget
+00:03 +223 -3: C:/workspace/EGPLab/test/t2_idomain_v2_test.dart: T-2: CircuitDomain IDomain v2 buildCanvas returns a non-null widget
+00:03 +224 -3: C:/workspace/EGPLab/test/t2_idomain_v2_test.dart: T-2: CircuitDomain IDomain v2 buildCanvas returns a non-null widget
+00:03 +225 -3: C:/workspace/EGPLab/test/t2_idomain_v2_test.dart: T-2: CircuitDomain IDomain v2 buildCanvas returns a non-null widget
+00:03 +226 -3: C:/workspace/EGPLab/test/t6_t8_buoyancy_test.dart: T-7 BuoyancyDomain IDomain v2 buildCanvas returns an InteractiveViewer
+00:03 +227 -3: C:/workspace/EGPLab/test/t6_t8_buoyancy_test.dart: T-7 BuoyancyDomain IDomain v2 buildCanvas returns an InteractiveViewer
+00:03 +228 -3: C:/workspace/EGPLab/test/t6_t8_buoyancy_test.dart: T-7 BuoyancyDomain IDomain v2 buildCanvas returns an InteractiveViewer
+00:03 +229 -3: C:/workspace/EGPLab/test/t6_t8_buoyancy_test.dart: T-7 BuoyancyDomain IDomain v2 buildCanvas returns an InteractiveViewer
+00:03 +230 -3: C:/workspace/EGPLab/test/t6_t8_buoyancy_test.dart: T-7 BuoyancyDomain IDomain v2 buildCanvas returns an InteractiveViewer
+00:03 +231 -3: C:/workspace/EGPLab/test/t6_t8_buoyancy_test.dart: T-7 BuoyancyDomain IDomain v2 buildCanvas returns an InteractiveViewer
+00:03 +232 -3: C:/workspace/EGPLab/test/t6_t8_buoyancy_test.dart: T-7 BuoyancyDomain IDomain v2 buildCanvas returns an InteractiveViewer
+00:03 +233 -3: C:/workspace/EGPLab/test/t6_t8_buoyancy_test.dart: T-7 BuoyancyDomain IDomain v2 buildCanvas returns an InteractiveViewer
+00:03 +234 -3: C:/workspace/EGPLab/test/t6_t8_buoyancy_test.dart: T-7 BuoyancyDomain IDomain v2 buildCanvas returns an InteractiveViewer
+00:03 +235 -3: C:/workspace/EGPLab/test/t6_t8_buoyancy_test.dart: T-7 BuoyancyDomain IDomain v2 buildCanvas returns an InteractiveViewer
+00:03 +236 -3: C:/workspace/EGPLab/test/t6_t8_buoyancy_test.dart: T-7 BuoyancyDomain IDomain v2 buildCanvas returns an InteractiveViewer
+00:03 +237 -3: C:/workspace/EGPLab/test/t6_t8_buoyancy_test.dart: T-7 BuoyancyDomain IDomain v2 buildCanvas returns an InteractiveViewer
+00:03 +238 -3: C:/workspace/EGPLab/test/t6_t8_buoyancy_test.dart: T-7 BuoyancyDomain IDomain v2 buildCanvas returns an InteractiveViewer
+00:03 +239 -3: C:/workspace/EGPLab/test/t6_t8_buoyancy_test.dart: T-7 BuoyancyDomain IDomain v2 buildCanvas returns an InteractiveViewer
+00:03 +240 -3: C:/workspace/EGPLab/test/t6_t8_buoyancy_test.dart: T-7 BuoyancyDomain IDomain v2 buildCanvas returns an InteractiveViewer
+00:03 +241 -3: C:/workspace/EGPLab/test/t6_t8_buoyancy_test.dart: T-7 BuoyancyDomain IDomain v2 buildCanvas returns an InteractiveViewer
+00:03 +242 -3: C:/workspace/EGPLab/test/t6_t8_buoyancy_test.dart: T-7 BuoyancyDomain IDomain v2 buildCanvas returns an InteractiveViewer
+00:03 +243 -3: C:/workspace/EGPLab/test/t6_t8_buoyancy_test.dart: T-7 BuoyancyDomain IDomain v2 buildCanvas returns an InteractiveViewer
+00:03 +244 -3: C:/workspace/EGPLab/test/t6_t8_buoyancy_test.dart: T-7 BuoyancyDomain IDomain v2 buildCanvas returns an InteractiveViewer
+00:03 +245 -3: C:/workspace/EGPLab/test/t6_t8_buoyancy_test.dart: T-7 BuoyancyDomain IDomain v2 buildCanvas returns an InteractiveViewer
+00:03 +246 -3: C:/workspace/EGPLab/test/t6_t8_buoyancy_test.dart: T-7 BuoyancyDomain IDomain v2 buildCanvas returns an InteractiveViewer
+00:03 +247 -3: C:/workspace/EGPLab/test/t6_t8_buoyancy_test.dart: T-7 BuoyancyDomain IDomain v2 buildCanvas returns an InteractiveViewer
+00:03 +248 -3: C:/workspace/EGPLab/test/t6_t8_buoyancy_test.dart: T-7 BuoyancyDomain IDomain v2 buildCanvas returns an InteractiveViewer
+00:03 +249 -3: C:/workspace/EGPLab/test/t6_t8_buoyancy_test.dart: T-7 BuoyancyDomain IDomain v2 buildCanvas returns an InteractiveViewer
+00:03 +250 -3: C:/workspace/EGPLab/test/t6_t8_buoyancy_test.dart: T-7 BuoyancyDomain IDomain v2 buildCanvas returns an InteractiveViewer
+00:03 +251 -3: C:/workspace/EGPLab/test/t6_t8_buoyancy_test.dart: T-7 BuoyancyDomain IDomain v2 buildCanvas returns an InteractiveViewer
+00:03 +252 -3: C:/workspace/EGPLab/test/t6_t8_buoyancy_test.dart: T-7 BuoyancyDomain IDomain v2 buildCanvas returns an InteractiveViewer
+00:03 +253 -3: C:/workspace/EGPLab/test/t6_t8_buoyancy_test.dart: T-7 BuoyancyDomain IDomain v2 buildCanvas returns an InteractiveViewer
+00:04 +254 -3: C:/workspace/EGPLab/test/t6_t8_buoyancy_test.dart: T-7 BuoyancyDomain IDomain v2 buildCanvas returns an InteractiveViewer
+00:04 +255 -3: C:/workspace/EGPLab/test/t6_t8_buoyancy_test.dart: T-8 DomainRouter integration BuoyancyDomain registers under "buoyancy" key
+00:04 +256 -3: C:/workspace/EGPLab/test/t6_t8_buoyancy_test.dart: T-new Density conservation (C30/D23) density is intrinsic: averageDensity reads density field
+00:04 +257 -3: C:/workspace/EGPLab/test/t6_t8_buoyancy_test.dart: T-new Density conservation (C30/D23) changing volume preserves density (m = 蟻 脳 V)
+00:04 +258 -3: C:/workspace/EGPLab/test/t6_t8_buoyancy_test.dart: T-new Density conservation (C30/D23) wood block: 蟻=500 always floats regardless of volume
+00:04 +259 -3: C:/workspace/EGPLab/test/t6_t8_buoyancy_test.dart: T-new Multi-body horizontal layout 3 bodies get evenly spaced centeredX positions
+00:04 +260 -3: C:/workspace/EGPLab/test/t6_t8_buoyancy_test.dart: T-new Multi-body horizontal layout single body: centeredX remains centered
+00:04 +261 -3: C:/workspace/EGPLab/test/t6_t8_buoyancy_test.dart: T-new Dynamic water surface dynamicWaterSurfaceY shifts upward when bodies displace water
+00:04 +262 -3: C:/workspace/EGPLab/test/t6_t8_buoyancy_test.dart: T-new Dynamic water surface no bodies: dynamicWaterSurfaceY equals baseWaterSurfaceY
+00:04 +263 -3: Some tests failed.

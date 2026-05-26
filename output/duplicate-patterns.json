@@ -1,0 +1,78 @@
+{
+  "generated": "2026-05-12T04:02:45.432Z",
+  "strategy": "ide-first",
+  "stats": {
+    "totalFunctions": 140,
+    "exactDuplicateGroups": 1,
+    "exactDuplicateInstances": 3,
+    "similarFunctionGroups": 1,
+    "similarFunctionInstances": 4,
+    "duplicateBlockCount": 0,
+    "duplicationRate": "1%",
+    "strategy": "ide-first"
+  },
+  "exactDuplicates": [
+    {
+      "type": "exact",
+      "hash": "22c0382bd",
+      "lineCount": 8,
+      "instances": [
+        {
+          "name": "_asDouble",
+          "file": "lib/domains/buoyancy/ecs/factory/buoyancy_component_constructors.dart",
+          "line": 33,
+          "content": "double _asDouble(dynamic v, double fallback) {\r\n  if (v is num) return v.toDouble();\r\n  if (v is String) {\r\n    final parsed = double.tryParse(v.trim());\r\n    if (parsed != null) return parsed;\r\n  }\r\n..."
+        },
+        {
+          "name": "_asDouble",
+          "file": "lib/domains/lever/ecs/factory/lever_component_constructors.dart",
+          "line": 29,
+          "content": "double _asDouble(dynamic v, double fallback) {\r\n  if (v is num) return v.toDouble();\r\n  if (v is String) {\r\n    final parsed = double.tryParse(v.trim());\r\n    if (parsed != null) return parsed;\r\n  }\r\n..."
+        },
+        {
+          "name": "_asDouble",
+          "file": "lib/domains/optics/ecs/factory/optics_component_constructors.dart",
+          "line": 47,
+          "content": "double _asDouble(dynamic v, double fallback) {\r\n  if (v is num) return v.toDouble();\r\n  if (v is String) {\r\n    final parsed = double.tryParse(v.trim());\r\n    if (parsed != null) return parsed;\r\n  }\r\n..."
+        }
+      ],
+      "suggestion": "Extract into a shared utility function (found in 3 locations)"
+    }
+  ],
+  "similarFunctions": [
+    {
+      "type": "similar",
+      "similarity": "81%",
+      "instances": [
+        {
+          "name": "_asDouble",
+          "file": "lib/core/factory/component_constructor_registry.dart",
+          "line": 124,
+          "tokenCount": 32
+        },
+        {
+          "name": "_asDouble",
+          "file": "lib/domains/buoyancy/ecs/factory/buoyancy_component_constructors.dart",
+          "line": 33,
+          "tokenCount": 20,
+          "similarity": "81%"
+        },
+        {
+          "name": "_asDouble",
+          "file": "lib/domains/lever/ecs/factory/lever_component_constructors.dart",
+          "line": 29,
+          "tokenCount": 20,
+          "similarity": "81%"
+        },
+        {
+          "name": "_asDouble",
+          "file": "lib/domains/optics/ecs/factory/optics_component_constructors.dart",
+          "line": 47,
+          "tokenCount": 20,
+          "similarity": "81%"
+        }
+      ]
+    }
+  ],
+  "duplicateBlocks": []
+}

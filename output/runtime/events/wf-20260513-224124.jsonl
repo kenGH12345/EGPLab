@@ -1,0 +1,2 @@
+{"schemaVersion":"2.0","sessionId":"wf-20260513-224124","createdAt":"2026-05-13T14:41:24.891Z"}
+{"seq":1,"ts":"2026-05-13T14:41:24.891Z","sessionId":"wf-20260513-224124","kind":"stage_started","stage":"ANALYSE","taskId":null,"attempt":null,"payload":{"stageInput":"问题清单来自用户上传图片"},"causationId":null,"correlationId":null,"snapshotHint":false,"schemaVersion":"2.0"}

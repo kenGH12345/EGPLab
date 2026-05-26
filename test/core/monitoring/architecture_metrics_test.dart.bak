@@ -1,0 +1,314 @@
+// ignore_for_file: avoid_print
+import 'package:flutter_test/flutter_test.dart';
+import 'package:egplab/core/monitoring/architecture_metrics.dart';
+
+void main() {
+  group('架构监控系统测试', () {
+    late ArchitectureMetrics metrics;
+    
+    setUp(() {
+      metrics = ArchitectureMetrics();
+      metrics.reset(); // 重置为初始状态
+    });
+    
+    test('1. 求解器注册和查找指标记录', () {
+      // 记录求解器注册
+      metrics.recordSolverRegistration('buoyancy-solver-1', 'buoyancy');
+      metrics.recordSolverRegistration('lever-solver-1', 'lever');
+      
+      // 记录求解器查找
+      metrics.recordSolverLookup('buoyancy-solver-1', 'buoyancy', 5);  // 5ms
+      metrics.recordSolverLookup('lever-solver-1', 'lever', 8);       // 8ms
+      metrics.recordSolverLookup('buoyancy-solver-1', 'buoyancy', 6);  // 6ms
+      
+      // 获取健康报告验证
+      final report = metrics.getHealthReport();
+      
+      expect(report.totalSolvers, 2);
+      expect(report.solverCountsByDomain['buoyancy'], 1);
+      expect(report.solverCountsByDomain['lever'], 1);
+      expect(report.averageSolverLookupLatency, closeTo(6.33, 0.1)); // (5+8+6)/3=6.33
+      
+      print('✅ 求解器注册和查找指标记录测试通过');
+    });
+    
+    test('2. 参数验证指标记录', () {
+      // 记录成功验证
+      metrics.recordParameterValidation(
+        'buoyancy', 
+        true,  // 成功
+        15,    // 15ms延迟
+        8,     // 总参数8个
+        4,     // Intrinsic参数4个
+        2,     // Derived参数2个
+      );
+      
+      // 记录失败验证
+      metrics.recordParameterValidation(
+        'lever', 
+        false, // 失败
+        20,    // 20ms延迟
+        6,     // 总参数6个
+        3,     // Intrinsic参数3个
+        0,     // Derived参数0个
+      );
+      
+      // 获取健康报告验证
+      final report = metrics.getHealthReport();
+      
+      expect(report.totalValidationRequests, 2);
+      expect(report.validationSuccessRate, 0.5); // 1成功 / 2总 = 0.5
+      expect(report.averageValidationLatency, 17.5); // (15+20)/2=17.5
+      
+      // 验证参数分类准确率
+      expect(report.parameterClassificationScores['buoyancy'], closeTo(0.75, 0.01)); // (4+2)/8=0.75
+      expect(report.parameterClassificationScores['lever'], closeTo(0.5, 0.01)); // (3+0)/6=0.5
+      
+      print('✅ 参数验证指标记录测试通过');
+    });
+    
+    test('3. 状态序列化指标记录', () {
+      // 记录成功序列化
+      metrics.recordStateSerialization(
+        'buoyancy-solver-1',
+        'buoyancy',
+        true,   // 成功
+        12,     // 12ms延迟
+        1024,   // 1KB数据
+      );
+      
+      // 记录失败序列化
+      metrics.recordStateSerialization(
+        'lever-solver-1',
+        'lever',
+        false,  // 失败
+        25,     // 25ms延迟
+        512,    // 0.5KB数据
+      );
+      
+      // 获取健康报告验证
+      final report = metrics.getHealthReport();
+      
+      expect(report.totalSerializationRequests, 2);
+      expect(report.serializationSuccessRate, 0.5); // 1成功 / 2总 = 0.5
+      expect(report.averageSerializationLatency, 18.5); // (12+25)/2=18.5
+      
+      print('✅ 状态序列化指标记录测试通过');
+    });
+    
+    test('4. EGPSpace快照生成指标记录', () {
+      // 记录成功快照生成
+      metrics.recordSnapshotGeneration(
+        'buoyancy',
+        true,   // 成功
+        8,      // 8ms延迟
+        5,      // 5个组件
+      );
+      
+      metrics.recordSnapshotGeneration(
+        'lever',
+        true,   // 成功
+        10,     // 10ms延迟
+        3,      // 3个组件
+      );
+      
+      // 获取健康报告验证
+      final report = metrics.getHealthReport();
+      
+      expect(report.totalSnapshotGenerations, 2);
+      expect(report.snapshotGenerationSuccessRate, 1.0); // 都成功
+      expect(report.averageSnapshotGenerationLatency, 9.0); // (8+10)/2=9.0
+      
+      print('✅ EGPSpace快照生成指标记录测试通过');
+    });
+    
+    test('5. EGPSpace合规性指标记录', () {
+      // 记录浮力域合规性
+      metrics.recordComplianceCheck(
+        'buoyancy',
+        0.95, // 描述/渲染分离度 95%
+        0.90, // 元件化绘制度 90%
+        0.05, // Canvas中物理计算比例 5%
+      );
+      
+      // 记录杠杆域合规性
+      metrics.recordComplianceCheck(
+        'lever',
+        0.85, // 描述/渲染分离度 85%
+        0.80, // 元件化绘制度 80%
+        0.15, // Canvas中物理计算比例 15%
+      );
+      
+      // 获取健康报告验证
+      final report = metrics.getHealthReport();
+      
+      expect(report.descriptionRenderSeparationScores['buoyancy'], 0.95);
+      expect(report.componentRenderingScores['buoyancy'], 0.90);
+      expect(report.descriptionRenderSeparationScores['lever'], 0.85);
+      expect(report.componentRenderingScores['lever'], 0.80);
+      
+      print('✅ EGPSpace合规性指标记录测试通过');
+    });
+    
+    test('6. 健康报告生成和格式化', () {
+      // 记录一些指标数据
+      metrics.recordSolverRegistration('test-solver', 'test');
+      metrics.recordSolverLookup('test-solver', 'test', 5);
+      metrics.recordParameterValidation('test', true, 10, 4, 2, 1);
+      metrics.recordComplianceCheck('test', 0.9, 0.8, 0.1);
+      
+      // 获取健康报告
+      final report = metrics.getHealthReport();
+      
+      // 验证基本结构
+      expect(report.timestamp, isNotNull);
+      expect(report.overallHealthStatus, isNotNull);
+      expect(report.healthIssues, isNotNull);
+      
+      // 验证格式化输出
+      final formatted = report.toFormattedString();
+      expect(formatted, contains('四层架构健康报告'));
+      expect(formatted, contains('第1层 - 注册发现层'));
+      expect(formatted, contains('第2层 - 参数验证层'));
+      expect(formatted, contains('第3层 - 状态序列化层'));
+      expect(formatted, contains('第4层 - EGPSpace层'));
+      
+      print('✅ 健康报告生成和格式化测试通过');
+    });
+    
+    test('7. 性能基准计算', () {
+      // 记录各层性能数据
+      for (var i = 0; i < 5; i++) {
+        metrics.recordSolverLookup('solver-$i', 'test', 5 + i); // 5-9ms
+        metrics.recordParameterValidation('test', true, 10 + i, 4, 2, 1); // 10-14ms
+        metrics.recordStateSerialization('solver-$i', 'test', true, 15 + i, 1024); // 15-19ms
+        metrics.recordSnapshotGeneration('test', true, 8 + i, 3); // 8-12ms
+      }
+      
+      // 获取性能基准
+      final benchmark = metrics.getPerformanceBenchmark();
+      
+      // 验证各层性能数据
+      expect(benchmark.registrationLayer.averageLatency, closeTo(7.0, 0.1)); // (5+6+7+8+9)/5=7.0
+      expect(benchmark.validationLayer.averageLatency, closeTo(12.0, 0.1)); // (10+11+12+13+14)/5=12.0
+      expect(benchmark.serializationLayer.averageLatency, closeTo(17.0, 0.1)); // (15+16+17+18+19)/5=17.0
+      expect(benchmark.egpspaceLayer.averageLatency, closeTo(10.0, 0.1)); // (8+9+10+11+12)/5=10.0
+      
+      // 验证成功率（都应为1.0）
+      expect(benchmark.validationLayer.successRate, 1.0);
+      expect(benchmark.serializationLayer.successRate, 1.0);
+      expect(benchmark.egpspaceLayer.successRate, 1.0);
+      
+      // 验证整体性能分数
+      expect(benchmark.overallScore, greaterThan(0));
+      expect(benchmark.overallScore, lessThanOrEqualTo(100));
+      
+      print('✅ 性能基准计算测试通过，整体分数：${benchmark.overallScore.toStringAsFixed(1)}');
+    });
+    
+    test('8. 健康问题检测', () {
+      // 记录大量验证失败，触发健康问题
+      for (var i = 0; i < 15; i++) {
+        metrics.recordParameterValidation('test', false, 20, 4, 2, 1);
+      }
+      
+      // 记录低合规性分数
+      metrics.recordComplianceCheck('test-domain', 0.6, 0.5, 0.4);
+      
+      // 获取健康报告
+      final report = metrics.getHealthReport();
+      
+      // 验证健康状态应为警告或严重
+      expect(report.overallHealthStatus, isNot(ArchitectureHealthStatus.healthy));
+      
+      // 验证健康问题检测
+      expect(report.healthIssues.length, greaterThan(0));
+      
+      // 验证问题描述包含关键信息
+      final validationIssues = report.healthIssues.where((issue) => issue.layer == 'validation');
+      expect(validationIssues.isNotEmpty, isTrue);
+      
+      final egpspaceIssues = report.healthIssues.where((issue) => issue.layer == 'egpspace');
+      expect(egpspaceIssues.isNotEmpty, isTrue);
+      
+      print('✅ 健康问题检测测试通过，检测到 ${report.healthIssues.length} 个问题');
+    });
+    
+    test('9. 指标重置功能', () {
+      // 记录一些指标
+      metrics.recordSolverRegistration('test', 'test');
+      metrics.recordParameterValidation('test', true, 10, 4, 2, 1);
+      
+      // 验证指标已记录
+      var report = metrics.getHealthReport();
+      expect(report.totalSolvers, 1);
+      expect(report.totalValidationRequests, 1);
+      
+      // 重置指标
+      metrics.reset();
+      
+      // 验证指标已重置
+      report = metrics.getHealthReport();
+      expect(report.totalSolvers, 0);
+      expect(report.totalValidationRequests, 0);
+      
+      print('✅ 指标重置功能测试通过');
+    });
+    
+    test('10. 四层端到端监控流程', () async {
+      // 模拟完整的四层流程
+      final stopwatch = Stopwatch();
+      
+      // 第1层：注册发现
+      stopwatch.start();
+      metrics.recordSolverRegistration('full-flow-solver', 'integration');
+      stopwatch.stop();
+      metrics.recordSolverLookup('full-flow-solver', 'integration', stopwatch.elapsedMilliseconds);
+      
+      // 第2层：参数验证
+      stopwatch.reset();
+      stopwatch.start();
+      await Future.delayed(const Duration(milliseconds: 8)); // 模拟验证延迟
+      stopwatch.stop();
+      metrics.recordParameterValidation('integration', true, stopwatch.elapsedMilliseconds, 6, 3, 2);
+      
+      // 第3层：状态序列化
+      stopwatch.reset();
+      stopwatch.start();
+      await Future.delayed(const Duration(milliseconds: 12)); // 模拟序列化延迟
+      stopwatch.stop();
+      metrics.recordStateSerialization('full-flow-solver', 'integration', true, stopwatch.elapsedMilliseconds, 2048);
+      
+      // 第4层：EGPSpace快照生成
+      stopwatch.reset();
+      stopwatch.start();
+      await Future.delayed(const Duration(milliseconds: 6)); // 模拟快照生成延迟
+      stopwatch.stop();
+      metrics.recordSnapshotGeneration('integration', true, stopwatch.elapsedMilliseconds, 4);
+      
+      // 记录合规性
+      metrics.recordComplianceCheck('integration', 0.92, 0.88, 0.03);
+      
+      // 获取完整报告
+      final report = metrics.getHealthReport();
+      final benchmark = metrics.getPerformanceBenchmark();
+      
+      // 验证各层都有数据
+      expect(report.totalSolvers, 1);
+      expect(report.totalValidationRequests, 1);
+      expect(report.totalSerializationRequests, 1);
+      expect(report.totalSnapshotGenerations, 1);
+      
+      // 验证性能基准
+      expect(benchmark.overallScore, greaterThan(60)); // 应有合理性能分数
+      
+      // 验证合规性
+      expect(report.descriptionRenderSeparationScores['integration'], 0.92);
+      expect(report.componentRenderingScores['integration'], 0.88);
+      
+      print('✅ 四层端到端监控流程测试通过');
+      print('   性能基准分数：${benchmark.overallScore.toStringAsFixed(1)}');
+      print('   健康状态：${report.overallHealthStatus.name}');
+    });
+  });
+}

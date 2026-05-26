@@ -1,0 +1,2 @@
+{"schemaVersion":"2.0","sessionId":"wf-20260520-080321","createdAt":"2026-05-20T00:03:22.039Z"}
+{"seq":1,"ts":"2026-05-20T00:03:22.039Z","sessionId":"wf-20260520-080321","kind":"stage_started","stage":"PLAN","taskId":null,"attempt":null,"payload":{"stageInput":"ARCHITECT批准: 3类校验方法+Fail-soft策略+4文件变更清单"},"causationId":null,"correlationId":null,"snapshotHint":false,"schemaVersion":"2.0"}

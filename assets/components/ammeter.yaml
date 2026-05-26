@@ -1,0 +1,23 @@
+kind: ammeter
+aliases: []
+overrides: []
+
+components:
+  - type: ResistanceComponent
+    props:
+      resistance: 0.001
+  - type: PortComponent
+    props:
+      key: a
+      direction: bidirectional
+  - type: PortComponent
+    props:
+      key: b
+      direction: bidirectional
+  - type: VisualComponent
+    props:
+      shape: circle
+      icon: bolt
+      primaryColor: purple
+      width: 48
+      height: 48

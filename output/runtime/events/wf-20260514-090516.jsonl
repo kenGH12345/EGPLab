@@ -1,0 +1,2 @@
+{"schemaVersion":"2.0","sessionId":"wf-20260514-090516","createdAt":"2026-05-14T01:05:16.938Z"}
+{"seq":1,"ts":"2026-05-14T01:05:16.938Z","sessionId":"wf-20260514-090516","kind":"stage_started","stage":"ANALYSE","taskId":null,"attempt":null,"payload":{"stageInput":"buoyancy穿模问题,EGPSpace集中式渲染,业界渲染架构"},"causationId":null,"correlationId":null,"snapshotHint":false,"schemaVersion":"2.0"}

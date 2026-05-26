@@ -1,0 +1,2 @@
+{"schemaVersion":"2.0","sessionId":"wf-20260520-081421","createdAt":"2026-05-20T00:14:21.958Z"}
+{"seq":1,"ts":"2026-05-20T00:14:21.958Z","sessionId":"wf-20260520-081421","kind":"stage_started","stage":"PLAN","taskId":null,"attempt":null,"payload":{"stageInput":"ARCHITECT approved: 3类跨数据源校验设计, Fail-soft策略, SolverProfile.backend新增, 4文件变更清单"},"causationId":null,"correlationId":null,"snapshotHint":false,"schemaVersion":"2.0"}

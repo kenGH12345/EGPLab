@@ -1,0 +1,17 @@
+kind: lever_beam
+overrides:
+  - length
+  - pivotX
+
+components:
+  - type: LeverBeamComponent
+    props:
+      length: 1.0
+      pivotX: 0.5
+  - type: VisualComponent
+    props:
+      shape: rectangle
+      icon: horizontal_rule
+      primaryColor: brown
+      width: 240
+      height: 12

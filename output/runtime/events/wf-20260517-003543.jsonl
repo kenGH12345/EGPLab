@@ -1,0 +1,2 @@
+{"schemaVersion":"2.0","sessionId":"wf-20260517-003543","createdAt":"2026-05-16T16:35:43.945Z"}
+{"seq":1,"ts":"2026-05-16T16:35:43.945Z","sessionId":"wf-20260517-003543","kind":"stage_started","stage":"ANALYSE","taskId":null,"attempt":null,"payload":{"stageInput":"output/architecture-principles.md, .workflow/skills/experiment-design.md"},"causationId":null,"correlationId":null,"snapshotHint":false,"schemaVersion":"2.0"}

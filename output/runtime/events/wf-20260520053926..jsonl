@@ -1,0 +1,2 @@
+{"schemaVersion":"2.0","sessionId":"wf-20260520053926.","createdAt":"2026-05-20T05:39:32.268Z"}
+{"seq":1,"ts":"2026-05-20T05:39:32.268Z","sessionId":"wf-20260520053926.","kind":"stage_started","stage":"ANALYSE","taskId":null,"attempt":null,"payload":{"stageInput":"Phase 5定义与各域验证状态评估"},"causationId":null,"correlationId":null,"snapshotHint":false,"schemaVersion":"2.0"}

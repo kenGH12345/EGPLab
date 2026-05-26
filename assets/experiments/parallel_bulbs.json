@@ -1,0 +1,116 @@
+{
+  "domain": "circuit",
+  "gates": ["CS-C1", "CS-C2", "CS-C3", "CS-C4", "CS-C5"],
+  "expectedPhenomena": ["PH-C1", "PH-C3", "PH-C5"],
+  "referenceReview": {
+    "benchmarkIds": ["PhET Circuit Construction Kit Simulation", "人教版九年级 §15.3 串并联电路"],
+    "reviewNoteZh": "并联电路基本现象观察，对标 PhET 电路搭建模拟"
+  },
+  "solverProfile": {
+    "profileId": "SOLVER-C1",
+    "overrideParams": {}
+  },
+  "metadata": {
+    "title": "并联灯泡演示",
+    "description": "9V 电池 + 两个 0.5W 灯泡并联，观察并联回路两支路独立工作。",
+    "difficulty": "intermediate",
+    "tags": ["circuit", "parallel", "bulbs"],
+    "conceptualAids": {
+      "_aidsNote": "初中阶段不引入辅助概念元件（如虚拟节点、等效电源等），仅使用实物元件教学"
+    },
+    "objectives": {
+      "knowledge": [
+        "理解并联电路的特点：各支路两端电压相等，干路电流等于各支路电流之和",
+        "理解并联电路总电阻的倒数等于各支路电阻倒数之和",
+        "知道并联电路中各支路独立工作、互不影响"
+      ],
+      "ability": [
+        "能识别和连接简单的并联电路",
+        "会比较串联与并联电路中灯泡亮度的差异并解释原因"
+      ],
+      "literacy": [
+        "认识家庭电路采用并联方式的原因",
+        "体会对比实验的科学方法"
+      ]
+    },
+    "procedure": [
+      {
+        "phase": "intro",
+        "title": "认识并联电路",
+        "description": "观察9V电池+两个灯泡并联的电路结构，注意两个支路独立连接",
+        "relatedFormulas": ["Ohms Law"],
+        "relatedComponents": ["battery", "bulb"],
+        "objectivesServed": ["knowledge[0]"]
+      },
+      {
+        "phase": "hypothesis",
+        "title": "猜想并联特点",
+        "description": "猜想两个灯泡并联时各支路电流和干路电流的关系",
+        "relatedFormulas": ["Ohms Law"],
+        "relatedComponents": ["battery", "bulb"],
+        "objectivesServed": ["knowledge[0]"]
+      },
+      {
+        "phase": "explore",
+        "title": "探究并联电路规律",
+        "description": "观察两个灯泡独立工作，验证各支路互不影响",
+        "relatedFormulas": ["Ohms Law"],
+        "relatedComponents": ["battery", "bulb"],
+        "objectivesServed": ["knowledge[2]", "ability[0]"]
+      },
+      {
+        "phase": "verify",
+        "title": "对比串联与并联",
+        "description": "对比同规格灯泡在串联和并联时的亮度差异，分析原因",
+        "relatedFormulas": ["Ohms Law"],
+        "relatedComponents": ["battery", "bulb"],
+        "objectivesServed": ["ability[1]", "knowledge[1]"]
+      },
+      {
+        "phase": "conclude",
+        "title": "总结与应用",
+        "description": "归纳并联电路特点，解释家庭电路采用并联的原因",
+        "relatedFormulas": ["Ohms Law"],
+        "relatedComponents": ["battery", "bulb"],
+        "objectivesServed": ["literacy[0]", "literacy[1]"]
+      }
+    ]
+  },
+  "components": [
+    {
+      "id": "battery",
+      "kind": "battery",
+      "props": { "voltage": 9.0 },
+      "anchor": { "x": 100, "y": 100 }
+    },
+    {
+      "id": "bulb1",
+      "kind": "bulb",
+      "props": { "resistance": 18.0, "ratedPower": 4.5 },
+      "anchor": { "x": 320, "y": 60 }
+    },
+    {
+      "id": "bulb2",
+      "kind": "bulb",
+      "props": { "resistance": 18.0, "ratedPower": 4.5 },
+      "anchor": { "x": 320, "y": 160 }
+    }
+  ],
+  "adaptation": {
+    "simplified": "只并联2个相同灯泡，固定电压，观察亮度",
+    "extended": "增加3个以上灯泡并联，引入不同阻值灯泡并联，测量各支路电流验证并联分流特性",
+    "forSpecialNeeds": "提供电路预设方案选择，减少接线操作"
+  },
+  "organization": {
+    "groupSize": 2,
+    "roles": ["接线员", "读数记录员"],
+    "timeAllocation": { "intro": 5, "hypothesis": 5, "explore": 15, "verify": 10, "conclude": 5 },
+    "materials": "每组1套电路元件（电池、灯泡若干、电流表、导线）、记录表"
+  },
+  "connections": [
+    { "from": "battery/positive", "to": "bulb1/a" },
+    { "from": "bulb1/b", "to": "battery/negative" },
+    { "from": "battery/positive", "to": "bulb2/a" },
+    { "from": "bulb2/b", "to": "battery/negative" }
+  ]
+}

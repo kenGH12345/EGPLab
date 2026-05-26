@@ -1,0 +1,6 @@
+﻿Analyzing EGPLab...
+
+warning - lib\domains\buoyancy\canvas\buoyancy_egpspace_snapshot.dart:662:11 - The value of the local variable 'startTime' isn't used. Try removing the variable or using it. - unused_local_variable
+warning - test\t6_t8_buoyancy_test.dart:451:13 - The value of the local variable 'oldVolume' isn't used. Try removing the variable or using it. - unused_local_variable
+
+2 issues found.

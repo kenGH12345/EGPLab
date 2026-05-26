@@ -1,0 +1,22 @@
+kind: screen
+aliases: [detector]
+overrides:
+  - x1
+  - y1
+  - x2
+  - y2
+
+components:
+  - type: ScreenComponent
+    props:
+      x1: 0
+      y1: 0
+      x2: 200
+      y2: 0
+  - type: VisualComponent
+    props:
+      shape: rectangle
+      icon: crop_landscape
+      primaryColor: grey
+      width: 24
+      height: 24

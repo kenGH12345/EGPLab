@@ -1,0 +1,2 @@
+{"schemaVersion":"2.0","sessionId":"wf-20260509-143039","createdAt":"2026-05-09T06:30:39.814Z"}
+{"seq":1,"ts":"2026-05-09T06:30:39.814Z","sessionId":"wf-20260509-143039","kind":"stage_started","stage":"PLAN","taskId":null,"attempt":null,"payload":{"stageInput":"output/architecture-component-atomicity.md"},"causationId":null,"correlationId":null,"snapshotHint":false,"schemaVersion":"2.0"}

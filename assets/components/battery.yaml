@@ -1,0 +1,29 @@
+kind: battery
+aliases: []
+overrides:
+  - voltage
+  - internalResistance
+
+components:
+  - type: VoltageSourceComponent
+    props:
+      voltage: 9.0
+      internalResistance: 0.001
+  - type: ResistanceComponent
+    props:
+      resistance: 0.001
+  - type: PortComponent
+    props:
+      key: positive
+      direction: output
+  - type: PortComponent
+    props:
+      key: negative
+      direction: output
+  - type: VisualComponent
+    props:
+      shape: rectangle
+      icon: battery_full
+      primaryColor: amber
+      width: 64
+      height: 64

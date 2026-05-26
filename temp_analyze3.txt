@@ -1,0 +1,16 @@
+﻿Analyzing EGPLab...                                             
+
+  error - The getter 'shade900' isn't defined for the type 'Color' - lib\core\canvas\experiment_control_panel.dart:146:30 - undefined_getter
+  error - The getter 'shade900' isn't defined for the type 'Color' - lib\core\canvas\experiment_control_panel.dart:203:36 - undefined_getter
+   info - Unnecessary use of string interpolation - lib\core\canvas\experiment_control_panel.dart:243:17 - unnecessary_string_interpolations
+   info - Unnecessary use of string interpolation - lib\core\canvas\experiment_control_panel.dart:247:17 - unnecessary_string_interpolations
+  error - The property 'current' can't be unconditionally accessed because the receiver can be 'null' - lib\domains\circuit\canvas\circuit_canvas.dart:547:25 - unchecked_use_of_nullable_value
+  error - The property 'voltage' can't be unconditionally accessed because the receiver can be 'null' - lib\domains\circuit\canvas\circuit_canvas.dart:561:25 - unchecked_use_of_nullable_value
+
+flutter : 6 issues found. (ran in 2.0s)
+所在位置 行:1 字符: 27
++  cd c:\workspace\EGPLab ; flutter analyze --no-pub 2>&1 | Out-File -F ...
++                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (6 issues found. (ran in 2.0s):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 

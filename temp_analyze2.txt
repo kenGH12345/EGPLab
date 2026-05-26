@@ -1,0 +1,14 @@
+﻿Analyzing 4 items...                                            
+
+warning - The '!' will have no effect because the receiver can't be null - lib\domains\circuit\canvas\circuit_canvas.dart:547:33 - unnecessary_non_null_assertion
+warning - The '!' will have no effect because the receiver can't be null - lib\domains\circuit\canvas\circuit_canvas.dart:561:33 - unnecessary_non_null_assertion
+   info - The import of '../../../core/canvas/experiment_control_panel.dart' is unnecessary because all of the used elements are also provided by the import of '../../../core/canvas/canvas.dart' - lib\domains\lever\canvas\lever_canvas.dart:26:8 - unnecessary_import
+   info - Unnecessary braces in a string interpolation - lib\domains\lever\canvas\lever_canvas.dart:190:20 - unnecessary_brace_in_string_interps
+
+flutter : 4 issues found. (ran in 1.1s)
+所在位置 行:1 字符: 27
++ ... ce\EGPLab ; flutter analyze --no-pub lib/domains/buoyancy/canvas/buoy ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (4 issues found. (ran in 1.1s):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 

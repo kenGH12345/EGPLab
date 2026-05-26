@@ -1,0 +1,15 @@
+TEST: {
+    file: 'test-report.md',
+    requiredSections: ['## '],
+    minLines: 3,
+    description: 'test-report.md must have at least one section with content',
+    evidencePatterns: [
+      /(?:pass|fail|error|skip|✅|❌|PASS|FAIL|ERROR)\b/i,
+      /\d+\s*(?:\/\s*\d+\s*)?(?:test|spec|suite|case)s?\s*(?:pass|fail|run|total)/i,
+      /(?:npm test|jest|mocha|pytest|go test|cargo test|vitest|run-all-tests|dotnet test|mvn test|gradle test)/i,
+      /(?:completion contract|completion-contract-result|end-to-end|端到端)/i,
+    ],
+    evidenceMinMatches: 3,
+    evidenceError: '[EVIDENCE_MISSING] test-report.md lacks real test execution or end-to-end completion evidence. Must contain: (1) pass/fail counts, (2) test runner/command reference, (3) completion contract evidence.',
+    evidenceFixInstruction: 'Run: node workflow/tools/ide-workflow-bridge.js test-execute --project-root . and workflow-stage --stage TEST to execute completion contract. Then include pass/fail counts, command used, and output/completion-contract-result.json evidence in test-report.md.',
+  }

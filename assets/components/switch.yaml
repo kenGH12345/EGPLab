@@ -1,0 +1,28 @@
+kind: switch
+aliases: []
+overrides:
+  - isOpen
+  - resistance
+
+components:
+  - type: SwitchComponent
+    props:
+      isOpen: true
+  - type: ResistanceComponent
+    props:
+      resistance: 0.01
+  - type: PortComponent
+    props:
+      key: a
+      direction: bidirectional
+  - type: PortComponent
+    props:
+      key: b
+      direction: bidirectional
+  - type: VisualComponent
+    props:
+      shape: rectangle
+      icon: toggle_on
+      primaryColor: green
+      width: 64
+      height: 32

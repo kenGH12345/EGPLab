@@ -1,0 +1,2596 @@
+{
+  "schemaVersion": "1.0.0",
+  "description": "Machine-readable domain knowledge for physics experiments in EGPLab. Loaded by DomainKnowledgeLoader and consumed by KnowledgeBackedValidator.",
+  "lastUpdated": "2026-05-12",
+  "domains": {
+    "buoyancy": {
+      "formulas": [
+        {
+          "name": "Archimedes Principle",
+          "expression": "Fb = rho_fluid * g * V_displaced",
+          "symbols": [
+            {"symbol": "Fb", "meaning": "Buoyant force", "unit": "N"},
+            {"symbol": "rho_fluid", "meaning": "Fluid density", "unit": "kg/m3"},
+            {"symbol": "g", "meaning": "Gravitational acceleration", "unit": "m/s2"},
+            {"symbol": "V_displaced", "meaning": "Volume of displaced fluid", "unit": "m3"}
+          ],
+          "source": "Wikipedia - Archimedes principle",
+          "sourceUrl": "https://en.wikipedia.org/wiki/Archimedes%27_principle",
+"verified": true
+        },
+        {
+          "name": "Weight of object",
+          "expression": "W = rho_object * V_object * g",
+          "symbols": [
+            {"symbol": "W", "meaning": "Weight of object", "unit": "N"},
+            {"symbol": "rho_object", "meaning": "Object density", "unit": "kg/m3"},
+            {"symbol": "V_object", "meaning": "Object volume", "unit": "m3"},
+            {"symbol": "g", "meaning": "Gravitational acceleration", "unit": "m/s2"}
+          ],
+          "source": "Newtonian mechanics",
+"verified": true
+        },
+        {
+          "name": "Submersion fraction (floating)",
+          "expression": "f = rho_object / rho_fluid",
+          "symbols": [
+            {"symbol": "f", "meaning": "Fraction of volume submerged", "unit": "dimensionless"},
+            {"symbol": "rho_object", "meaning": "Object density", "unit": "kg/m3"},
+            {"symbol": "rho_fluid", "meaning": "Fluid density", "unit": "kg/m3"}
+          ],
+          "source": "Archimedes corollary",
+"verified": true
+        }
+      ],
+      "constants": [
+        {
+          "name": "water_density",
+          "value": 1000,
+          "unit": "kg/m3",
+          "min": 900,
+          "max": 1050,
+          "source": "Wikipedia - Properties of water"
+        },
+        {
+          "name": "g_acceleration",
+          "value": 9.8,
+          "unit": "m/s2",
+          "min": 9.78,
+          "max": 9.83,
+          "source": "Wikipedia - Gravity of Earth"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "density",
+          "unit": "kg/m3",
+          "min": 1,
+          "max": 25000,
+          "description": "Density of the object immersed in fluid",
+          "constraints": [
+            "Must be > 0",
+            "When rho_object < rho_fluid => object floats",
+            "When rho_object > rho_fluid => object sinks"
+          ]
+        },
+        {
+          "name": "volume",
+          "unit": "m3",
+          "min": 1e-9,
+          "max": 1000,
+          "description": "Volume of the object",
+          "constraints": ["Must be > 0"]
+        },
+        {
+          "name": "mass",
+          "unit": "kg",
+          "min": 1e-6,
+          "max": 100000,
+          "description": "Mass of the object",
+          "constraints": ["Must be > 0", "mass = density * volume"]
+        }
+      ],
+      "gates": [
+        {
+          "id": "CS-B1",
+          "question": "Is density positive for all objects and fluids?",
+          "passCriteria": "rho_fluid > 0 AND rho_object > 0",
+          "severity": "MUST"
+        },
+        {
+          "id": "CS-B2",
+          "question": "Does float/sink behavior match density comparison?",
+          "passCriteria": "If rho_object < rho_fluid THEN object floats (partial submersion). If rho_object > rho_fluid THEN object sinks.",
+          "severity": "MUST"
+        },
+        {
+          "id": "CS-B3",
+          "question": "Is submersion fraction within [0, 1] for floating state?",
+          "passCriteria": "0 <= f <= 1 for floating state. f > 1 implies sink.",
+          "severity": "MUST"
+        },
+        {
+          "id": "CS-B4",
+          "question": "Is buoyant force direction upward?",
+          "passCriteria": "Fb vector points upward. Weight points downward.",
+          "severity": "MUST"
+        },
+        {
+          "id": "CS-B5",
+          "question": "Is apparent weight non-negative for fully submerged object?",
+          "passCriteria": "W_apparent = W - Fb >= 0 for fully submerged object. Negative means it would jet upward (float).",
+          "severity": "SHOULD"
+        }
+      ],
+      "antiPatterns": [
+        {
+          "id": "Anti-B1",
+          "description": "Using rho_object instead of rho_fluid in the buoyancy formula",
+          "correctBehavior": "Fb must use rho_fluid (fluid density) per Archimedes principle",
+          "severity": "CRITICAL"
+        },
+        {
+          "id": "Anti-B2",
+          "description": "Forgetting to distinguish full submersion vs partial submersion in visuals",
+          "correctBehavior": "Floating objects should show partial body above water line",
+          "severity": "HIGH"
+        },
+        {
+          "id": "Anti-B3",
+          "description": "Allowing negative density values",
+          "correctBehavior": "All densities must be strictly positive",
+          "severity": "CRITICAL"
+        },
+        {
+          "id": "Anti-B4",
+          "description": "Mixing units without conversion (e.g., kg and g)",
+          "correctBehavior": "All calculations use SI units consistently",
+          "severity": "HIGH"
+        }
+      ],
+      "canvasConfig": {
+        "canvasWidth": 800,
+        "canvasHeight": 600,
+        "minScale": 0.2,
+        "maxScale": 4.0,
+        "params": {
+          "waterSurfaceY": 200,
+          "containerBottomY": 560,
+          "scaleWidth": 48,
+          "scaleHeight": 72
+        }
+      },
+      "components": [
+        {
+          "kind": "water",
+          "labelZh": "水槽",
+          "description": "Provides fluid medium for displacement; acts as the reference fluid for buoyancy calculations",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "kind": "cork",
+          "labelZh": "软木",
+          "description": "Low-density object (240 kg/m³) that floats; demonstrates partial submersion",
+          "minCount": 1,
+          "maxCount": 3
+        },
+        {
+          "kind": "wood",
+          "labelZh": "木块",
+          "description": "Medium-density object (500 kg/m³) that floats; demonstrates submersion fraction",
+          "minCount": 1,
+          "maxCount": 3
+        },
+        {
+          "kind": "stone",
+          "labelZh": "石头",
+          "description": "High-density object (2500 kg/m³) that sinks; demonstrates full submersion",
+          "minCount": 1,
+          "maxCount": 3
+        },
+        {
+          "kind": "iron_block",
+          "labelZh": "铁块",
+          "description": "Very high-density object (7800 kg/m³) that sinks; demonstrates full submersion with large buoyant force",
+          "minCount": 1,
+          "maxCount": 3
+        },
+        {
+          "kind": "spring_balance",
+          "labelZh": "弹簧测力计",
+          "description": "Measures apparent weight loss (= buoyant force) when object is submerged",
+          "minCount": 0,
+          "maxCount": 2
+        }
+      ],
+      "conceptualAids": [
+        {
+          "kind": "water_surface_line",
+          "labelZh": "水面线",
+          "category": "geometric_reference",
+          "derivedFrom": ["water"],
+          "sourceRef": "人教版八年级下册 §10.1 浮力 图 10.1-3",
+          "renderHint": {"stroke": "solid", "color": "#4A90E2", "thickness": 1.5}
+        },
+        {
+          "kind": "gravity_arrow",
+          "labelZh": "重力箭头 G",
+          "category": "vector_indicator",
+          "derivedFrom": ["cork", "wood", "stone", "iron_block"],
+          "sourceRef": "人教版八年级下册 §10.1 浮力示意图·二力平衡分析",
+          "renderHint": {"color": "#D32F2F", "direction": "down", "label": "G"}
+        },
+        {
+          "kind": "buoyancy_arrow",
+          "labelZh": "浮力箭头 F\u2090",
+          "category": "vector_indicator",
+          "derivedFrom": ["cork", "wood", "stone", "iron_block"],
+          "sourceRef": "人教版八年级下册 §10.1 浮力示意图·阿基米德原理插图",
+          "renderHint": {"color": "#1976D2", "direction": "up", "label": "F\u2090"}
+        }
+      ],
+      "interactions": [
+        {
+          "source": "water",
+          "target": "cork",
+          "mechanism": "Archimedes' principle: displaced fluid exerts upward buoyant force on immersed object",
+          "formula": "Archimedes Principle",
+          "direction": "positive"
+        },
+        {
+          "source": "water",
+          "target": "wood",
+          "mechanism": "Archimedes' principle: displaced fluid exerts upward buoyant force on immersed object",
+          "formula": "Archimedes Principle",
+          "direction": "positive"
+        },
+        {
+          "source": "water",
+          "target": "stone",
+          "mechanism": "Archimedes' principle: displaced fluid exerts upward buoyant force; insufficient to prevent sinking",
+          "formula": "Archimedes Principle",
+          "direction": "positive"
+        },
+        {
+          "source": "cork",
+          "target": "water",
+          "mechanism": "Object displaces fluid equal to submerged volume, raising water level",
+          "formula": "Submersion fraction (floating)",
+          "direction": "bidirectional"
+        },
+        {
+          "source": "wood",
+          "target": "water",
+          "mechanism": "Object displaces fluid equal to submerged volume, raising water level",
+          "formula": "Submersion fraction (floating)",
+          "direction": "bidirectional"
+        },
+        {
+          "source": "stone",
+          "target": "water",
+          "mechanism": "Sinking object displaces fluid equal to its full volume",
+          "formula": "Archimedes Principle",
+          "direction": "bidirectional"
+        },
+        {
+          "source": "spring_balance",
+          "target": "cork",
+          "mechanism": "Measures net downward force (gravity minus buoyancy) on object",
+          "formula": "Weight of object",
+          "direction": "negative"
+        }
+      ],
+      "connections": [
+        {
+          "fromKind": "spring_balance",
+          "fromPort": "hook",
+          "toKind": "cork",
+          "toPort": "top",
+          "type": "physical",
+          "description": "Spring balance suspends object from above"
+        },
+        {
+          "fromKind": "spring_balance",
+          "fromPort": "hook",
+          "toKind": "wood",
+          "toPort": "top",
+          "type": "physical",
+          "description": "Spring balance suspends object from above"
+        },
+        {
+          "fromKind": "spring_balance",
+          "fromPort": "hook",
+          "toKind": "stone",
+          "toPort": "top",
+          "type": "physical",
+          "description": "Spring balance suspends object from above"
+        },
+        {
+          "fromKind": "cork",
+          "fromPort": "body",
+          "toKind": "water",
+          "toPort": "interior",
+          "type": "physical",
+          "description": "Object is immersed in water container"
+        },
+        {
+          "fromKind": "wood",
+          "fromPort": "body",
+          "toKind": "water",
+          "toPort": "interior",
+          "type": "physical",
+          "description": "Object is immersed in water container"
+        },
+        {
+          "fromKind": "stone",
+          "fromPort": "body",
+          "toKind": "water",
+          "toPort": "interior",
+          "type": "physical",
+          "description": "Object is immersed in water container"
+        }
+      ],
+      "verifiedSources": [
+        "https://en.wikipedia.org/wiki/Archimedes%27_principle",
+        "https://en.wikipedia.org/wiki/Properties_of_water",
+        "https://www.engineeringtoolbox.com/density-solids-d_1265.html"
+      ],
+      "verifiedSources": [
+        "https://en.wikipedia.org/wiki/Archimedes%27_principle",
+        "https://en.wikipedia.org/wiki/Properties_of_water",
+        "https://www.engineeringtoolbox.com/density-solids-d_1265.html"
+      ],
+      "limitations": [
+        "Assumes incompressible fluid (constant density)",
+        "Ignores surface tension effects",
+        "Neglects thermal expansion of materials",
+        "Valid only for macroscopic objects"
+      ],
+      "phenomena": [
+        {
+          "id": "PH-B1",
+          "when": "rho_object > rho_fluid",
+          "expectBehavior": "Object sinks to container bottom",
+          "expectBehaviorZh": "物体下沉至容器底部",
+          "expectVisual": "Gradual downward animation from water surface to bottom, no teleporting",
+          "expectVisualZh": "从水面缓慢下移至底部，无瞬移",
+          "expectTiming": "0.5-2 seconds to complete sinking",
+          "expectException": "Even extreme density ratio must show animation transition",
+          "severity": "CRITICAL",
+          "sourceRef": "PhET Buoyancy Simulation + 人教版八年级下册 §10.1"
+        },
+        {
+          "id": "PH-B2",
+          "when": "rho_object < rho_fluid",
+          "expectBehavior": "Object floats with part above water surface",
+          "expectBehaviorZh": "物体漂浮，部分露出水面",
+          "expectVisual": "Object sinks slightly then rises and stabilizes, part exposed above water",
+          "expectVisualZh": "物体先下沉再上浮再稳定，部分露出水面",
+          "expectTiming": "Slight oscillation then stable within 0.3-1 second",
+          "expectException": "No bouncing or oscillation beyond 1 second",
+          "severity": "CRITICAL",
+          "sourceRef": "PhET Buoyancy Simulation"
+        },
+        {
+          "id": "PH-B3",
+          "when": "rho_object == rho_fluid",
+          "expectBehavior": "Object suspends at any depth in fluid",
+          "expectBehaviorZh": "物体悬浮在液体中任意深度",
+          "expectVisual": "Object stays at whatever depth it is placed, no rising or sinking",
+          "expectVisualZh": "物体停留在液体中任意位置，不上浮不下沉",
+          "expectTiming": "Immediate stability, no oscillation",
+          "expectException": "Object should remain at placed position indefinitely",
+          "severity": "MAJOR",
+          "sourceRef": "PhET Buoyancy Simulation"
+        },
+        {
+          "id": "PH-B4",
+          "when": "Density parameter changes suddenly",
+          "expectBehavior": "Object smoothly transitions to new equilibrium position",
+          "expectBehaviorZh": "物体平滑过渡到新位置",
+          "expectVisual": "No teleporting, smooth animated transition to new position",
+          "expectVisualZh": "无瞬移，有平滑动画过渡到新平衡位置",
+          "expectTiming": "Transition takes 0.3-1 second",
+          "expectException": "Even extreme parameter change must show smooth transition",
+          "severity": "CRITICAL",
+          "sourceRef": "§4.5.4.3 compliance checklist + PhET Buoyancy Simulation"
+        },
+        {
+          "id": "PH-B5",
+          "when": "Object immerses in water",
+          "expectBehavior": "Water level rises proportionally to displaced volume",
+          "expectBehaviorZh": "水面上升",
+          "expectVisual": "Water surface line rises as object immerses, displaced volume visible",
+          "expectVisualZh": "水面线随浸入体积上升，排开体积可见",
+          "expectTiming": "Synchronized with object sinking",
+          "expectException": "Water level should never decrease when object enters",
+          "severity": "MAJOR",
+          "sourceRef": "人教版八年级下册 §10.1 阿基米德原理图"
+        },
+        {
+          "id": "PH-B6",
+          "when": "Spring balance suspends object in fluid",
+          "expectBehavior": "Spring balance reading decreases when object is immersed",
+          "expectBehaviorZh": "弹簧秤示数变化",
+          "expectVisual": "Spring balance reading decreases upon immersion, F_buoyancy = Weight - Apparent weight",
+          "expectVisualZh": "浸入后弹簧秤读数减小，浮力=重力-视重",
+          "expectTiming": "Synchronized with object immersion",
+          "expectException": "Reading should match Archimedes principle calculation",
+          "severity": "CRITICAL",
+          "sourceRef": "人教版八年级下册 §10.1 称重法测浮力"
+        }
+      ],
+      "studentInteractions": [
+        {
+          "interactionType": "drag",
+          "labelZh": "拖动物体入水",
+          "affectedComponent": "cork|wood|stone|iron_block",
+          "physicalEffectZh": "物体浸入液体中，排开液体，受浮力作用",
+          "sourceRef": "PhET Buoyancy Simulation - drag objects into fluid"
+        },
+        {
+          "interactionType": "slider",
+          "labelZh": "调节流体密度",
+          "affectedComponent": "water",
+          "physicalEffectZh": "改变流体密度影响浮力大小和浮沉状态",
+          "sourceRef": "PhET Buoyancy Simulation - fluid density slider"
+        },
+        {
+          "interactionType": "slider",
+          "labelZh": "调节物体密度",
+          "affectedComponent": "cork|wood|stone|iron_block",
+          "physicalEffectZh": "改变物体密度影响浮沉状态（浮/悬/沉）",
+          "sourceRef": "PhET Buoyancy Simulation - object density slider"
+        },
+        {
+          "interactionType": "slider",
+          "labelZh": "调节物体体积",
+          "affectedComponent": "cork|wood|stone|iron_block",
+          "physicalEffectZh": "改变物体体积影响排开液体体积和浮力大小",
+          "sourceRef": "PhET Buoyancy Simulation - object volume slider"
+        },
+        {
+          "interactionType": "drag",
+          "labelZh": "弹簧秤悬挂物体",
+          "affectedComponent": "spring_balance",
+          "physicalEffectZh": "悬挂物体测重力，浸入后测视重，差值即浮力",
+          "sourceRef": "人教版八年级下册 §10.1 称重法测浮力"
+        },
+        {
+          "interactionType": "toggle",
+          "labelZh": "切换显示辅助线",
+          "affectedComponent": "conceptualAids",
+          "physicalEffectZh": "显示/隐藏水面线、重力箭头、浮力箭头等辅助可视化元素",
+          "sourceRef": "PhET Buoyancy Simulation - show forces toggle"
+        }
+      ],
+      "referenceBenchmarks": [
+        {
+          "project": "PhET Buoyancy Simulation",
+          "url": "https://phet.colorado.edu/en/simulations/buoyancy",
+          "feature": "Drag objects into fluid, observe float/sink behavior; fluid density slider",
+          "knowledgePoints": ["Archimedes principle", "Float/sink conditions", "Displaced volume"],
+          "borrowablePhenomena": [
+            "Object sinks when rho_object > rho_fluid",
+            "Object floats when rho_object < rho_fluid",
+            "Spring balance reading decreases upon immersion"
+          ],
+          "notToCopy": [
+            "PhET uses Flash/Java-specific rendering; EGPLab uses Flutter Canvas",
+            "PhET animation speed is physics-engine driven; EGPLab uses frame-based animation"
+          ]
+        },
+        {
+          "project": "人教版八年级下册 §10.1 浮力",
+          "url": "n/a (textbook)",
+          "feature": "称重法测浮力实验（弹簧秤吊挂法）",
+          "knowledgePoints": ["F_buoyancy = G - F_apparent", "浮力方向竖直向上", "浮力产生原因：上下表面压力差"],
+          "borrowablePhenomena": [
+            "弹簧秤示数随浸入深度增加而减小（最终稳定为 G - F_buoyancy）",
+            "浸入过程中水面上升",
+            "物体完全浸没后浮力不再随深度变化"
+          ],
+          "notToCopy": [
+            "教材使用玻璃器材和标准砝码；EGPLab 使用虚拟元件和安全替代品",
+            "教材实验是手动操作和读数；EGPLab 使用交互式拖放和实时计算"
+          ]
+        }
+      ],
+      "invariants": [
+        {
+          "id": "INV-B1",
+          "description": "Buoyant force always points upward (opposite to gravity)",
+          "descriptionZh": "浮力方向始终竖直向上（与重力相反）",
+          "expression": "F_buoyancy · g_hat > 0",
+          "severity": "CRITICAL"
+        },
+        {
+          "id": "INV-B2",
+          "description": "Buoyant force magnitude equals weight of displaced fluid",
+          "descriptionZh": "浮力大小等于排开液体的重力",
+          "expression": "F_buoyancy = rho_fluid * g * V_displaced",
+          "severity": "CRITICAL"
+        },
+        {
+          "id": "INV-B3",
+          "description": "Floating objects: submersion fraction equals density ratio",
+          "descriptionZh": "漂浮物体：浸没比例等于密度比",
+          "expression": "V_submerged / V_object = rho_object / rho_fluid  (when floating)",
+          "severity": "HIGH"
+        },
+        {
+          "id": "INV-B4",
+          "description": "Water level never decreases when an object enters the fluid",
+          "descriptionZh": "物体进入液体时水面不会下降",
+          "expression": "h_water_after >= h_water_before",
+          "severity": "HIGH"
+        }
+      ],
+      "solverProfiles": [
+        {
+          "id": "SOLVER-B1",
+          "name": "Buoyancy equilibrium solver",
+          "descriptionZh": "浮力平衡求解器",
+          "algorithm": "Iterative position solver: apply F_buoyancy and F_gravity, compute net force, update position with damping until |net_force| < epsilon",
+          "parameters": ["density_object", "density_fluid", "volume_object", "gravity"],
+          "convergenceCriteria": "net_force < 1e-6 N OR position change < 0.1 pixel/frame for 10 consecutive frames"
+        }
+      ],
+      "_adaptationNote": "浮力实验改造与组织方案基于人教版八年级下册教师用书和 PhET Buoyancy Simulation 的教学建议。搜索证据：人教版配套教师用书建议分组4人、40分钟课时；PhET Simulations 提供分步探究指导。",
+      "adaptation": {
+        "equipmentAlternatives": [
+          {"original": "量筒", "alternative": "大号透明塑料杯（标刻度）", "reasonZh": "替代玻璃量筒，更安全"},
+          {"original": "铁块/铜块", "alternative": "鹅卵石/螺母", "reasonZh": "常见物品替代，降低采购难度"}
+        ],
+        "difficultyLevels": [
+          {"level": 1, "descriptionZh": "仅观察浮沉现象，记录哪些物体浮/沉", "objectives": ["观察浮沉现象", "分类浮沉物体"]},
+          {"level": 2, "descriptionZh": "使用称重法测浮力，记录示数变化", "objectives": ["称重法测浮力", "验证F浮=G-F视"]},
+          {"level": 3, "descriptionZh": "探究浮力与密度/体积关系，推导阿基米德原理", "objectives": ["探究浮力大小因素", "推导F浮=ρ液gV排"]}
+        ],
+        "timeAllocation": {"minutes": 40, "breakdownZh": "讲解5分钟 + 演示5分钟 + 分组实验20分钟 + 汇报讨论10分钟"},
+        "realWorldConnection": "潜水艇浮沉原理、热气球升空、轮船载重线"
+      },
+      "organization": {
+        "teachingModel": "5E教学模式（Engage-Explore-Explain-Elaborate-Evaluate）",
+        "groupSize": 4,
+        "rolesZh": ["操作员（拖动物体/调节参数）", "记录员（记录数据/现象）", "观察员（观察现象/验证）", "汇报员（总结/展示）"],
+        "collaborationModelZh": "小组内轮流操作，数据共享，共同总结规律",
+        "safetyProtocolsZh": ["玻璃器材轻拿轻放", "水槽不要打翻", "弹簧秤不要超过量程"]
+      },
+      "_adaptationNote": "浮力实验改造与组织方案基于人教版八年级下册教师用书和 PhET Simulation 的教学建议。搜索证据：人教版配套教师用书建议分组4人、40分钟课时；PhET Simulations 提供分步探究指导。",
+      "verifiedSources": [
+        "https://phet.colorado.edu/en/simulations/buoyancy",
+        "人教版八年级下册教师用书 §10.1"
+      ]
+    },
+    "optics_reflection": {
+      "formulas": [
+        {
+          "name": "Law of Reflection",
+          "expression": "theta_reflection = theta_incidence",
+          "symbols": [
+            {"symbol": "theta_incidence", "meaning": "Angle between incident ray and surface normal", "unit": "degrees"},
+            {"symbol": "theta_reflection", "meaning": "Angle between reflected ray and surface normal", "unit": "degrees"}
+          ],
+          "source": "Wikipedia - Specular reflection",
+          "sourceUrl": "https://en.wikipedia.org/wiki/Specular_reflection",
+"verified": true
+        }
+      ],
+      "constants": [
+        {
+          "name": "n_air",
+          "value": 1.0,
+          "unit": "dimensionless",
+          "min": 1.0,
+          "max": 1.0003,
+          "source": "Wikipedia - Refractive index"
+        },
+        {
+          "name": "n_water",
+          "value": 1.33,
+          "unit": "dimensionless",
+          "min": 1.329,
+          "max": 1.333,
+          "source": "Wikipedia - Refractive index"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "incidenceAngle",
+          "unit": "degrees",
+          "min": 0,
+          "max": 90,
+          "description": "Angle of incidence measured from surface normal",
+          "constraints": ["Must be within [0, 90]"]
+        }
+      ],
+      "gates": [
+        {
+          "id": "CS-O1",
+          "question": "Does reflection angle exactly equal incidence angle?",
+          "passCriteria": "theta_reflection == theta_incidence",
+          "severity": "MUST"
+        },
+        {
+          "id": "CS-O2",
+          "question": "Are incidence/reflection angles within [0, 90] degrees?",
+          "passCriteria": "0 <= theta <= 90",
+          "severity": "MUST"
+        },
+        {
+          "id": "CS-O3",
+          "question": "For plane mirror, is image virtual and symmetrically behind mirror?",
+          "passCriteria": "Image distance behind mirror equals object distance in front",
+          "severity": "SHOULD"
+        }
+      ],
+      "antiPatterns": [
+        {
+          "id": "Anti-O1",
+          "description": "Reflection angle does not equal incidence angle",
+          "correctBehavior": "Strict equality: theta_reflection = theta_incidence",
+          "severity": "CRITICAL"
+        },
+        {
+          "id": "Anti-O2",
+          "description": "Angle exceeds 90 degrees for incidence on a flat mirror",
+          "correctBehavior": "Mirror surface is a hard boundary; incident rays beyond grazing are invalid",
+          "severity": "CRITICAL"
+        }
+      ],
+      "components": [
+        {
+          "kind": "light_source",
+          "labelZh": "光源",
+          "description": "Emits a collimated ray of light toward the mirror surface",
+          "minCount": 1,
+          "maxCount": 3
+        },
+        {
+          "kind": "mirror",
+          "labelZh": "平面镜",
+          "description": "Reflects incident light according to law of reflection; defines the reflecting surface",
+          "minCount": 1,
+          "maxCount": 2
+        }
+      ],
+      "conceptualAids": [
+        {
+          "kind": "normal_line",
+          "labelZh": "法线",
+          "category": "geometric_reference",
+          "derivedFrom": ["mirror"],
+          "sourceRef": "人教版八年级上册 §4.2 光的反射 图 4.2-3：过入射点垂直于镜面的虚线",
+          "renderHint": {"stroke": "dashed", "color": "#888888", "thickness": 1.0}
+        },
+        {
+          "kind": "incidence_angle_arc",
+          "labelZh": "入射角弧 θᵢ",
+          "category": "annotation",
+          "derivedFrom": ["light_source", "mirror"],
+          "sourceRef": "人教版八年级上册 §4.2 光的反射 图 4.2-3：入射光线与法线夹角标注",
+          "renderHint": {"color": "#FF9800", "label": "\u03b8\u1d62"}
+        },
+        {
+          "kind": "reflection_angle_arc",
+          "labelZh": "反射角弧 θ\u1d63",
+          "category": "annotation",
+          "derivedFrom": ["mirror"],
+          "sourceRef": "人教版八年级上册 §4.2 光的反射 图 4.2-3：反射光线与法线夹角标注",
+          "renderHint": {"color": "#FF9800", "label": "\u03b8\u1d63"}
+        }
+      ],
+      "interactions": [
+        {
+          "source": "light_source",
+          "target": "mirror",
+          "mechanism": "Law of Reflection: incident ray strikes mirror surface and reflects with equal angle",
+          "formula": "Law of Reflection",
+          "direction": "positive"
+        },
+        {
+          "source": "mirror",
+          "target": "light_source",
+          "mechanism": "Mirror surface reflects ray; virtual image forms behind mirror at equal distance",
+          "formula": "Law of Reflection",
+          "direction": "positive"
+        }
+      ],
+      "connections": [
+        {
+          "fromKind": "light_source",
+          "fromPort": "emitter",
+          "toKind": "mirror",
+          "toPort": "surface",
+          "type": "energy_flow",
+          "description": "Light ray travels from source to mirror surface"
+        }
+      ],
+      "canvasConfig": {
+        "canvasWidth": 800,
+        "canvasHeight": 600,
+        "minScale": 0.2,
+        "maxScale": 4.0
+      },
+      "verifiedSources": [
+        "https://en.wikipedia.org/wiki/Specular_reflection",
+        "http://hyperphysics.phy-astr.gsu.edu/hbase/phyopt/fresnel.html"
+      ],
+      "limitations": [
+        "Assumes perfectly smooth (specular) surface",
+        "Valid for plane mirrors only (curved mirrors use different law)",
+        "Neglects absorption and scattering losses"
+      ],
+      "phenomena": [
+        {
+          "id": "PH-R1",
+          "when": "Light ray hits mirror surface",
+          "expectBehavior": "Reflected ray exits according to law of reflection",
+          "expectBehaviorZh": "反射光线按反射定律射出",
+          "expectVisual": "Incident angle equals reflection angle, normal perpendicular to mirror surface",
+          "expectVisualZh": "入射角=反射角，法线垂直于镜面",
+          "expectTiming": "Immediate, no delay",
+          "expectException": "Even at grazing incidence, law of reflection holds",
+          "severity": "CRITICAL",
+          "sourceRef": "PhET Bending Light Simulation"
+        },
+        {
+          "id": "PH-R2",
+          "when": "Incident angle is adjusted",
+          "expectBehavior": "Reflection angle changes synchronously to match incident angle",
+          "expectBehaviorZh": "反射角同步变化",
+          "expectVisual": "Incident angle arc and reflection angle arc update simultaneously, remaining equal",
+          "expectVisualZh": "入射角弧和反射角弧同步更新，保持相等",
+          "expectTiming": "Immediate synchronization with drag",
+          "expectException": "Angles must always be equal, no lag",
+          "severity": "CRITICAL",
+          "sourceRef": "人教版八年级上册 §4.2 反射定律"
+        },
+        {
+          "id": "PH-R3",
+          "when": "Incident angle equals 0 degrees",
+          "expectBehavior": "Reflected ray travels back along normal direction",
+          "expectBehaviorZh": "光线沿法线方向反射",
+          "expectVisual": "Incident and reflected rays both along normal, overlapping",
+          "expectVisualZh": "入射光线和反射光线均沿法线，重合",
+          "expectTiming": "Immediate",
+          "expectException": "Both rays should perfectly overlap when perpendicular to mirror",
+          "severity": "MAJOR",
+          "sourceRef": "教材特殊角度演示"
+        }
+      ],
+      "studentInteractions": [
+        {
+          "interactionType": "drag",
+          "labelZh": "拖动光源改变入射角",
+          "affectedComponent": "light_source",
+          "physicalEffectZh": "入射角改变，反射角同步改变",
+          "sourceRef": "PhET Bending Light Simulation - drag light source"
+        },
+        {
+          "interactionType": "drag",
+          "labelZh": "拖动镜面位置",
+          "affectedComponent": "mirror",
+          "physicalEffectZh": "镜面移动，入射点改变，反射光线随之变化",
+          "sourceRef": "PhET Bending Light Simulation - drag mirror"
+        },
+        {
+          "interactionType": "toggle",
+          "labelZh": "显示/隐藏法线",
+          "affectedComponent": "conceptualAids",
+          "physicalEffectZh": "显示法线辅助观察入射角和反射角的关系",
+          "sourceRef": "PhET Bending Light Simulation - show normal toggle"
+        },
+        {
+          "interactionType": "toggle",
+          "labelZh": "显示/隐藏角度标注",
+          "affectedComponent": "conceptualAids",
+          "physicalEffectZh": "显示角度数值辅助验证入射角=反射角",
+          "sourceRef": "PhET Bending Light Simulation - show angles toggle"
+        }
+      ],
+      "_interactionNote": "光学反射实验学生交互操作基于 PhET Bending Light Simulation 和人教版八年级上册 §4.2 教材实验步骤。搜索证据：PhET Bending Light Simulation (https://phet.colorado.edu/en/simulations/bending-light) 提供拖动光源、移动镜面、显示法线等交互；人教版教材实验包括手电筒+平面镜探究反射定律。",
+      "referenceBenchmarks": [
+        {
+          "project": "PhET Bending Light Simulation",
+          "url": "https://phet.colorado.edu/en/simulations/bending-light",
+          "feature": "Drag light source, move mirror, show normal line; observe reflection angles",
+          "knowledgePoints": ["Law of reflection", "Angle of incidence = Angle of reflection", "Normal line"],
+          "borrowablePhenomena": [
+            "Reflected ray angle equals incident ray angle (θi = θr)",
+            "Normal line is perpendicular to mirror surface",
+            "Incident ray, reflected ray, and normal are coplanar"
+          ],
+          "notToCopy": [
+            "PhET uses ray-tracing rendering engine; EGPLab uses Flutter Canvas custom painter",
+            "PhET supports total internal reflection; EGPLab focuses on specular reflection only"
+          ]
+        },
+        {
+          "project": "人教版八年级上册 §4.2 光的反射",
+          "url": "n/a (textbook)",
+          "feature": "手电筒+平面镜探究反射定律实验",
+          "knowledgePoints": ["反射定律三线共面", "入射角=反射角", "法线垂直于镜面"],
+          "borrowablePhenomena": [
+            "调整入射角，反射角同步变化且始终相等",
+            "法线始终垂直于镜面",
+            "入射光线、反射光线、法线在同一平面内"
+          ],
+          "notToCopy": [
+            "教材使用纸板做光屏显示光路；EGPLab 使用虚拟光屏组件",
+            "教材实验是手动操作；EGPLab 使用交互式拖放"
+          ]
+        }
+      ],
+      "phenomena": [
+        {
+          "id": "PH-R1",
+          "when": "Light ray hits mirror surface",
+          "expectBehavior": "Reflected ray appears on same side of normal as incident ray",
+          "expectBehaviorZh": "反射光线出现在法线同侧（入射光线一侧）",
+          "expectVisual": "Reflected ray appears symmetrically about normal, angle equal to incident angle",
+          "expectVisualZh": "反射光线关于法线对称，角度等于入射角",
+          "expectTiming": "Immediate reflection display upon ray hitting mirror",
+          "expectException": "Even at grazing angles, reflected ray must appear",
+          "severity": "CRITICAL",
+          "sourceRef": "PhET Bending Light Simulation + 人教版八年级上册 §4.2"
+        },
+        {
+          "id": "PH-R2",
+          "when": "Incident angle changes",
+          "expectBehavior": "Reflected angle changes to match incident angle (θr = θi)",
+          "expectBehaviorZh": "反射角随入射角变化，始终相等（θr = θi）",
+          "expectVisual": "Reflected ray rotates in sync with incident ray, always symmetric about normal",
+          "expectVisualZh": "反射光线随入射光线同步旋转，始终关于法线对称",
+          "expectTiming": "Immediate update, no lag visible",
+          "expectException": "Angle equality must hold within 1 degree tolerance",
+          "severity": "CRITICAL",
+          "sourceRef": "PhET Bending Light Simulation"
+        },
+        {
+          "id": "PH-R3",
+          "when": "Normal line toggle is activated",
+          "expectBehavior": "Dashed normal line appears perpendicular to mirror surface at incidence point",
+          "expectBehaviorZh": "虚线法线出现在入射点且垂直于镜面",
+          "expectVisual": "Dashed line perpendicular to mirror, passing through incidence point",
+          "expectVisualZh": "虚线垂直于镜面，穿过入射点",
+          "expectTiming": "Immediate display upon toggle",
+          "expectException": "Normal must always be perpendicular to mirror surface",
+          "severity": "MAJOR",
+          "sourceRef": "人教版八年级上册 §4.2 图4.2-2"
+        },
+        {
+          "id": "PH-R4",
+          "when": "Mirror angle changes (mirror rotates)",
+          "expectBehavior": "Normal line rotates with mirror, reflected ray updates accordingly",
+          "expectBehaviorZh": "法线随镜面旋转，反射光线相应更新",
+          "expectVisual": "Normal remains perpendicular to mirror, reflected angle adjusts to new normal",
+          "expectVisualZh": "法线始终垂直于镜面，反射角相对新法线调整",
+          "expectTiming": "0.2-0.5 second transition",
+          "expectException": "All angles must recalculate correctly after mirror rotation",
+          "severity": "HIGH",
+          "sourceRef": "PhET Bending Light Simulation"
+        },
+        {
+          "id": "PH-R5",
+          "when": "Angle annotations toggle is activated",
+          "expectBehavior": "Numerical values for θi and θr are displayed near the normal",
+          "expectBehaviorZh": "法线附近显示入射角和反射角的数值",
+          "expectVisual": "Angle values with arc symbols between ray and normal",
+          "expectVisualZh": "射线与法线之间带弧线符号的角度数值",
+          "expectTiming": "Immediate display upon toggle",
+          "expectException": "Displayed angles must satisfy θi = θr",
+          "severity": "MAJOR",
+          "sourceRef": "PhET Bending Light Simulation - show angles"
+        }
+      ],
+      "invariants": [
+        {
+          "id": "INV-R1",
+          "description": "Law of reflection: angle of incidence equals angle of reflection",
+          "descriptionZh": "反射定律：入射角等于反射角",
+          "expression": "θi == θr  (always, for specular reflection)",
+          "severity": "CRITICAL"
+        },
+        {
+          "id": "INV-R2",
+          "description": "Incident ray, reflected ray, and normal are coplanar",
+          "descriptionZh": "入射光线、反射光线和法线在同一平面内",
+          "expression": "coplanar(incident_ray, reflected_ray, normal) == true",
+          "severity": "HIGH"
+        },
+        {
+          "id": "INV-R3",
+          "description": "Normal line is always perpendicular to mirror surface at incidence point",
+          "descriptionZh": "法线始终垂直于镜面入射点",
+          "expression": "angle(normal, mirror_surface) == 90°",
+          "severity": "HIGH"
+        }
+      ],
+      "solverProfiles": [
+        {
+          "id": "SOLVER-R1",
+          "name": "Reflection angle solver",
+          "descriptionZh": "反射角求解器",
+          "algorithm": "Direct computation: θr = θi; reflected ray direction = reflect(incident_dir, normal); compute intersection with mirror plane",
+          "parameters": ["incident_angle", "mirror_orientation", "normal_direction"],
+          "convergenceCriteria": "N/A (deterministic computation, no iteration needed)"
+        }
+      ],
+      "adaptation": {
+        "equipmentAlternatives": [
+          {"original": "激光笔", "alternative": "手电筒+狭缝", "reasonZh": "更安全，避免激光伤害眼睛"},
+          {"original": "平面镜", "alternative": "光滑金属板/镜面纸", "reasonZh": "降低器材成本"},
+          {"original": "量角器", "alternative": "纸质打印量角器", "reasonZh": "便于每位学生使用"}
+        ],
+        "difficultyLevels": [
+          {"level": 1, "descriptionZh": "仅观察反射现象，记录入射角和反射角", "objectives": ["观察反射现象", "记录角度数据"]},
+          {"level": 2, "descriptionZh": "探究反射定律，验证入射角=反射角", "objectives": ["探究反射定律", "验证θi=θr"]},
+          {"level": 3, "descriptionZh": "探究漫反射和镜面反射的区别，探究多面镜反射", "objectives": ["区分漫反射/镜面反射", "探究多镜面反射"]}
+        ],
+        "timeAllocation": {"minutes": 40, "breakdownZh": "讲解5分钟 + 演示5分钟 + 分组实验20分钟 + 汇报讨论10分钟"},
+        "realWorldConnection": "潜望镜原理、后视镜反射、光导纤维全反射"
+      },
+      "organization": {
+        "teachingModel": "5E教学模式（Engage-Explore-Explain-Elaborate-Evaluate）",
+        "groupSize": 4,
+        "rolesZh": ["操作员（拖动光源/镜面）", "记录员（记录角度数据）", "观察员（观察反射现象）", "汇报员（总结/展示）"],
+        "collaborationModelZh": "小组内轮流操作，数据共享，共同总结规律",
+        "safetyProtocolsZh": ["激光笔不要照射眼睛", "镜面轻拿轻放", "暗室环境下注意安全"]
+      },
+      "_adaptationNote": "光学反射实验改造与组织方案基于人教版八年级上册教师用书和 PhET Bending Light Simulation 的教学建议。搜索证据：人教版配套教师用书建议分组4人、40分钟课时；PhET Simulations 提供交互式分步探究指导。"
+    },
+    "lever": {
+      "formulas": [
+        {
+          "name": "Torque / Moment",
+          "expression": "M = F * L",
+          "symbols": [
+            {"symbol": "M", "meaning": "Moment (torque)", "unit": "Nm"},
+            {"symbol": "F", "meaning": "Force applied perpendicular to lever arm", "unit": "N"},
+            {"symbol": "L", "meaning": "Perpendicular distance from fulcrum", "unit": "m"}
+          ],
+          "source": "Wikipedia - Lever",
+          "sourceUrl": "https://en.wikipedia.org/wiki/Lever",
+"verified": true
+        },
+        {
+          "name": "Lever equilibrium",
+          "expression": "F1 * L1 = F2 * L2",
+          "symbols": [
+            {"symbol": "F1", "meaning": "Effort force", "unit": "N"},
+            {"symbol": "L1", "meaning": "Effort arm length", "unit": "m"},
+            {"symbol": "F2", "meaning": "Load force", "unit": "N"},
+            {"symbol": "L2", "meaning": "Load arm length", "unit": "m"}
+          ],
+          "source": "Wikipedia - Lever",
+"verified": true
+        }
+      ],
+      "constants": [
+        {
+          "name": "g_acceleration",
+          "value": 9.8,
+          "unit": "m/s2",
+          "min": 9.78,
+          "max": 9.83,
+          "source": "Wikipedia - Gravity of Earth"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "armLength",
+          "unit": "m",
+          "min": 0.01,
+          "max": 100,
+          "description": "Length of lever arm from fulcrum",
+          "constraints": ["Must be > 0"]
+        },
+        {
+          "name": "force",
+          "unit": "N",
+          "min": -10000,
+          "max": 10000,
+          "description": "Force applied on lever arm",
+          "constraints": ["Magnitude should be non-negative; sign indicates direction"]
+        },
+        {
+          "name": "mass",
+          "unit": "kg",
+          "min": 0.01,
+          "max": 50,
+          "description": "Mass of weight hanging on lever beam",
+          "constraints": ["Must be > 0"]
+        },
+        {
+          "name": "pivotX",
+          "unit": "m",
+          "min": 0.01,
+          "max": 2.0,
+          "description": "Pivot/fulcrum position measured from left end of beam",
+          "constraints": ["Must be within (0, beam.length)", "pivotX = length/2 for symmetric lever"]
+        }
+      ],
+      "gates": [
+        {
+          "id": "CS-L1",
+          "question": "Are all lever arm lengths positive?",
+          "passCriteria": "L1 > 0 and L2 > 0",
+          "severity": "MUST"
+        },
+        {
+          "id": "CS-L2",
+          "question": "At equilibrium, do clockwise and counter-clockwise moments balance?",
+          "passCriteria": "Sum(clockwise moments) == Sum(counter-clockwise moments)",
+          "severity": "MUST"
+        }
+      ],
+      "antiPatterns": [
+        {
+          "id": "Anti-L1",
+          "description": "Negative or zero lever arm length",
+          "correctBehavior": "Lever arm length must be strictly positive (distance is always positive)",
+          "severity": "CRITICAL"
+        }
+      ],
+      "components": [
+        {
+          "kind": "lever_beam",
+          "labelZh": "杠杆",
+          "description": "Rigid bar that rotates around the fulcrum; transfers force via torque",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "kind": "fulcrum",
+          "labelZh": "支点",
+          "description": "Fixed pivot point around which the lever beam rotates",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "kind": "weight",
+          "labelZh": "砡码",
+          "description": "Mass that applies gravitational force at a specific position on the lever beam",
+          "minCount": 1,
+          "maxCount": 6
+        }
+      ],
+      "conceptualAids": [
+        {
+          "kind": "force_arrow_F1",
+          "labelZh": "动力箭头 F₁",
+          "category": "vector_indicator",
+          "derivedFrom": ["weight", "lever_beam"],
+          "sourceRef": "人教版八年级下册 §12.1 杠杆 图 12.1-3：动力与动力臂示意图",
+          "renderHint": {"color": "#D32F2F", "direction": "down", "label": "F\u2081"}
+        },
+        {
+          "kind": "force_arrow_F2",
+          "labelZh": "阐力箭头 F₂",
+          "category": "vector_indicator",
+          "derivedFrom": ["weight", "lever_beam"],
+          "sourceRef": "人教版八年级下册 §12.1 杠杆 图 12.1-3：阻力与阻力臂示意图",
+          "renderHint": {"color": "#1976D2", "direction": "down", "label": "F\u2082"}
+        },
+        {
+          "kind": "arm_dashed_L1",
+          "labelZh": "动力臂 L₁",
+          "category": "annotation",
+          "derivedFrom": ["fulcrum", "weight"],
+          "sourceRef": "人教版八年级下册 §12.1 杠杆：支点到动力作用线的垂直虚线",
+          "renderHint": {"stroke": "dashed", "color": "#D32F2F", "label": "L\u2081"}
+        },
+        {
+          "kind": "arm_dashed_L2",
+          "labelZh": "阻力臂 L₂",
+          "category": "annotation",
+          "derivedFrom": ["fulcrum", "weight"],
+          "sourceRef": "人教版八年级下册 §12.1 杠杆：支点到阻力作用线的垂直虚线",
+          "renderHint": {"stroke": "dashed", "color": "#1976D2", "label": "L\u2082"}
+        },
+        {
+          "kind": "fulcrum_marker",
+          "labelZh": "支点标记 O",
+          "category": "annotation",
+          "derivedFrom": ["fulcrum"],
+          "sourceRef": "人教版八年级下册 §12.1 杠杆：支点 O 标注",
+          "renderHint": {"color": "#222222", "shape": "triangle", "label": "O"}
+        },
+        {
+          "kind": "force_arrow_L1",
+          "labelZh": "力矩标签 M₁",
+          "category": "annotation",
+          "derivedFrom": ["weight", "lever_beam"],
+          "sourceRef": "PhET Balancing Act Simulation - moment labels",
+          "renderHint": {"color": "#D32F2F", "label": "M₁", "associatedWith": "force_arrow_F1"}
+        },
+        {
+          "kind": "force_arrow_L2",
+          "labelZh": "力矩标签 M₂",
+          "category": "annotation",
+          "derivedFrom": ["weight", "lever_beam"],
+          "sourceRef": "PhET Balancing Act Simulation - moment labels",
+          "renderHint": {"color": "#1976D2", "label": "M₂", "associatedWith": "force_arrow_F2"}
+        }
+      ],
+      "interactions": [
+        {
+          "source": "weight",
+          "target": "lever_beam",          "mechanism": "Gravity creates torque (moment) at the position where weight is placed",
+          "formula": "Torque / Moment",
+          "direction": "positive"
+        },
+        {
+          "source": "lever_beam",
+          "target": "lever_beam",
+          "mechanism": "Lever equilibrium: sum of clockwise moments equals sum of counter-clockwise moments",
+          "formula": "Lever equilibrium",
+          "direction": "bidirectional"
+        }
+      ],
+      "connections": [
+        {
+          "fromKind": "fulcrum",
+          "fromPort": "top",
+          "toKind": "lever_beam",
+          "toPort": "pivot",
+          "type": "physical",
+          "description": "Fulcrum supports the lever beam at its pivot point"
+        },
+        {
+          "fromKind": "weight",
+          "fromPort": "bottom",
+          "toKind": "lever_beam",
+          "toPort": "position",
+          "type": "physical",
+          "description": "Weight hangs from lever beam at a specific position along its length"
+        }
+      ],
+      "canvasConfig": {
+        "canvasWidth": 800,
+        "canvasHeight": 600,
+        "minScale": 0.2,
+        "maxScale": 4.0,
+        "params": {
+          "pixelsPerMeter": 480,
+          "baselineY": 300,
+          "pivotScreenX": 400
+        }
+      },
+      "verifiedSources": [
+        "https://en.wikipedia.org/wiki/Lever",
+        "https://www.khanacademy.org/science/physics/torque-and-angular-momentum"
+      ],
+      "limitations": [
+        "Assumes rigid, massless lever",
+        "Neglects friction at fulcrum",
+        "Forces assumed perfectly perpendicular to arm"
+      ],
+      "phenomena": [
+        {
+          "id": "PH-L1",
+          "when": "F1*L1 > F2*L2",
+          "expectBehavior": "Lever tilts toward side with larger torque",
+          "expectBehaviorZh": "杠杆向力矩大的一侧倾斜",
+          "expectVisual": "Tilt angle proportional to torque difference, at least 5 degrees perceptible",
+          "expectVisualZh": "倾斜角度与力矩差成比例，至少5°可感知",
+          "expectTiming": "0.3-1 second transition",
+          "expectException": "Even small torque difference must produce visible tilt",
+          "severity": "CRITICAL",
+          "sourceRef": "PhET Balancing Act Simulation"
+        },
+        {
+          "id": "PH-L2",
+          "when": "F1*L1 == F2*L2",
+          "expectBehavior": "Lever is horizontal and balanced",
+          "expectBehaviorZh": "杠杆水平平衡",
+          "expectVisual": "Lever in horizontal position, no tilt",
+          "expectVisualZh": "杠杆呈水平状态，无倾斜",
+          "expectTiming": "Immediate stability",
+          "expectException": "Perfect balance should show perfectly horizontal lever",
+          "severity": "CRITICAL",
+          "sourceRef": "人教版八年级下册 §12.1 杠杆平衡条件"
+        },
+        {
+          "id": "PH-L3",
+          "when": "Weight is added or removed",
+          "expectBehavior": "Lever smoothly transitions to new equilibrium position",
+          "expectBehaviorZh": "杠杆平滑过渡到新平衡位",
+          "expectVisual": "No teleporting, animated transition to new position",
+          "expectVisualZh": "无瞬移，有过渡动画到新位置",
+          "expectTiming": "0.3-1 second transition",
+          "expectException": "Even rapid weight changes must show smooth animation",
+          "severity": "CRITICAL",
+          "sourceRef": "§4.5.4.3 compliance checklist + PhET Balancing Act Simulation"
+        },
+        {
+          "id": "PH-L4",
+          "when": "Weight is placed on lever arm",
+          "expectBehavior": "Force arrows and moment arm dashed lines are displayed",
+          "expectBehaviorZh": "力臂虚线和力箭头显示",
+          "expectVisual": "Effort/resistance arrows along force direction, moment arm dashed lines perpendicular from fulcrum to force line of action",
+          "expectVisualZh": "动力/阻力箭头沿力的方向，力臂虚线从支点到力的作用线垂直",
+          "expectTiming": "Immediate display upon weight placement",
+          "expectException": "Arrows must point in correct force direction, dashed lines must be perpendicular",
+          "severity": "MAJOR",
+          "sourceRef": "人教版八年级下册 §12.1 图12.1-3"
+        },
+        {
+          "id": "PH-L5",
+          "when": "Torques are unbalanced",
+          "expectBehavior": "Torque values (F*L) are visible on lever arm",
+          "expectBehaviorZh": "力矩值在杠杆臂上可见显示",
+          "expectVisual": "Torque numerical values displayed on corresponding side of lever",
+          "expectVisualZh": "力矩数值标注在对应侧",
+          "expectTiming": "Immediate display",
+          "expectException": "Values must update in real-time as weights change",
+          "severity": "MAJOR",
+          "sourceRef": "PhET Balancing Act Simulation"
+        }
+      ],
+      "studentInteractions": [
+        {
+          "interactionType": "drag",
+          "labelZh": "拖动砝码到杠杆上",
+          "affectedComponent": "weight",
+          "physicalEffectZh": "砝码放置位置改变力臂长度，影响力矩大小",
+          "sourceRef": "PhET Balancing Act Simulation - drag weights onto beam"
+        },
+        {
+          "interactionType": "drag",
+          "labelZh": "拖动支点位置",
+          "affectedComponent": "fulcrum",
+          "physicalEffectZh": "支点移动改变两侧力臂长度，影响平衡状态",
+          "sourceRef": "PhET Balancing Act Simulation - move fulcrum"
+        },
+        {
+          "interactionType": "slider",
+          "labelZh": "调节砝码数量/质量",
+          "affectedComponent": "weight",
+          "physicalEffectZh": "改变作用力大小，影响力矩和平衡条件",
+          "sourceRef": "PhET Balancing Act Simulation - adjust weight mass"
+        },
+        {
+          "interactionType": "toggle",
+          "labelZh": "显示/隐藏力臂标注",
+          "affectedComponent": "conceptualAids",
+          "physicalEffectZh": "显示力臂虚线和力箭头辅助理解杠杆原理",
+          "sourceRef": "人教版八年级下册 §12.1 图12.1-3"
+        },
+        {
+          "interactionType": "toggle",
+          "labelZh": "显示/隐藏力矩数值",
+          "affectedComponent": "lever_beam",
+          "physicalEffectZh": "显示两侧力矩值辅助验证平衡条件F1L1=F2L2",
+          "sourceRef": "PhET Balancing Act Simulation - show values toggle"
+        }
+      ],
+      "_interactionNote": "杠杆实验学生交互操作基于 PhET Balancing Act Simulation 和人教版八年级下册 §12.1 教材实验步骤。搜索证据：PhET Balancing Act Simulation (https://phet.colorado.edu/en/simulations/balancing-act) 提供拖放砝码、移动支点、调节质量等交互；人教版教材实验包括探究杠杆平衡条件。",
+      "referenceBenchmarks": [
+        {
+          "project": "PhET Balancing Act Simulation",
+          "url": "https://phet.colorado.edu/en/simulations/balancing-act",
+          "feature": "Drag weights onto beam, move fulcrum; observe balance/tilt",
+          "knowledgePoints": ["Lever equilibrium condition", "Torque calculation", "Three classes of levers"],
+          "borrowablePhenomena": [
+            "Lever tilts toward side with larger torque (F1*L1 > F2*L2)",
+            "Lever is horizontal when F1*L1 = F2*L2",
+            "Moving fulcrum changes arm lengths and equilibrium condition"
+          ],
+          "notToCopy": [
+            "PhET uses HTML5 Canvas with interactive physics engine; EGPLab uses Flutter Canvas",
+            "PhET provides real-time physics simulation; EGPLab uses formula-based calculation"
+          ]
+        },
+        {
+          "project": "人教版八年级下册 §12.1 杠杆",
+          "url": "n/a (textbook)",
+          "feature": "探究杠杆平衡条件实验（钩码+杠杆仪）",
+          "knowledgePoints": ["F1*L1 = F2*L2（杠杆平衡条件）", "省力杠杆/费力杠杆/等臂杠杆", "支点、动力、阻力、动力臂、阻力臂"],
+          "borrowablePhenomena": [
+            "调节钩码数量和位置使杠杆平衡",
+            "杠杆倾斜方向与力矩大小关系一致",
+            "力臂越长，相同力产生的力矩越大"
+          ],
+          "notToCopy": [
+            "教材使用实验室标准杠杆仪；EGPLab 使用虚拟元件",
+            "教材实验是手动操作和读数；EGPLab 使用交互式拖放和实时计算"
+          ]
+        }
+      ],
+      "phenomena": [
+        {
+          "id": "PH-L1",
+          "when": "F1*L1 > F2*L2",
+          "expectBehavior": "Lever tilts toward side with larger torque",
+          "expectBehaviorZh": "杠杆向力矩大的一侧倾斜",
+          "expectVisual": "Tilt angle proportional to torque difference, at least 5 degrees perceptible",
+          "expectVisualZh": "倾斜角度与力矩差成比例，至少5°可感知",
+          "expectTiming": "0.3-1 second transition",
+          "expectException": "Even small torque difference must produce visible tilt",
+          "severity": "CRITICAL",
+          "sourceRef": "PhET Balancing Act Simulation"
+        },
+        {
+          "id": "PH-L2",
+          "when": "F1*L1 == F2*L2",
+          "expectBehavior": "Lever is horizontal and balanced",
+          "expectBehaviorZh": "杠杆水平平衡",
+          "expectVisual": "Lever in horizontal position, no tilt",
+          "expectVisualZh": "杠杆水平，无倾斜",
+          "expectTiming": "Immediate stability upon balance",
+          "expectException": "No oscillation once balanced",
+          "severity": "CRITICAL",
+          "sourceRef": "PhET Balancing Act Simulation + 人教版八年级下册 §12.1"
+        },
+        {
+          "id": "PH-L3",
+          "when": "Fulcrum position changes",
+          "expectBehavior": "Arm lengths change proportionally, equilibrium condition updates",
+          "expectBehaviorZh": "力臂长度按比例变化，平衡条件更新",
+          "expectVisual": "Beam tilts to new equilibrium position based on updated arm lengths",
+          "expectVisualZh": "杠杆根据新力臂倾斜到新的平衡位置",
+          "expectTiming": "0.3-1 second transition",
+          "expectException": "Beam must not teleport; smooth transition required",
+          "severity": "HIGH",
+          "sourceRef": "PhET Balancing Act Simulation - move fulcrum"
+        },
+        {
+          "id": "PH-L4",
+          "when": "Weight is placed on lever arm",
+          "expectBehavior": "Force arrows and moment arm dashed lines are displayed",
+          "expectBehaviorZh": "力臂虚线和力箭头显示",
+          "expectVisual": "Effort/resistance arrows along force direction, moment arm dashed lines perpendicular from fulcrum to force line of action",
+          "expectVisualZh": "动力/阻力箭头沿力的方向，力臂虚线从支点到力的作用线垂直",
+          "expectTiming": "Immediate display upon weight placement",
+          "expectException": "Arrows must point in correct force direction, dashed line must be perpendicular",
+          "severity": "MAJOR",
+          "sourceRef": "人教版八年级下册 §12.1 图12.1-3"
+        },
+        {
+          "id": "PH-L5",
+          "when": "Torques are unbalanced",
+          "expectBehavior": "Torque values (F*L) are visible on lever arm",
+          "expectBehaviorZh": "力矩值在杠杆臂上可见显示",
+          "expectVisual": "Torque numerical values displayed on corresponding side of lever",
+          "expectVisualZh": "力矩数值标注在对应侧",
+          "expectTiming": "Immediate display",
+          "expectException": "Values must update in real-time as weights change",
+          "severity": "MAJOR",
+          "sourceRef": "PhET Balancing Act Simulation"
+        }
+      ],
+      "invariants": [
+        {
+          "id": "INV-L1",
+          "description": "Lever equilibrium condition: F1*L1 = F2*L2",
+          "descriptionZh": "杠杆平衡条件：F1*L1 = F2*L2",
+          "expression": "F1 * L1 - F2 * L2 == 0  (at equilibrium)",
+          "severity": "CRITICAL"
+        },
+        {
+          "id": "INV-L2",
+          "description": "Torque direction: clockwise vs counter-clockwise",
+          "descriptionZh": "力矩方向：顺时针 vs 逆时针",
+          "expression": "sum(torque_clockwise) == sum(torque_counter_clockwise)  (at equilibrium)",
+          "severity": "HIGH"
+        },
+        {
+          "id": "INV-L3",
+          "description": "Fulcrum is the pivot point; arm length measured from fulcrum to force application point",
+          "descriptionZh": "支点是旋转中心；力臂从支点到力的作用线的垂直距离",
+          "expression": "L = perpendicular_distance(fulcrum, force_line_of_action)",
+          "severity": "HIGH"
+        }
+      ],
+      "solverProfiles": [
+        {
+          "id": "SOLVER-L1",
+          "name": "Lever equilibrium solver",
+          "descriptionZh": "杠杆平衡求解器",
+          "algorithm": "Iterative torque comparison: compute F1*L1 and F2*L2, determine tilt direction from torque difference, update tilt angle with damping until |torque_diff| < epsilon",
+          "parameters": ["force_left", "force_right", "arm_left", "arm_right", "fulcrum_position"],
+          "convergenceCriteria": "torque_difference < 1e-6 Nm OR tilt_angle_change < 0.1 degree/frame for 10 consecutive frames"
+        }
+      ],
+      "adaptation": {
+        "equipmentAlternatives": [
+          {"original": "标准杠杆仪", "alternative": "木尺+三角形木块（支点）", "reasonZh": "常见物品替代，降低采购难度"},
+          {"original": "标准砝码", "alternative": "相同硬币/螺母", "reasonZh": "用相同质量物品替代砝码"},
+          {"original": "弹簧测力计", "alternative": "橡皮筋测力计", "reasonZh": "自制简易测力工具"}
+        ],
+        "difficultyLevels": [
+          {"level": 1, "descriptionZh": "观察杠杆平衡现象，记录平衡条件", "objectives": ["观察杠杆平衡", "记录F1L1≈F2L2"]},
+          {"level": 2, "descriptionZh": "探究杠杆平衡条件，验证F1L1=F2L2", "objectives": ["探究平衡条件", "验证等式"]},
+          {"level": 3, "descriptionZh": "分类杠杆（省力/费力/等臂），分析实际应用", "objectives": ["杠杆分类", "分析实际应用"]}
+        ],
+        "timeAllocation": {"minutes": 40, "breakdownZh": "讲解5分钟 + 演示5分钟 + 分组实验20分钟 + 汇报讨论10分钟"},
+        "realWorldConnection": "跷跷板原理、撬棒省力、天平称量、筷子（费力杠杆）"
+      },
+      "organization": {
+        "teachingModel": "5E教学模式（Engage-Explore-Explain-Elaborate-Evaluate）",
+        "groupSize": 4,
+        "rolesZh": ["操作员（放砝码/调支点）", "记录员（记录力臂和力数据）", "观察员（观察平衡状态）", "汇报员（总结/展示）"],
+        "collaborationModelZh": "小组内轮流操作，数据共享，共同总结规律",
+        "safetyProtocolsZh": ["砝码不要掉落砸伤", "杠杆不要弹起伤人", "注意支点稳定"]
+      },
+      "_adaptationNote": "杠杆实验改造与组织方案基于人教版八年级下册教师用书和 PhET Balancing Act Simulation 的教学建议。搜索证据：人教版配套教师用书建议分组4人、40分钟课时；PhET Simulations 提供交互式分步探究指导。"
+    },
+    "oscillator": {
+      "formulas": [
+        {
+          "name": "Hooke's Law",
+          "expression": "F = -k * x",
+          "symbols": [
+            {"symbol": "F", "meaning": "Restoring force", "unit": "N"},
+            {"symbol": "k", "meaning": "Spring constant", "unit": "N/m"},
+            {"symbol": "x", "meaning": "Displacement from equilibrium", "unit": "m"}
+          ],
+          "source": "Wikipedia - Hooke's law",
+          "sourceUrl": "https://en.wikipedia.org/wiki/Hooke%27s_law",
+"verified": true
+        },
+        {
+          "name": "Simple Harmonic Motion (SHM)",
+          "expression": "a = -(k/m) * x",
+          "symbols": [
+            {"symbol": "a", "meaning": "Acceleration", "unit": "m/s2"},
+            {"symbol": "k", "meaning": "Spring constant", "unit": "N/m"},
+            {"symbol": "m", "meaning": "Mass", "unit": "kg"},
+            {"symbol": "x", "meaning": "Displacement from equilibrium", "unit": "m"}
+          ],
+          "source": "Wikipedia - Simple harmonic motion",
+          "sourceUrl": "https://en.wikipedia.org/wiki/Simple_harmonic_motion",
+"verified": true
+        },
+        {
+          "name": "SHM Period",
+          "expression": "T = 2 * pi * sqrt(m / k)",
+          "symbols": [
+            {"symbol": "T", "meaning": "Period of oscillation", "unit": "s"},
+            {"symbol": "m", "meaning": "Mass", "unit": "kg"},
+            {"symbol": "k", "meaning": "Spring constant", "unit": "N/m"}
+          ],
+          "source": "Wikipedia - Simple harmonic motion",
+"verified": true
+        },
+        {
+          "name": "SHM Angular Frequency",
+          "expression": "omega = sqrt(k / m)",
+          "symbols": [
+            {"symbol": "omega", "meaning": "Angular frequency", "unit": "rad/s"},
+            {"symbol": "k", "meaning": "Spring constant", "unit": "N/m"},
+            {"symbol": "m", "meaning": "Mass", "unit": "kg"}
+          ],
+          "source": "Wikipedia - Simple harmonic motion",
+"verified": true
+        },
+        {
+          "name": "SHM Analytical Solution",
+          "expression": "x(t) = x0 * cos(omega * t) + (v0 / omega) * sin(omega * t)",
+          "symbols": [
+            {"symbol": "x(t)", "meaning": "Displacement at time t", "unit": "m"},
+            {"symbol": "x0", "meaning": "Initial displacement", "unit": "m"},
+            {"symbol": "v0", "meaning": "Initial velocity", "unit": "m/s"},
+            {"symbol": "omega", "meaning": "Angular frequency", "unit": "rad/s"},
+            {"symbol": "t", "meaning": "Time", "unit": "s"}
+          ],
+          "source": "Wikipedia - Simple harmonic motion",
+"verified": true
+        },
+        {
+          "name": "Kinetic Energy (SHM)",
+          "expression": "KE = 0.5 * m * v^2",
+          "symbols": [
+            {"symbol": "KE", "meaning": "Kinetic energy", "unit": "J"},
+            {"symbol": "m", "meaning": "Mass", "unit": "kg"},
+            {"symbol": "v", "meaning": "Velocity", "unit": "m/s"}
+          ],
+          "source": "Newtonian mechanics",
+"verified": true
+        },
+        {
+          "name": "Elastic Potential Energy",
+          "expression": "PE = 0.5 * k * x^2",
+          "symbols": [
+            {"symbol": "PE", "meaning": "Potential energy", "unit": "J"},
+            {"symbol": "k", "meaning": "Spring constant", "unit": "N/m"},
+            {"symbol": "x", "meaning": "Displacement from equilibrium", "unit": "m"}
+          ],
+          "source": "Wikipedia - Elastic potential energy",
+"verified": true
+        }
+      ],
+      "constants": [
+        {
+          "name": "g_acceleration",
+          "value": 9.8,
+          "unit": "m/s2",
+          "min": 9.78,
+          "max": 9.83,
+          "source": "Wikipedia - Gravity of Earth"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "springConstant",
+          "unit": "N/m",
+          "min": 1,
+          "max": 100,
+          "description": "Spring stiffness constant k",
+          "constraints": ["Must be > 0"]
+        },
+        {
+          "name": "mass",
+          "unit": "kg",
+          "min": 0.1,
+          "max": 10,
+          "description": "Mass attached to the spring",
+          "constraints": ["Must be > 0"]
+        },
+        {
+          "name": "initialDisplacement",
+          "unit": "m",
+          "min": -0.3,
+          "max": 0.3,
+          "description": "Initial displacement from equilibrium position",
+          "constraints": ["Within visual range of canvas"]
+        },
+        {
+          "name": "initialVelocity",
+          "unit": "m/s",
+          "min": -2,
+          "max": 2,
+          "description": "Initial velocity of mass block",
+          "constraints": []
+        }
+      ],
+      "gates": [
+        {
+          "id": "CS-S1",
+          "question": "Is spring constant k strictly positive?",
+          "passCriteria": "k > 0",
+          "severity": "MUST"
+        },
+        {
+          "id": "CS-S2",
+          "question": "Is mass m strictly positive?",
+          "passCriteria": "m > 0",
+          "severity": "MUST"
+        },
+        {
+          "id": "CS-S3",
+          "question": "Does restoring force always point toward equilibrium?",
+          "passCriteria": "F = -kx; when x > 0, F < 0 (toward left); when x < 0, F > 0 (toward right)",
+          "severity": "MUST"
+        },
+        {
+          "id": "CS-S4",
+          "question": "Is total mechanical energy conserved (no damping)?",
+          "passCriteria": "E = 0.5*k*x^2 + 0.5*m*v^2 = constant over time",
+          "severity": "MUST"
+        },
+        {
+          "id": "CS-S5",
+          "question": "Does period T = 2π√(m/k) remain constant regardless of amplitude?",
+          "passCriteria": "T is independent of x0 (isochronism of SHM)",
+          "severity": "SHOULD"
+        }
+      ],
+      "antiPatterns": [
+        {
+          "id": "Anti-S1",
+          "description": "Using F = kx instead of F = -kx (missing the minus sign)",
+          "correctBehavior": "Restoring force must have opposite sign to displacement: F = -kx",
+          "severity": "CRITICAL"
+        },
+        {
+          "id": "Anti-S2",
+          "description": "Using dv/dt = -(m/k)*x instead of dv/dt = -(k/m)*x (inverted ratio)",
+          "correctBehavior": "Newton's 2nd law: ma = -kx, so a = -(k/m)x, NOT -(m/k)x",
+          "severity": "CRITICAL"
+        },
+        {
+          "id": "Anti-S3",
+          "description": "Period depending on amplitude (violating isochronism)",
+          "correctBehavior": "SHM period T = 2π√(m/k) is independent of amplitude",
+          "severity": "HIGH"
+        },
+        {
+          "id": "Anti-S4",
+          "description": "Total energy drifting over time in the numerical simulation",
+          "correctBehavior": "Without damping, total mechanical energy must be conserved; drift indicates integration error",
+          "severity": "HIGH"
+        }
+      ],
+      "components": [
+        {
+          "kind": "fixed_wall",
+          "labelZh": "固定墙",
+          "description": "Immovable anchor point for the spring; provides the reaction force for the oscillating system",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "kind": "spring",
+          "labelZh": "弹簧",
+          "description": "Elastic element providing restoring force F = -kx proportional to displacement from equilibrium",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "kind": "mass_block",
+          "labelZh": "质量块",
+          "description": "Inertial mass attached to the spring; follows Newton's 2nd law F = ma",
+          "minCount": 1,
+          "maxCount": 1
+        }
+      ],
+      "conceptualAids": [
+        {
+          "kind": "equilibrium_line",
+          "labelZh": "平衡位置线",
+          "category": "geometric_reference",
+          "derivedFrom": ["spring", "mass_block"],
+          "sourceRef": "人教版选择性必修1 §2.1 简谐运动 图2.1-1：平衡位置与位移方向",
+          "renderHint": {"stroke": "dashed", "color": "#9E9E9E", "thickness": 1.0}
+        },
+        {
+          "kind": "restoring_force_arrow",
+          "labelZh": "回复力箭头 F",
+          "category": "vector_indicator",
+          "derivedFrom": ["spring", "mass_block"],
+          "sourceRef": "人教版选择性必修1 §2.1 简谐运动：回复力方向总是指向平衡位置",
+          "renderHint": {"color": "#D32F2F", "direction": "toward_equilibrium", "label": "F"}
+        },
+        {
+          "kind": "displacement_ruler",
+          "labelZh": "位移标尺",
+          "category": "annotation",
+          "derivedFrom": ["mass_block"],
+          "sourceRef": "人教版选择性必修1 §2.1 简谐运动：位移从平衡位置量起",
+          "renderHint": {"stroke": "solid", "color": "#9E9E9E", "label": "x"}
+        },
+        {
+          "kind": "velocity_arrow",
+          "labelZh": "速度箭头 v",
+          "category": "vector_indicator",
+          "derivedFrom": ["mass_block"],
+          "sourceRef": "人教版选择性必修1 §2.1 简谐运动：速度与位移的关系",
+          "renderHint": {"color": "#E65100", "direction": "horizontal", "label": "v"}
+        },
+        {
+          "kind": "energy_bar",
+          "labelZh": "能量柱图",
+          "category": "annotation",
+          "derivedFrom": ["spring", "mass_block"],
+          "sourceRef": "人教版选择性必修1 §2.1 简谐运动：动能与势能的相互转化",
+          "renderHint": {"KE_color": "#E65100", "PE_color": "#1565C0", "E_color": "#2E7D32"}
+        }
+      ],
+      "interactions": [
+        {
+          "source": "spring",
+          "target": "mass_block",
+          "mechanism": "Hooke's law: spring exerts restoring force F = -kx on mass block",
+          "formula": "Hooke's Law",
+          "direction": "bidirectional"
+        },
+        {
+          "source": "mass_block",
+          "target": "spring",
+          "mechanism": "Mass block displacement stretches/compresses spring, generating restoring force",
+          "formula": "Hooke's Law",
+          "direction": "bidirectional"
+        },
+        {
+          "source": "mass_block",
+          "target": "mass_block",
+          "mechanism": "Newton's 2nd law: F = ma produces acceleration proportional to displacement",
+          "formula": "Simple Harmonic Motion (SHM)",
+          "direction": "bidirectional"
+        }
+      ],
+      "connections": [
+        {
+          "fromKind": "fixed_wall",
+          "fromPort": "right",
+          "toKind": "spring",
+          "toPort": "left_end",
+          "type": "physical",
+          "description": "Wall anchors the left end of the spring"
+        },
+        {
+          "fromKind": "spring",
+          "fromPort": "right_end",
+          "toKind": "mass_block",
+          "toPort": "left_side",
+          "type": "physical",
+          "description": "Spring's right end attaches to the mass block"
+        }
+      ],
+      "canvasConfig": {
+        "canvasWidth": 800,
+        "canvasHeight": 600,
+        "minScale": 0.5,
+        "maxScale": 3.0,
+        "params": {
+          "pixelsPerMeter": 400,
+          "wallX": 80,
+          "equilibriumY": 300,
+          "massBlockSide": 48
+        }
+      },
+      "verifiedSources": [
+        "https://en.wikipedia.org/wiki/Simple_harmonic_motion",
+        "https://en.wikipedia.org/wiki/Hooke%27s_law",
+        "https://en.wikipedia.org/wiki/Elastic_potential_energy"
+      ],
+      "limitations": [
+        "No damping (ideal SHM, perpetual oscillation)",
+        "Small-angle approximation not needed (1D linear oscillator)",
+        "Neglects spring mass (massless spring assumption)",
+        "No gravity effect (horizontal oscillator model)"
+      ],
+      "phenomena": [
+        {
+          "id": "PH-O1",
+          "when": "Mass is displaced from equilibrium",
+          "expectBehavior": "Mass oscillates back and forth around equilibrium position",
+          "expectBehaviorZh": "物体在平衡位置附近来回振动",
+          "expectVisual": "Smooth sinusoidal motion, mass moves left and right symmetrically",
+          "expectVisualZh": "平滑正弦运动，物体左右对称移动",
+          "expectTiming": "Period T = 2*pi*sqrt(m/k), continuous oscillation",
+          "expectException": "Oscillation must be continuous and symmetric",
+          "severity": "CRITICAL",
+          "sourceRef": "PhET Masses and Springs Simulation"
+        },
+        {
+          "id": "PH-O2",
+          "when": "Spring constant k is increased",
+          "expectBehavior": "Oscillation frequency increases (period decreases)",
+          "expectBehaviorZh": "振动频率增加（周期减小）",
+          "expectVisual": "Mass oscillates faster, more cycles per second",
+          "expectVisualZh": "物体振动更快，每秒完成更多周期",
+          "expectTiming": "Smooth transition to new frequency",
+          "expectException": "No sudden jumps in position during parameter change",
+          "severity": "CRITICAL",
+          "sourceRef": "PhET Hooke's Law Simulation"
+        },
+        {
+          "id": "PH-O3",
+          "when": "Mass value is increased",
+          "expectBehavior": "Oscillation frequency decreases (period increases)",
+          "expectBehaviorZh": "振动频率减小（周期增大）",
+          "expectVisual": "Mass oscillates slower, fewer cycles per second",
+          "expectVisualZh": "物体振动更慢，每秒完成更少周期",
+          "expectTiming": "Smooth transition to new frequency",
+          "expectException": "No sudden position changes during parameter change",
+          "severity": "CRITICAL",
+          "sourceRef": "人教版八年级下册 §7.1 弹力"
+        },
+        {
+          "id": "PH-O4",
+          "when": "Displacement is displayed",
+          "expectBehavior": "Displacement graph shows sinusoidal wave",
+          "expectBehaviorZh": "位移图显示正弦波",
+          "expectVisual": "Smooth sine wave in displacement-time graph",
+          "expectVisualZh": "位移-时间图呈现平滑正弦波",
+          "expectTiming": "Real-time plotting synchronized with oscillation",
+          "expectException": "Graph must show complete wave cycles",
+          "severity": "MAJOR",
+          "sourceRef": "PhET Masses and Springs Simulation"
+        }
+      ],
+      "studentInteractions": [
+        {
+          "interactionType": "drag",
+          "labelZh": "拉伸/压缩弹簧",
+          "affectedComponent": "mass_block",
+          "physicalEffectZh": "改变位移量x，产生回复力F=-kx",
+          "sourceRef": "PhET Masses and Springs Simulation - drag mass block"
+        },
+        {
+          "interactionType": "slider",
+          "labelZh": "调节弹簧劲度系数k",
+          "affectedComponent": "spring",
+          "physicalEffectZh": "改变k值影响振动频率ω=√(k/m)",
+          "sourceRef": "PhET Masses and Springs Simulation - spring constant slider"
+        },
+        {
+          "interactionType": "slider",
+          "labelZh": "调节质量块质量m",
+          "affectedComponent": "mass_block",
+          "physicalEffectZh": "改变m值影响振动频率ω=√(k/m)和周期T=2π√(m/k)",
+          "sourceRef": "PhET Masses and Springs Simulation - mass slider"
+        },
+        {
+          "interactionType": "drag",
+          "labelZh": "拖动质量块到不同初始位移",
+          "affectedComponent": "mass_block",
+          "physicalEffectZh": "改变振幅x₀，影响最大速度和最大加速度",
+          "sourceRef": "PhET Masses and Springs Simulation - initial displacement"
+        },
+        {
+          "interactionType": "toggle",
+          "labelZh": "显示/隐藏位移-时间图",
+          "affectedComponent": "mass_block",
+          "physicalEffectZh": "实时绘制x-t正弦曲线，可视化简谐运动",
+          "sourceRef": "PhET Masses and Springs Simulation - displacement graph toggle"
+        },
+        {
+          "interactionType": "toggle",
+          "labelZh": "显示/隐藏能量柱图",
+          "affectedComponent": "spring",
+          "physicalEffectZh": "显示动能/势能/总能量柱图，验证能量守恒",
+          "sourceRef": "PhET Masses and Springs Simulation - energy graph toggle"
+        }
+      ],
+      "_interactionNote": "简谐运动实验学生交互操作基于 PhET Masses and Springs Simulation 和人教版选择性必修1 §2.1 教材实验步骤。搜索证据：PhET Masses and Springs Simulation (https://phet.colorado.edu/en/simulations/masses-and-springs) 提供拖动质量块、调节弹簧劲度系数、绘制位移-时间图等交互；人教版教材实验包括弹簧振子探究简谐运动。",
+      "referenceBenchmarks": [
+        {
+          "project": "PhET Masses and Springs Simulation",
+          "url": "https://phet.colorado.edu/en/simulations/masses-and-springs",
+          "feature": "Drag mass blocks, adjust spring constant, observe oscillation; energy graph",
+          "knowledgePoints": ["Simple harmonic motion", "Period formula T=2π√(m/k)", "Energy conservation (Ek↔Ep)"],
+          "borrowablePhenomena": [
+            "Mass block oscillates symmetrically about equilibrium position",
+            "Increasing mass increases period (slower oscillation)",
+            "Increasing spring constant decreases period (faster oscillation)",
+            "Energy bar shows Ek+Ep=constant (no damping)"
+          ],
+          "notToCopy": [
+            "PhET uses real-time physics engine with continuous simulation; EGPLab uses frame-based updates",
+            "PhET energy graph is integral; EGPLab calculates energy from position/velocity"
+          ]
+        },
+        {
+          "project": "人教版选择性必修1 §2.1 简谐运动",
+          "url": "n/a (textbook)",
+          "feature": "弹簧振子探究简谐运动实验",
+          "knowledgePoints": ["x=Acos(ωt+φ)", "T=2π√(m/k)", "回复力F=-kx", "v=±ω√(A²-x²)"],
+          "borrowablePhenomena": [
+            "振子在平衡位置速度最大，位移为零",
+            "振子在最大位移处速度为零，加速度最大",
+            "振动图像为正弦/余弦曲线"
+          ],
+          "notToCopy": [
+            "教材使用实验室气垫导轨；EGPLab 使用虚拟弹簧和质量块",
+            "教材实验是手动计时和读数；EGPLab 使用实时自动计算"
+          ]
+        }
+      ],
+      "phenomena": [
+        {
+          "id": "PH-O1",
+          "when": "Mass block is displaced from equilibrium and released",
+          "expectBehavior": "Block oscillates symmetrically about equilibrium with period T=2π√(m/k)",
+          "expectBehaviorZh": "质量块在平衡位置两侧对称振荡，周期T=2π√(m/k)",
+          "expectVisual": "Smooth sinusoidal oscillation, symmetric displacement amplitudes",
+          "expectVisualZh": "平滑正弦振荡，对称位移振幅",
+          "expectTiming": "Period matches T=2π√(m/k) within 5% tolerance",
+          "expectException": "Oscillation must be smooth and continuous, no jerky motion",
+          "severity": "CRITICAL",
+          "sourceRef": "PhET Masses and Springs Simulation + 人教版选择性必修1 §2.1"
+        },
+        {
+          "id": "PH-O2",
+          "when": "Mass increases",
+          "expectBehavior": "Period increases (slower oscillation), amplitude unchanged",
+          "expectBehaviorZh": "周期增大（振荡变慢），振幅不变",
+          "expectVisual": "Oscillation frequency visibly decreases, same amplitude range",
+          "expectVisualZh": "振荡频率明显降低，振幅范围相同",
+          "expectTiming": "New period matches T=2π√(m_new/k) within 5%",
+          "expectException": "Period must change proportionally to √m",
+          "severity": "HIGH",
+          "sourceRef": "PhET Masses and Springs Simulation"
+        },
+        {
+          "id": "PH-O3",
+          "when": "Spring constant k increases",
+          "expectBehavior": "Period decreases (faster oscillation), amplitude unchanged",
+          "expectBehaviorZh": "周期减小（振荡变快），振幅不变",
+          "expectVisual": "Oscillation frequency visibly increases, same amplitude range",
+          "expectVisualZh": "振荡频率明显升高，振幅范围相同",
+          "expectTiming": "New period matches T=2π√(m/k_new) within 5%",
+          "expectException": "Period must change inversely proportional to √k",
+          "severity": "HIGH",
+          "sourceRef": "PhET Masses and Springs Simulation"
+        },
+        {
+          "id": "PH-O4",
+          "when": "At equilibrium position",
+          "expectBehavior": "Velocity is maximum, displacement is zero, acceleration is zero",
+          "expectBehaviorZh": "速度最大，位移为零，加速度为零",
+          "expectVisual": "Mass block moves fastest at equilibrium, no displacement from center",
+          "expectVisualZh": "质量块在平衡位置运动最快，无偏离中心的位移",
+          "expectTiming": "Instantaneous at equilibrium crossing",
+          "expectException": "Kinetic energy is maximum at equilibrium",
+          "severity": "MAJOR",
+          "sourceRef": "人教版选择性必修1 §2.1 简谐运动特征"
+        },
+        {
+          "id": "PH-O5",
+          "when": "At maximum displacement (amplitude)",
+          "expectBehavior": "Velocity is zero, displacement is maximum, acceleration is maximum",
+          "expectBehaviorZh": "速度为零，位移最大，加速度最大",
+          "expectVisual": "Mass block momentarily stops at turning points, maximum stretch/compression of spring",
+          "expectVisualZh": "质量块在转折点瞬时停止，弹簧最大拉伸/压缩",
+          "expectTiming": "Instantaneous at turning point",
+          "expectException": "Potential energy is maximum at turning points",
+          "severity": "MAJOR",
+          "sourceRef": "人教版选择性必修1 §2.1 简谐运动特征"
+        },
+        {
+          "id": "PH-O6",
+          "when": "No damping (ideal case)",
+          "expectBehavior": "Total mechanical energy Ek+Ep remains constant over time",
+          "expectBehaviorZh": "总机械能Ek+Ep保持恒定",
+          "expectVisual": "Energy bar graph shows Ek+Ep=constant, amplitude unchanged over time",
+          "expectVisualZh": "能量柱图显示Ek+Ep=常量，振幅不随时间衰减",
+          "expectTiming": "Constant across all oscillation cycles",
+          "expectException": "Energy must not drift or decrease in ideal case",
+          "severity": "HIGH",
+          "sourceRef": "PhET Masses and Springs Simulation - energy conservation"
+        }
+      ],
+      "invariants": [
+        {
+          "id": "INV-O1",
+          "description": "Restoring force always points toward equilibrium: F=-kx",
+          "descriptionZh": "回复力始终指向平衡位置：F=-kx",
+          "expression": "F = -k * x  (x is displacement from equilibrium, k is spring constant)",
+          "severity": "CRITICAL"
+        },
+        {
+          "id": "INV-O2",
+          "description": "Total mechanical energy is constant (no damping): Ek+Ep=const",
+          "descriptionZh": "无阻尼时总机械能守恒：Ek+Ep=常量",
+          "expression": "0.5*m*v² + 0.5*k*x² = 0.5*k*A²  (A is amplitude)",
+          "severity": "HIGH"
+        },
+        {
+          "id": "INV-O3",
+          "description": "Period formula: T=2π√(m/k)",
+          "descriptionZh": "周期公式：T=2π√(m/k)",
+          "expression": "T = 2π * √(m/k)",
+          "severity": "CRITICAL"
+        }
+      ],
+      "solverProfiles": [
+        {
+          "id": "SOLVER-O1",
+          "name": "SHM equilibrium solver",
+          "descriptionZh": "简谐运动平衡求解器",
+          "algorithm": "Verlet integration: compute restoring force F=-kx, update position and velocity, iterate per frame until convergence",
+          "parameters": ["mass", "spring_constant", "initial_displacement", "damping_coefficient"],
+          "convergenceCriteria": "position_change < 1e-6 m OR energy_drift < 0.01% per cycle"
+        }
+      ],
+      "adaptation": {
+        "equipmentAlternatives": [
+          {"original": "气垫导轨+滑块+弹簧", "alternative": "弹簧+钩码+铁架台", "reasonZh": "降低器材成本，适合普通实验室"},
+          {"original": "光电门计时器", "alternative": "手机慢动作视频+手动计时", "reasonZh": "替代精密计时设备"},
+          {"original": "位移传感器", "alternative": "手机慢动作录像+帧分析", "reasonZh": "用手机替代传感器测量振动周期"}
+        ],
+        "difficultyLevels": [
+          {"level": 1, "descriptionZh": "观察弹簧振子振动现象，记录周期", "objectives": ["观察振动现象", "记录振动周期"]},
+          {"level": 2, "descriptionZh": "探究周期与质量/劲度系数的关系，验证T=2π√(m/k)", "objectives": ["探究T与m/k关系", "验证周期公式"]},
+          {"level": 3, "descriptionZh": "探究能量转化（动能↔势能），验证机械能守恒", "objectives": ["探究能量转化", "验证E=Ek+Ep=常量"]}
+        ],
+        "timeAllocation": {"minutes": 45, "breakdownZh": "讲解5分钟 + 演示5分钟 + 分组实验25分钟 + 汇报讨论10分钟"},
+        "realWorldConnection": "蹦床弹跳、汽车减震弹簧、钟摆运动"
+      },
+      "organization": {
+        "teachingModel": "5E教学模式（Engage-Explore-Explain-Elaborate-Evaluate）",
+        "groupSize": 4,
+        "rolesZh": ["操作员（拉伸弹簧/调节参数）", "记录员（记录位移/周期数据）", "观察员（观察振动/能量变化）", "汇报员（总结/展示）"],
+        "collaborationModelZh": "小组内轮流操作，数据共享，共同总结规律",
+        "safetyProtocolsZh": ["弹簧不要拉伸超过弹性限度", "质量块不要掉落", "铁架台稳固放置"]
+      },
+      "_adaptationNote": "简谐运动实验改造与组织方案基于人教版选择性必修1教师用书和 PhET Masses and Springs Simulation 的教学建议。搜索证据：人教版配套教师用书建议分组4人、45分钟课时；PhET Simulations 提供交互式分步探究指导。"
+    },
+    "circuit_series": {
+      "formulas": [
+        {
+          "name": "Ohms Law",
+          "expression": "V = I * R",
+          "symbols": [
+            {"symbol": "V", "meaning": "Voltage / potential difference", "unit": "V"},
+            {"symbol": "I", "meaning": "Electric current", "unit": "A"},
+            {"symbol": "R", "meaning": "Resistance", "unit": "Ohm"}
+          ],
+          "source": "Wikipedia - Ohms law",
+          "sourceUrl": "https://en.wikipedia.org/wiki/Ohm%27s_law",
+"verified": true
+        },
+        {
+          "name": "Series resistance",
+          "expression": "R_total = R1 + R2 + ...",
+          "symbols": [
+            {"symbol": "R_total", "meaning": "Total equivalent resistance", "unit": "Ohm"},
+            {"symbol": "R_n", "meaning": "Individual resistor value", "unit": "Ohm"}
+          ],
+          "source": "Wikipedia - Series and parallel circuits",
+"verified": true
+        }
+      ],
+      "constants": [],
+      "parameters": [
+        {
+          "name": "resistance",
+          "unit": "Ohm",
+          "min": 0,
+          "max": 1e9,
+          "description": "Resistance of a passive resistor",
+          "category": "intrinsic",
+          "constraints": ["R >= 0 for passive resistors", "R = 0 for superconductors"]
+        },
+        {
+          "name": "voltage",
+          "unit": "V",
+          "min": -1000,
+          "max": 1000,
+          "description": "Voltage across component",
+          "category": "intrinsic",
+          "constraints": ["Realistic for basic circuits: usually -12V to +12V"]
+        },
+        {
+          "name": "current",
+          "unit": "A",
+          "min": -100,
+          "max": 100,
+          "description": "Current through component",
+          "category": "derived",
+          "constraints": ["Negative means opposite direction", "Derived from Ohm's Law: I = V / R"]
+        }
+      ],
+      "gates": [
+        {
+          "id": "CS-C1",
+          "question": "Is resistance non-negative for all passive components?",
+          "passCriteria": "R >= 0 for all resistors",
+          "severity": "MUST"
+        },
+        {
+          "id": "CS-C2",
+          "question": "Does current direction follow higher-to-lower potential?",
+          "passCriteria": "Conventional current flows from higher V to lower V through resistor",
+          "severity": "MUST"
+        },
+        {
+          "id": "CS-C3",
+          "question": "Is power dissipation non-negative for passive resistors?",
+          "passCriteria": "P = I^2 * R >= 0",
+          "severity": "MUST"
+        },
+        {
+          "id": "CS-C4",
+          "question": "Is current the same through all series components?",
+          "passCriteria": "I_series is identical for every component in a single series branch",
+          "severity": "MUST"
+        },
+        {
+          "id": "CS-C5",
+          "question": "In parallel circuit, is voltage the same across all parallel branches?",
+          "passCriteria": "V_parallel is identical across all parallel branches (V1 = V2 = ... = V_total)",
+          "severity": "MUST"
+        }
+      ],
+      "antiPatterns": [
+        {
+          "id": "Anti-C1",
+          "description": "Negative resistance for passive components",
+          "correctBehavior": "Passive resistors must have R >= 0",
+          "severity": "CRITICAL"
+        }
+      ],
+      "components": [
+        {
+          "kind": "battery",
+          "labelZh": "电池",
+          "description": "Voltage source that provides electromotive force (EMF) to drive current through the circuit",
+          "minCount": 1,
+          "maxCount": 2
+        },
+        {
+          "kind": "wire",
+          "labelZh": "导线",
+          "description": "Low-resistance conductor connecting circuit components; assumed ideal (R≈0) unless specified",
+          "minCount": 2,
+          "maxCount": 10
+        },
+        {
+          "kind": "bulb",
+          "labelZh": "灯泡",
+          "description": "Resistive load that converts electrical energy to light and heat; has resistance and rated power",
+          "minCount": 1,
+          "maxCount": 3
+        },
+        {
+          "kind": "resistor",
+          "labelZh": "电阻",
+          "description": "Passive component that provides specified resistance to current flow",
+          "minCount": 0,
+          "maxCount": 5
+        },
+        {
+          "kind": "switch",
+          "labelZh": "开关",
+          "description": "Opens or closes the circuit path; when open, no current flows",
+          "minCount": 0,
+          "maxCount": 2
+        }
+      ],
+      "conceptualAids": [],
+      "_aidsNote": "初中起步阶段串联电路不引入辅助物理概念元件：(1) 电流方向是符号约定，人教版九年级§15.3中只在电路图约定箭头朝向作文字说明，未作为独立 aid 画出；(2) 电场、磁场等场可视化在初中不引入；(3) 串联拓扑不需要额外几何参考线。若后续升级到高中阶段或引入电场可视化，需重新走 Q1.B 检索。资料来源：人教版初中物理九年级 §15.3 串联和并联。",
+      "interactions": [
+        {
+          "source": "battery",
+          "target": "wire",
+          "mechanism": "EMF drives current through circuit; Ohm's law governs voltage-current relationship",
+          "formula": "Ohms Law",
+          "direction": "positive"
+        },
+        {
+          "source": "wire",
+          "target": "bulb",
+          "mechanism": "Current flows through bulb; electrical energy converted to light and heat",
+          "formula": "Joule heating",
+          "direction": "positive"
+        },
+        {
+          "source": "bulb",
+          "target": "bulb",
+          "mechanism": "In series, current is the same through all bulbs; voltages divide proportionally to resistance",
+          "formula": "Series resistance",
+          "direction": "bidirectional"
+        },
+        {
+          "source": "switch",
+          "target": "battery",
+          "mechanism": "Switch controls circuit continuity; when closed, completes path for current flow",
+          "formula": "Ohms Law",
+          "direction": "positive"
+        }
+      ],
+      "connections": [
+        {
+          "fromKind": "battery",
+          "fromPort": "positive",
+          "toKind": "wire",
+          "toPort": "a",
+          "type": "physical",
+          "description": "Current flows from battery positive terminal through wire"
+        },
+        {
+          "fromKind": "wire",
+          "fromPort": "b",
+          "toKind": "bulb",
+          "toPort": "a",
+          "type": "physical",
+          "description": "Wire connects to bulb terminal"
+        },
+        {
+          "fromKind": "bulb",
+          "fromPort": "b",
+          "toKind": "resistor",
+          "toPort": "a",
+          "type": "physical",
+          "description": "Series connection: bulb output to resistor input"
+        },
+        {
+          "fromKind": "resistor",
+          "fromPort": "b",
+          "toKind": "switch",
+          "toPort": "a",
+          "type": "physical",
+          "description": "Resistor output to switch input"
+        },
+        {
+          "fromKind": "switch",
+          "fromPort": "b",
+          "toKind": "battery",
+          "toPort": "negative",
+          "type": "physical",
+          "description": "Switch output returns to battery negative, completing the circuit"
+        }
+      ],
+      "canvasConfig": {
+        "useFixedSize": false
+      },
+      "verifiedSources": [
+        "https://en.wikipedia.org/wiki/Ohm%27s_law",
+        "https://en.wikipedia.org/wiki/Series_and_parallel_circuits"
+      ],
+      "limitations": [
+        "Assists DC steady-state only (no transient/capacitive/inductive effects)",
+        "Ideal wires (zero resistance)",
+        "Ideal voltage sources (no internal resistance)"
+      ],
+      "phenomena": [
+        {
+          "id": "PH-C1",
+          "when": "Switch is closed",
+          "expectBehavior": "Circuit completes, bulb lights up",
+          "expectBehaviorZh": "电路通路，灯泡发光",
+          "expectVisual": "Bulb changes from dark to bright, no instant flash",
+          "expectVisualZh": "灯泡由暗变亮，无瞬亮",
+          "expectTiming": "0.1-0.3 seconds to light up",
+          "expectException": "All bulbs in series must light up simultaneously",
+          "severity": "CRITICAL",
+          "sourceRef": "PhET Circuit Construction Kit Simulation"
+        },
+        {
+          "id": "PH-C2",
+          "when": "Switch is opened",
+          "expectBehavior": "Circuit breaks, bulb goes out",
+          "expectBehaviorZh": "电路断路，灯泡熄灭",
+          "expectVisual": "Bulb changes from bright to dark, no instant off",
+          "expectVisualZh": "灯泡由亮变暗，无瞬灭",
+          "expectTiming": "0.1-0.3 seconds to go dark",
+          "expectException": "All bulbs in series must go out simultaneously",
+          "severity": "CRITICAL",
+          "sourceRef": "PhET Circuit Construction Kit Simulation"
+        },
+        {
+          "id": "PH-C3",
+          "when": "Resistance is increased",
+          "expectBehavior": "Current decreases, bulb becomes dimmer",
+          "expectBehaviorZh": "电流减小，灯泡变暗",
+          "expectVisual": "Bulb brightness changes gradually, ammeter/voltmeter readings change synchronously",
+          "expectVisualZh": "灯泡亮度渐变，电流表/电压表示数同步变化",
+          "expectTiming": "0.1-0.3 seconds transition",
+          "expectException": "All meter readings must be consistent with Ohm's law",
+          "severity": "CRITICAL",
+          "sourceRef": "欧姆定律演示实验"
+        },
+        {
+          "id": "PH-C4",
+          "when": "Bulb burns out",
+          "expectBehavior": "That branch opens, current becomes zero",
+          "expectBehaviorZh": "该支路断路",
+          "expectVisual": "Bulb turns black/dark, current reads zero",
+          "expectVisualZh": "灯泡变黑/暗，电流为零",
+          "expectTiming": "Immediate",
+          "expectException": "In series circuit, one bulb failure opens entire circuit",
+          "severity": "MAJOR",
+          "sourceRef": "PhET Circuit Construction Kit Simulation"
+        }
+      ],
+      "studentInteractions": [
+        {
+          "interactionType": "drag",
+          "labelZh": "拖动元件构建电路",
+          "affectedComponent": "battery|wire|bulb|resistor|switch",
+          "physicalEffectZh": "元件连接成完整回路，电流流通",
+          "sourceRef": "PhET Circuit Construction Kit Simulation - drag components"
+        },
+        {
+          "interactionType": "click",
+          "labelZh": "点击开关开/合",
+          "affectedComponent": "switch",
+          "physicalEffectZh": "开关闭合使电路通路，断开使电路断路",
+          "sourceRef": "PhET Circuit Construction Kit Simulation - click switch"
+        },
+        {
+          "interactionType": "drag",
+          "labelZh": "拖动电池调节电压",
+          "affectedComponent": "battery",
+          "physicalEffectZh": "改变EMF影响电流大小（I=V/R）",
+          "sourceRef": "PhET Circuit Construction Kit Simulation - adjust battery voltage"
+        },
+        {
+          "interactionType": "drag",
+          "labelZh": "拖动电阻调节阻值",
+          "affectedComponent": "resistor",
+          "physicalEffectZh": "改变电阻值影响电流大小（I=V/R）",
+          "sourceRef": "PhET Circuit Construction Kit Simulation - adjust resistance"
+        },
+        {
+          "interactionType": "toggle",
+          "labelZh": "显示/隐藏电流方向箭头",
+          "affectedComponent": "wire",
+          "physicalEffectZh": "显示电流方向辅助理解串联电路电流处处相等",
+          "sourceRef": "PhET Circuit Construction Kit Simulation - show current direction"
+        },
+        {
+          "interactionType": "toggle",
+          "labelZh": "显示/隐藏电压标注",
+          "affectedComponent": "bulb|resistor",
+          "physicalEffectZh": "显示元件两端电压辅助理解串联分压",
+          "sourceRef": "PhET Circuit Construction Kit Simulation - show voltage labels"
+        }
+      ],
+      "_interactionNote": "串联电路实验学生交互操作基于 PhET Circuit Construction Kit Simulation 和人教版九年级 §15.3 教材实验步骤。搜索证据：PhET CCK (https://phet.colorado.edu/en/simulations/circuit-construction-kit-dc) 提供拖放元件、开关、调节电压/电阻等交互；人教版教材实验包括串联电路电流/电压关系探究。",
+      "referenceBenchmarks": [
+        {
+          "project": "PhET Circuit Construction Kit Simulation",
+          "url": "https://phet.colorado.edu/en/simulations/circuit-construction-kit-dc",
+          "feature": "Drag-drop components, wire connections, switches; measure current/voltage",
+          "knowledgePoints": ["Ohm's law", "Series circuit: I=I1=I2, V=V1+V2, R=R1+R2", "Kirchhoff's laws"],
+          "borrowablePhenomena": [
+            "Current is same at all points in series circuit",
+            "Voltage divides proportionally to resistance (V1:V2 = R1:R2)",
+            "Removing one component breaks the entire circuit"
+          ],
+          "notToCopy": [
+            "PhET uses interactive circuit simulation with real-time physics; EGPLab uses formula-based calculation",
+            "PhET supports complex circuit topologies; EGPLab focuses on simple series only"
+          ]
+        },
+        {
+          "project": "人教版九年级 §15.3 串并联电路",
+          "url": "n/a (textbook)",
+          "feature": "探究串联电路电流/电压关系实验",
+          "knowledgePoints": ["I₁=I₂=I₃（串联电流处处相等）", "U=U₁+U₂（串联总电压等于各分电压之和）", "R=R₁+R₂（串联等效电阻）"],
+          "borrowablePhenomena": [
+            "串联电路中电流表串联接入任意位置读数相同",
+            "电压表并联测量各元件电压之和等于总电压",
+            "串联中一个灯泡断路则全部熄灭"
+          ],
+          "notToCopy": [
+            "教材使用实验室标准电路板；EGPLab 使用虚拟元件",
+            "教材实验是手动接线读数；EGPLab 使用交互式拖放和实时计算"
+          ]
+        }
+      ],
+      "phenomena": [
+        {
+          "id": "PH-C1",
+          "when": "Series circuit is complete (switch closed)",
+          "expectBehavior": "Current flows through all components equally (I=I1=I2=...)",
+          "expectBehaviorZh": "电流流过所有元件且处处相等（I=I1=I2=...）",
+          "expectVisual": "All bulbs light up, ammeter readings same at any position",
+          "expectVisualZh": "所有灯泡发光，电流表在任何位置读数相同",
+          "expectTiming": "Immediate upon switch closure",
+          "expectException": "Current must be identical at all measurement points",
+          "severity": "CRITICAL",
+          "sourceRef": "PhET Circuit Construction Kit Simulation + 人教版九年级 §15.3"
+        },
+        {
+          "id": "PH-C2",
+          "when": "Voltage is measured across different components",
+          "expectBehavior": "Total voltage equals sum of component voltages (V=V1+V2+...)",
+          "expectBehaviorZh": "总电压等于各元件电压之和（V=V1+V2+...）",
+          "expectVisual": "Voltmeter readings add up to total voltage",
+          "expectVisualZh": "电压表读数之和等于总电压",
+          "expectTiming": "Immediate measurement",
+          "expectException": "V1+V2+... must equal total voltage within measurement tolerance",
+          "severity": "CRITICAL",
+          "sourceRef": "人教版九年级 §15.3 串联电路电压规律"
+        },
+        {
+          "id": "PH-C3",
+          "when": "One component is removed or fails (open circuit)",
+          "expectBehavior": "Entire circuit breaks; all components stop working",
+          "expectBehaviorZh": "整个电路断路；所有元件停止工作",
+          "expectVisual": "All bulbs go off, ammeter reads zero",
+          "expectVisualZh": "所有灯泡熄灭，电流表读数为零",
+          "expectTiming": "Immediate upon component removal/failure",
+          "expectException": "No current flows anywhere in series circuit after break",
+          "severity": "CRITICAL",
+          "sourceRef": "PhET Circuit Construction Kit Simulation"
+        },
+        {
+          "id": "PH-C4",
+          "when": "Resistance value of a component changes",
+          "expectBehavior": "Total resistance changes accordingly (R=R1+R2), current changes (I=V/R)",
+          "expectBehaviorZh": "等效电阻相应变化（R=R1+R2），电流变化（I=V/R）",
+          "expectVisual": "Current increases if resistance decreases, brightness changes proportionally",
+          "expectVisualZh": "电阻减小时电流增大，亮度相应变化",
+          "expectTiming": "Immediate response to parameter change",
+          "expectException": "Ohm's law must hold: I = V / (R1+R2)",
+          "severity": "HIGH",
+          "sourceRef": "人教版九年级 §15.3 欧姆定律在串联电路中的应用"
+        },
+        {
+          "id": "PH-C5",
+          "when": "Power source voltage changes",
+          "expectBehavior": "Current changes proportionally (I=V/R), component voltages redistribute proportionally",
+          "expectBehaviorZh": "电流按比例变化（I=V/R），各元件电压按比例重新分配",
+          "expectVisual": "Brightness of all bulbs changes proportionally, ammeter reading changes",
+          "expectVisualZh": "所有灯泡亮度按比例变化，电流表读数变化",
+          "expectTiming": "Immediate upon voltage change",
+          "expectException": "Ohm's law relationship must be maintained",
+          "severity": "HIGH",
+          "sourceRef": "PhET Circuit Construction Kit Simulation"
+        }
+      ],
+      "invariants": [
+        {
+          "id": "INV-C1",
+          "description": "Current is same at all points in series circuit",
+          "descriptionZh": "串联电路中电流处处相等",
+          "expression": "I_1 == I_2 == I_3 == ... == I_total",
+          "severity": "CRITICAL"
+        },
+        {
+          "id": "INV-C2",
+          "description": "Total voltage equals sum of component voltages",
+          "descriptionZh": "总电压等于各元件电压之和",
+          "expression": "V_total == V_1 + V_2 + ... + V_n",
+          "severity": "CRITICAL"
+        },
+        {
+          "id": "INV-C3",
+          "description": "Equivalent resistance equals sum of individual resistances",
+          "descriptionZh": "等效电阻等于各电阻之和",
+          "expression": "R_eq == R_1 + R_2 + ... + R_n",
+          "severity": "HIGH"
+        },
+        {
+          "id": "INV-C4",
+          "description": "Ohm's law holds: V = I * R for each component and total circuit",
+          "descriptionZh": "欧姆定律成立：V = I * R 对每个元件和整个电路",
+          "expression": "V_component == I * R_component  AND  V_total == I * R_eq",
+          "severity": "CRITICAL"
+        }
+      ],
+      "solverProfiles": [
+        {
+          "id": "SOLVER-C1",
+          "name": "Series circuit solver",
+          "descriptionZh": "串联电路求解器",
+          "algorithm": "Direct computation: I=V/(R1+R2+...+Rn), V_i=I*R_i, check I same everywhere, sum V_i=V_total",
+          "parameters": ["voltage_source", "resistances[]", "component_types[]"],
+          "convergenceCriteria": "N/A (deterministic computation, no iteration needed)"
+        }
+      ],
+      "adaptation": {
+        "equipmentAlternatives": [
+          {"original": "标准电路实验板", "alternative": "面包板+杜邦线", "reasonZh": "降低器材成本，方便快速搭接"},
+          {"original": "标准电阻箱", "alternative": "碳膜电阻+色环识读", "reasonZh": "常见电子元件替代精密电阻箱"},
+          {"original": "标准电流表/电压表", "alternative": "万用表", "reasonZh": "一表多用，降低器材数量要求"},
+          {"original": "标准灯泡", "alternative": "LED灯+限流电阻", "reasonZh": "低功耗，不易烧毁"}
+        ],
+        "difficultyLevels": [
+          {"level": 1, "descriptionZh": "搭建串联电路，观察灯泡亮灭", "objectives": ["搭建串联电路", "观察通路/断路"]},
+          {"level": 2, "descriptionZh": "测量串联电路电流/电压，验证电流处处相等和分压规律", "objectives": ["测量电流/电压", "验证I₁=I₂和V=V₁+V₂"]},
+          {"level": 3, "descriptionZh": "探究等效电阻R=R₁+R₂，设计不同阻值组合实验", "objectives": ["探究等效电阻", "设计实验验证串联电阻规律"]}
+        ],
+        "timeAllocation": {"minutes": 45, "breakdownZh": "讲解5分钟 + 演示5分钟 + 分组实验25分钟 + 汇报讨论10分钟"},
+        "realWorldConnection": "家用串联开关、节日彩灯串、汽车尾灯电路"
+      },
+      "organization": {
+        "teachingModel": "5E教学模式（Engage-Explore-Explain-Elaborate-Evaluate）",
+        "groupSize": 4,
+        "rolesZh": ["操作员（搭建电路/调节参数）", "记录员（记录电流/电压数据）", "观察员（观察灯泡亮度/电表示数）", "汇报员（总结/展示）"],
+        "collaborationModelZh": "小组内轮流操作，数据共享，共同总结规律",
+        "safetyProtocolsZh": ["电路连接检查后再通电", "电流表串联、电压表并联", "不要超过电表量程", "断电后再改接线"]
+      },
+      "_adaptationNote": "串联电路实验改造与组织方案基于人教版九年级教师用书和 PhET Circuit Construction Kit Simulation 的教学建议。搜索证据：人教版配套教师用书建议分组4人、45分钟课时；PhET CCK Simulations 提供交互式分步探究指导。"
+    }
+  },
+  "crossDomainAntiPatterns": [
+    {
+      "id": "Anti-P1",
+      "description": "Physical constant hardcoded in code instead of sourced from <Domain>EnvironmentComponent (violates §3.6 SSOT principle)",
+      "correctBehavior": "All physical constants must be defined in <domain>.json constants array and accessed via <Domain>EnvironmentComponent. Code must not contain bare magic numbers like gravity: 9.8 or waterDensity: 1000.0",
+      "severity": "CRITICAL"
+    },
+    {
+      "id": "Anti-P2",
+      "description": "Unit confusion: same physical quantity using different units across layers without conversion",
+      "correctBehavior": "All calculations must use SI units consistently (kg, m, s, N, V, A, Ohm). If user-facing displays use different units, conversion must happen only at the UI boundary with explicit conversion functions",
+      "severity": "HIGH"
+    },
+    {
+      "id": "Anti-P3",
+      "description": "Conservation law violation: system evolution does not preserve conserved quantities (energy, momentum, charge)",
+      "correctBehavior": "State transitions must verify conservation laws hold. For circuits: KCL (current in = current out at any node) and KVL (voltage sum around any loop = 0). For mechanics: energy conservation in closed systems",
+      "severity": "CRITICAL"
+    },
+    {
+      "id": "Anti-P4",
+      "description": "Dimensional inconsistency — equation left-hand side and right-hand side have mismatched physical dimensions (e.g., force = mass * acceleration is valid [N] = [kg*m/s²], but force = mass * velocity is not [N] ≠ [kg*m/s])",
+      "correctBehavior": "All physical equations must be dimensionally consistent. Use dimensional analysis to verify: [F] = [M][L][T⁻²], [E] = [M][L²][T⁻²]. Each term in a sum must have identical dimensions.",
+      "severity": "HIGH"
+    },
+    {
+      "id": "Anti-P5",
+      "description": "Physical constant scope leakage — domain A's constant is directly referenced in domain B's code without going through a shared Component or knowledge JSON. E.g., buoyancy code hardcodes refractive index n_water = 1.33, or optics code hardcodes g = 9.8",
+      "correctBehavior": "Physical constants must be scoped to their domain in <domain>.json and accessed via <Domain>EnvironmentComponent (SSOT). Cross-domain constants must be declared in a shared knowledge file and referenced via a shared component.",
+      "severity": "HIGH"
+    },
+    {
+      "id": "Anti-P6",
+      "description": "Stale physical constant values — knowledge base (physics.json / chemistry.json / ...) is updated with new recommended values, but Dart source code / component defaults / factory fallbacks still use outdated values (e.g., g = 9.81 updated to 9.80665 in JSON, but code still uses 9.81 as fallback)",
+      "correctBehavior": "All constant values must be sourced from <domain>.json (via DomainKnowledgeModel / EnvironmentComponent). Factory fallbacks and hardcoded defaults must be eliminated (D28/P1). If a fallback is unavoidable, add a TODO comment with the knowledge JSON path.",
+      "severity": "MEDIUM"
+    }
+  ],
+  "materialProperties": [
+    {
+      "name": "water",
+      "density": 1000.0,
+      "densityUnit": "kg/m3",
+      "description": "Water at 4°C, standard conditions",
+      "source": "Wikipedia - Properties of water",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Properties_of_water"
+    },
+    {
+      "name": "alcohol",
+      "density": 789.0,
+      "densityUnit": "kg/m3",
+      "description": "Ethanol at 20°C",
+      "source": "Engineering Toolbox - Alcohol density",
+      "sourceUrl": "https://www.engineeringtoolbox.com/ethanol-ethyl-alcohol-density-specific-weight-temperature-pressure-d_2026.html"
+    },
+    {
+      "name": "wood_pine",
+      "density": 400.0,
+      "densityUnit": "kg/m3",
+      "description": "Pine wood, typical for floating objects",
+      "source": "Engineering Toolbox - Wood density",
+      "sourceUrl": "https://www.engineeringtoolbox.com/wood-density-d_40.html"
+    },
+    {
+      "name": "iron",
+      "density": 7870.0,
+      "densityUnit": "kg/m3",
+      "description": "Iron, typical for sinking objects",
+      "source": "Engineering Toolbox - Iron density",
+      "sourceUrl": "https://www.engineeringtoolbox.com/density-solids-d_1265.html"
+    },
+    {
+      "name": "cork",
+      "density": 240.0,
+      "densityUnit": "kg/m3",
+      "description": "Cork, very low density for floating objects",
+      "source": "Engineering Toolbox - Cork density",
+      "sourceUrl": "https://www.engineeringtoolbox.com/cork-density-d_1979.html"
+    },
+    {
+      "name": "air",
+      "density": 1.225,
+      "densityUnit": "kg/m3",
+      "description": "Air at sea level, 15°C",
+      "source": "NASA - Earth Atmosphere Model",
+      "sourceUrl": "https://www.grc.nasa.gov/WWW/k-12/airplane/atmos.html"
+    },
+    {
+      "name": "glass",
+      "density": 2500.0,
+      "densityUnit": "kg/m3",
+      "description": "Soda-lime glass, typical for density experiments",
+      "source": "Engineering Toolbox - Glass density",
+      "sourceUrl": "https://www.engineeringtoolbox.com/density-solids-d_1265.html"
+    },
+    {
+      "name": "oil",
+      "density": 900.0,
+      "densityUnit": "kg/m3",
+      "description": "Vegetable oil, typical for fluid density experiments",
+      "source": "USDA - Oil density data",
+      "sourceUrl": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/171429/nutrients"
+    },
+    {
+      "name": "copper",
+      "density": 8960.0,
+      "densityUnit": "kg/m3",
+      "description": "Copper, high density for electrical and density experiments",
+      "source": "Engineering Toolbox - Copper density",
+      "sourceUrl": "https://www.engineeringtoolbox.com/density-solids-d_1265.html"
+    },
+    {
+      "name": "plastic_pet",
+      "density": 1350.0,
+      "densityUnit": "kg/m3",
+      "description": "PET plastic, typical for modern material experiments",
+      "source": "Plastics Europe - PET properties",
+      "sourceUrl": "https://www.plasticseurope.org/en/about-plastics/what-are-plastics/large-family/pet-polyethylene-terephthalate"
+    },
+    {
+      "name": "concrete",
+      "density": 2400.0,
+      "densityUnit": "kg/m3",
+      "description": "Concrete, typical for building material density",
+      "source": "Engineering Toolbox - Concrete density",
+      "sourceUrl": "https://www.engineeringtoolbox.com/concrete-properties-d_1223.html"
+    }
+  ]
+}

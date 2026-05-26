@@ -1,0 +1,115 @@
+{
+  "domain": "circuit",
+  "gates": ["CS-C1", "CS-C2", "CS-C3", "CS-C4"],
+  "expectedPhenomena": ["PH-C1", "PH-C2", "PH-C4"],
+  "referenceReview": {
+    "benchmarkIds": ["PhET Circuit Construction Kit Simulation", "人教版九年级 §15.3 串并联电路"],
+    "reviewNoteZh": "串联电路基本现象观察，对标 PhET 电路搭建模拟"
+  },
+  "solverProfile": {
+    "profileId": "SOLVER-C1",
+    "overrideParams": {}
+  },
+  "metadata": {
+    "title": "串联电路入门",
+    "description": "9V 电池 + 100Ω 电阻 + 0.5W 灯泡，单回路串联，观察灯泡正常工作。",
+    "difficulty": "beginner",
+    "tags": ["circuit", "series", "starter"],
+    "conceptualAids": {
+      "_aidsNote": "初中阶段不引入辅助概念元件（如虚拟节点、等效电源等），仅使用实物元件教学"
+    },
+    "objectives": {
+      "knowledge": [
+        "理解串联电路的特点：电流处处相等，电压等于各部分电压之和",
+        "理解欧姆定律：I = V/R，能计算串联电路中的电流和电压",
+        "知道串联电路总电阻等于各电阻之和"
+      ],
+      "ability": [
+        "能识别和连接简单的串联电路",
+        "会用欧姆定律分析串联电路中各元件的电流和电压"
+      ],
+      "literacy": [
+        "养成安全用电的意识",
+        "体会从整体到局部分析电路的科学方法"
+      ]
+    },
+    "procedure": [
+      {
+        "phase": "intro",
+        "title": "认识串联电路",
+        "description": "观察9V电池+100Ω电阻+灯泡组成的串联电路结构",
+        "relatedFormulas": ["Ohms Law", "Series resistance"],
+        "relatedComponents": ["battery", "resistor", "bulb"],
+        "objectivesServed": ["knowledge[0]"]
+      },
+      {
+        "phase": "hypothesis",
+        "title": "猜想串联电流",
+        "description": "猜想串联电路中各处电流的关系",
+        "relatedFormulas": ["Ohms Law"],
+        "relatedComponents": ["battery", "resistor", "bulb"],
+        "objectivesServed": ["knowledge[0]"]
+      },
+      {
+        "phase": "explore",
+        "title": "探究串联电路规律",
+        "description": "观察灯泡正常工作，测量电路中的电流和各元件电压",
+        "relatedFormulas": ["Ohms Law", "Series resistance"],
+        "relatedComponents": ["battery", "resistor", "bulb"],
+        "objectivesServed": ["ability[0]", "knowledge[1]"]
+      },
+      {
+        "phase": "verify",
+        "title": "验证欧姆定律",
+        "description": "计算 I = V/(R₁+R₂)，验证测量值与计算值一致",
+        "relatedFormulas": ["Ohms Law", "Series resistance"],
+        "relatedComponents": ["battery", "resistor", "bulb"],
+        "objectivesServed": ["knowledge[1]", "knowledge[2]", "ability[1]"]
+      },
+      {
+        "phase": "conclude",
+        "title": "总结与应用",
+        "description": "归纳串联电路三大特点，联系生活中的串联电路实例（装饰灯等）",
+        "relatedFormulas": ["Ohms Law", "Series resistance"],
+        "relatedComponents": ["battery", "resistor", "bulb"],
+        "objectivesServed": ["literacy[0]", "literacy[1]"]
+      }
+    ]
+  },
+  "components": [
+    {
+      "id": "battery",
+      "kind": "battery",
+      "props": { "voltage": 9.0 },
+      "anchor": { "x": 120, "y": 220 }
+    },
+    {
+      "id": "resistor",
+      "kind": "resistor",
+      "props": { "resistance": 100.0 },
+      "anchor": { "x": 280, "y": 100 }
+    },
+    {
+      "id": "bulb",
+      "kind": "bulb",
+      "props": { "resistance": 10.0, "ratedPower": 0.5 },
+      "anchor": { "x": 440, "y": 220 }
+    }
+  ],
+  "adaptation": {
+    "simplified": "只串联1个电阻和1个灯泡，固定电压，观察灯泡亮度",
+    "extended": "增加2个以上元件串联，引入不同阻值电阻串联，测量各元件电压验证串联分压特性",
+    "forSpecialNeeds": "提供电路预设方案选择，减少接线操作"
+  },
+  "organization": {
+    "groupSize": 2,
+    "roles": ["接线员", "读数记录员"],
+    "timeAllocation": { "intro": 5, "hypothesis": 5, "explore": 15, "verify": 10, "conclude": 5 },
+    "materials": "每组1套电路元件（电池、电阻若干、灯泡、电压表、导线）、记录表"
+  },
+  "connections": [
+    { "from": "battery/positive", "to": "resistor/a" },
+    { "from": "resistor/b", "to": "bulb/a" },
+    { "from": "bulb/b", "to": "battery/negative" }
+  ]
+}

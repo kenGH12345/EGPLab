@@ -1,0 +1,22 @@
+kind: mirror
+aliases: [flat_mirror]
+overrides:
+  - x1
+  - y1
+  - x2
+  - y2
+
+components:
+  - type: MirrorComponent
+    props:
+      x1: 0
+      y1: 0
+      x2: 200
+      y2: 0
+  - type: VisualComponent
+    props:
+      shape: rectangle
+      icon: horizontal_rule
+      primaryColor: grey
+      width: 24
+      height: 24

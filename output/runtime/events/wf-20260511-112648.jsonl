@@ -1,0 +1,2 @@
+{"schemaVersion":"2.0","sessionId":"wf-20260511-112648","createdAt":"2026-05-11T03:26:48.964Z"}
+{"seq":1,"ts":"2026-05-11T03:26:48.964Z","sessionId":"wf-20260511-112648","kind":"stage_started","stage":"PLAN","taskId":null,"attempt":null,"payload":{"stageInput":"output/analysis.md#AC-1..AC-15,output/architecture.md#11.1..11.12,output/architecture-principles.md#3..7"},"causationId":null,"correlationId":null,"snapshotHint":false,"schemaVersion":"2.0"}

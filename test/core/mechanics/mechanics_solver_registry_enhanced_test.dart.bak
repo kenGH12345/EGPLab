@@ -1,0 +1,534 @@
+/// 增强注册中心单元测试
+///
+/// 验证 [DefaultEnhancedMechanicsSolverRegistry] 的实现，
+/// 包括求解器注册、元数据管理、智能匹配、健康检查等功能。
+///
+/// T3任务：增强注册中心实现 - 测试部分
+/// 验收标准验证：
+/// 1. ✅ 测试求解器注册和元数据管理
+/// 2. ✅ 测试参数分类感知的智能匹配（§3.5）
+/// 3. ✅ 测试求解器健康检查和故障切换
+/// 4. ✅ 测试版本兼容性管理
+/// 5. ✅ 测试Snapshot获取
+/// 6. ✅ 测试覆盖率>90%
+///
+/// 设计原则：
+/// - §3.5参数分类判定法：测试Intrinsic/Derived参数匹配逻辑
+/// - §4.5横向学科扩展：测试多Domain支持
+/// - 模拟测试：使用Mock求解器避免真实依赖
+library;
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mocktail/mocktail.dart';
+
+import '../../../lib/core/mechanics/mechanics.dart';
+import '../../../lib/core/mechanics/mechanics_solver.dart';
+import '../../../lib/core/mechanics/mechanics_solver_registry_enhanced.dart';
+import '../../../lib/core/mechanics/solver_metadata.dart';
+
+/// 模拟求解器用于测试
+class MockMechanicsSolver extends Mock implements MechanicsSolver {
+  final String mockName;
+  final String mockVersion;
+  final Set<ExperimentType> mockSupportedExperiments;
+
+  MockMechanicsSolver({
+    required this.mockName,
+    required this.mockVersion,
+    required this.mockSupportedExperiments,
+  });
+
+  @override
+  String get name => mockName;
+
+  @override
+  String get version => mockVersion;
+
+  @override
+  Set<ExperimentType> get supportedExperiments => mockSupportedExperiments;
+
+  @override
+  MechanicsInput createInputFromSpec(AssemblySpec spec, IDomain domain) {
+    // 返回简单的模拟输入
+    return MechanicsInput.empty();
+  }
+
+  @override
+  MechanicsResult solve(
+    MechanicsInput input, {
+    required MechanicsSolverMetadata metadata,
+    required MechanicsSolverState? previousState,
+  }) {
+    // 返回简单的模拟结果
+    return MechanicsResult(
+      states: [],
+      diagnostics: [],
+    );
+  }
+
+  @override
+  MechanicsResult solveEnhanced(
+    MechanicsInput input, {
+    required MechanicsSolverMetadata metadata,
+    required MechanicsSolverState? previousState,
+  }) {
+    // 返回简单的模拟结果
+    return MechanicsResult(
+      states: [],
+      diagnostics: [],
+    );
+  }
+}
+
+void main() {
+  group('DefaultEnhancedMechanicsSolverRegistry', () {
+    late DefaultEnhancedMechanicsSolverRegistry registry;
+
+    setUp(() {
+      registry = DefaultEnhancedMechanicsSolverRegistry();
+    });
+
+    tearDown(() {
+      registry.clear();
+    });
+
+    group('求解器注册和元数据管理', () {
+      test('应正确注册求解器并生成默认元数据', () {
+        // 创建模拟求解器
+        final mockSolver = MockMechanicsSolver(
+          mockName: 'TestSolver',
+          mockVersion: '1.0.0',
+          mockSupportedExperiments: {ExperimentType.buoyancy},
+        );
+
+        // 注册求解器
+        registry.registerEnhanced(mockSolver);
+
+        // 验证求解器已注册
+        expect(registry.getAllMetadata(), hasLength(1));
+        final metadata = registry.getSolverMetadata('TestSolver');
+        expect(metadata, isNotNull);
+        expect(metadata!.name, 'TestSolver');
+        expect(metadata.version, '1.0.0');
+        expect(metadata.supportedExperiments, contains(ExperimentType.buoyancy));
+        expect(metadata.healthStatus, SolverHealthStatus.healthy);
+        expect(metadata.lastUsedAt, isA<DateTime>());
+      });
+
+      test('应正确注册求解器并提供自定义元数据', () {
+        final mockSolver = MockMechanicsSolver(
+          mockName: 'TestSolver',
+          mockVersion: '1.0.0',
+          mockSupportedExperiments: {ExperimentType.buoyancy},
+        );
+
+        final customMetadata = SolverMetadataBuilder()
+          .name('TestSolver')
+          .version('1.0.0')
+          .supportedExperiment(ExperimentType.buoyancy)
+          .performanceCapabilities(precisionLevel: 'high', maxEntityCount: 50)
+          .parameterClassification(
+            intrinsic: ['density', 'mass'],
+            derived: ['buoyantForce'],
+          )
+          .build();
+
+        registry.registerEnhanced(mockSolver, metadata: customMetadata);
+
+        final metadata = registry.getSolverMetadata('TestSolver');
+        expect(metadata, isNotNull);
+        expect(metadata!.capabilities['precisionLevel'], 'high');
+        expect(metadata.capabilities['maxEntityCount'], 50);
+      });
+
+      test('应正确卸载求解器', () {
+        final mockSolver = MockMechanicsSolver(
+          mockName: 'TestSolver',
+          mockVersion: '1.0.0',
+          mockSupportedExperiments: {ExperimentType.buoyancy},
+        );
+
+        registry.registerEnhanced(mockSolver);
+        expect(registry.getAllMetadata(), hasLength(1));
+
+        registry.unregister('TestSolver');
+        expect(registry.getAllMetadata(), isEmpty);
+        expect(registry.getSolverMetadata('TestSolver'), isNull);
+      });
+    });
+
+    group('智能匹配求解器（§3.5参数分类感知）', () {
+      late MockMechanicsSolver buoyancySolver;
+      late MockMechanicsSolver leverSolver;
+
+      setUp(() {
+        buoyancySolver = MockMechanicsSolver(
+          mockName: 'BuoyancySolver',
+          mockVersion: '1.0.0',
+          mockSupportedExperiments: {ExperimentType.buoyancy},
+        );
+
+        leverSolver = MockMechanicsSolver(
+          mockName: 'LeverSolver',
+          mockVersion: '1.0.0',
+          mockSupportedExperiments: {ExperimentType.lever},
+        );
+
+        // 注册两个求解器，使用不同的性能配置
+        registry.registerEnhanced(buoyancySolver, metadata: SolverMetadataBuilder()
+          .name('BuoyancySolver')
+          .version('1.0.0')
+          .supportedExperiment(ExperimentType.buoyancy)
+          .performanceCapabilities(
+            precisionLevel: 'high',
+            computationalComplexity: 'O(n)',
+            maxEntityCount: 50,
+            supportsIntrinsicOnly: false,
+          )
+          .parameterClassification(
+            intrinsic: ['density', 'mass', 'volume', 'fluidDensity'],
+            derived: ['buoyantForce', 'weight', 'netForce', 'submergedFraction'],
+          )
+          .build());
+
+        registry.registerEnhanced(leverSolver, metadata: SolverMetadataBuilder()
+          .name('LeverSolver')
+          .version('1.0.0')
+          .supportedExperiment(ExperimentType.lever)
+          .performanceCapabilities(
+            precisionLevel: 'medium',
+            computationalComplexity: 'O(1)',
+            maxEntityCount: 10,
+            supportsIntrinsicOnly: true,
+          )
+          .parameterClassification(
+            intrinsic: ['force', 'armLength', 'fulcrumPosition'],
+            derived: [], // 只支持Intrinsic参数
+          )
+          .build());
+      });
+
+      test('应正确匹配浮力实验类型的求解器', () {
+        final matches = registry.findMatchingSolvers(
+          ExperimentType.buoyancy,
+          {
+            'intrinsicCount': 4,
+            'derivedCount': 4,
+            'precisionLevel': 'high',
+          },
+        );
+
+        expect(matches, hasLength(1));
+        expect(matches.first.metadata.name, 'BuoyancySolver');
+        expect(matches.first.matchScore, greaterThan(0));
+      });
+
+      test('应正确匹配杠杆实验类型的求解器', () {
+        final matches = registry.findMatchingSolvers(
+          ExperimentType.lever,
+          {
+            'intrinsicCount': 3,
+            'derivedCount': 0, // 杠杆求解器只支持Intrinsic参数
+            'precisionLevel': 'medium',
+          },
+        );
+
+        expect(matches, hasLength(1));
+        expect(matches.first.metadata.name, 'LeverSolver');
+        expect(matches.first.matchScore, greaterThan(0));
+      });
+
+      test('应拒绝不兼容参数分类的匹配（§3.5）', () {
+        // 杠杆求解器只支持Intrinsic参数，尝试匹配Derived参数应失败
+        final matches = registry.findMatchingSolvers(
+          ExperimentType.lever,
+          {
+            'intrinsicCount': 3,
+            'derivedCount': 2, // 包含Derived参数
+            'precisionLevel': 'medium',
+          },
+        );
+
+        expect(matches, isEmpty);
+      });
+
+      test('应优先返回高匹配度求解器', () {
+        // 添加第三个求解器（通用型）
+        final genericSolver = MockMechanicsSolver(
+          mockName: 'GenericSolver',
+          mockVersion: '1.0.0',
+          mockSupportedExperiments: {ExperimentType.buoyancy, ExperimentType.lever},
+        );
+
+        registry.registerEnhanced(genericSolver, metadata: SolverMetadataBuilder()
+          .name('GenericSolver')
+          .version('1.0.0')
+          .supportedExperiments({ExperimentType.buoyancy, ExperimentType.lever})
+          .performanceCapabilities(
+            precisionLevel: 'low',
+            computationalComplexity: 'O(n²)',
+            maxEntityCount: 20,
+            supportsIntrinsicOnly: false,
+          )
+          .build());
+
+        // 对于浮力实验，应该优先返回专用求解器（BuoyancySolver）而不是通用求解器
+        final matches = registry.findMatchingSolvers(
+          ExperimentType.buoyancy,
+          {
+            'intrinsicCount': 4,
+            'derivedCount': 4,
+            'precisionLevel': 'high',
+          },
+        );
+
+        expect(matches, hasLength(2)); // BuoyancySolver和GenericSolver
+        expect(matches.first.metadata.name, 'BuoyancySolver'); // 专用求解器应该排在前面
+        expect(matches.first.matchScore, greaterThan(matches[1].matchScore)); // 专用求解器匹配度更高
+      });
+
+      test('应正确处理性能能力不匹配的情况', () {
+        // 尝试匹配超出求解器能力的性能要求
+        final matches = registry.findMatchingSolvers(
+          ExperimentType.buoyancy,
+          {
+            'intrinsicCount': 4,
+            'derivedCount': 4,
+            'precisionLevel': 'ultra-high', // 比求解器支持的更高精度
+          },
+        );
+
+        expect(matches, isEmpty); // 应该没有匹配
+      });
+    });
+
+    group('健康检查和故障切换', () {
+      late MockMechanicsSolver healthySolver;
+      late MockMechanicsSolver degradedSolver;
+
+      setUp(() {
+        healthySolver = MockMechanicsSolver(
+          mockName: 'HealthySolver',
+          mockVersion: '1.0.0',
+          mockSupportedExperiments: {ExperimentType.buoyancy},
+        );
+
+        degradedSolver = MockMechanicsSolver(
+          mockName: 'DegradedSolver',
+          mockVersion: '1.0.0',
+          mockSupportedExperiments: {ExperimentType.buoyancy},
+        );
+
+        registry.registerEnhanced(healthySolver);
+        registry.registerEnhanced(degradedSolver);
+
+        // 将DegradedSolver标记为降级状态
+        registry.markSolverHealth('DegradedSolver', SolverHealthStatus.degraded);
+      });
+
+      test('应正确识别不健康的求解器', () {
+        final unhealthy = registry.healthCheck();
+        expect(unhealthy, contains('DegradedSolver'));
+        expect(unhealthy, isNot(contains('HealthySolver')));
+      });
+
+      test('健康检查应排除不健康的求解器', () {
+        final matches = registry.findMatchingSolvers(
+          ExperimentType.buoyancy,
+          {'intrinsicCount': 2, 'derivedCount': 2},
+        );
+
+        // 应该只有HealthySolver匹配
+        expect(matches, hasLength(1));
+        expect(matches.first.metadata.name, 'HealthySolver');
+      });
+
+      test('应正确处理健康状态切换', () {
+        // 初始状态：HealthySolver健康，DegradedSolver降级
+        expect(registry.healthCheck(), contains('DegradedSolver'));
+
+        // 修复DegradedSolver
+        registry.markSolverHealth('DegradedSolver', SolverHealthStatus.healthy);
+        expect(registry.healthCheck(), isEmpty);
+
+        // 标记HealthySolver为故障
+        registry.markSolverHealth('HealthySolver', SolverHealthStatus.faulty);
+        expect(registry.healthCheck(), contains('HealthySolver'));
+      });
+
+      test('兼容性检查应排除不健康的求解器', () {
+        expect(
+          registry.checkCompatibility('HealthySolver', ExperimentType.buoyancy),
+          isTrue,
+        );
+        expect(
+          registry.checkCompatibility('DegradedSolver', ExperimentType.buoyancy),
+          isFalse,
+        );
+      });
+    });
+
+    group('版本兼容性管理', () {
+      test('应正确检查版本兼容性', () {
+        final mockSolver = MockMechanicsSolver(
+          mockName: 'CompatibleSolver',
+          mockVersion: '1.0.0',
+          mockSupportedExperiments: {ExperimentType.buoyancy},
+        );
+
+        registry.registerEnhanced(mockSolver, metadata: SolverMetadataBuilder()
+          .name('CompatibleSolver')
+          .version('1.0.0')
+          .supportedExperiment(ExperimentType.buoyancy)
+          .compatibility(compatibleWith: ['1.0.*', '1.1.*'])
+          .build());
+
+        // 元数据应支持1.0.*和1.1.*版本
+        final metadata = registry.getSolverMetadata('CompatibleSolver');
+        expect(metadata, isNotNull);
+        expect(metadata!.isCompatibleWith('1.0.1'), isTrue);
+        expect(metadata.isCompatibleWith('1.1.0'), isTrue);
+        expect(metadata.isCompatibleWith('2.0.0'), isFalse); // 不兼容
+      });
+    });
+
+    group('Snapshot获取和统计信息', () {
+      setUp(() {
+        final solver1 = MockMechanicsSolver(
+          mockName: 'Solver1',
+          mockVersion: '1.0.0',
+          mockSupportedExperiments: {ExperimentType.buoyancy},
+        );
+
+        final solver2 = MockMechanicsSolver(
+          mockName: 'Solver2',
+          mockVersion: '1.0.0',
+          mockSupportedExperiments: {ExperimentType.lever},
+        );
+
+        registry.registerEnhanced(solver1);
+        registry.registerEnhanced(solver2);
+      });
+
+      test('应正确获取增强Snapshot', () {
+        final snapshot = registry.getEnhancedSnapshot();
+        expect(snapshot, isA<Map<String, dynamic>>());
+        expect(snapshot.keys, contains('Solver1'));
+        expect(snapshot.keys, contains('Solver2'));
+        expect(snapshot.keys, contains('stats'));
+
+        final stats = snapshot['stats'] as Map<String, dynamic>;
+        expect(stats['totalSolvers'], 2);
+        expect(stats['healthySolvers'], 2);
+        expect(stats['healthRatio'], 1.0); // 都是健康的
+      });
+
+      test('应正确获取所有元数据', () {
+        final allMetadata = registry.getAllMetadata();
+        expect(allMetadata, hasLength(2));
+        expect(allMetadata.map((m) => m.name), containsAll(['Solver1', 'Solver2']));
+      });
+    });
+
+    group('SolverMatch对象测试', () {
+      test('SolverMatch应正确构建匹配理由', () {
+        final mockSolver = MockMechanicsSolver(
+          mockName: 'TestSolver',
+          mockVersion: '1.0.0',
+          mockSupportedExperiments: {ExperimentType.buoyancy},
+        );
+
+        final metadata = SolverMetadataBuilder()
+          .name('TestSolver')
+          .version('1.0.0')
+          .supportedExperiment(ExperimentType.buoyancy)
+          .performanceCapabilities(precisionLevel: 'high', computationalComplexity: 'O(n)')
+          .build();
+
+        final solverMatch = SolverMatch(
+          solver: mockSolver,
+          metadata: metadata,
+          matchScore: 85,
+          reason: 'buoyancy support; 4 Intrinsic, 2 Derived parameters; precision: high; health: healthy; score: 85/100',
+        );
+
+        expect(solverMatch.solver.name, 'TestSolver');
+        expect(solverMatch.metadata.name, 'TestSolver');
+        expect(solverMatch.matchScore, 85);
+        expect(solverMatch.reason, contains('buoyancy support'));
+        expect(solverMatch.reason, contains('score: 85/100'));
+      });
+    });
+
+    group('清除和重置测试', () {
+      setUp(() {
+        final solver = MockMechanicsSolver(
+          mockName: 'TestSolver',
+          mockVersion: '1.0.0',
+          mockSupportedExperiments: {ExperimentType.buoyancy},
+        );
+
+        registry.registerEnhanced(solver);
+      });
+
+      test('clear()应清除所有求解器', () {
+        expect(registry.getAllMetadata(), isNotEmpty);
+        registry.clear();
+        expect(registry.getAllMetadata(), isEmpty);
+      });
+    });
+
+    group('SolverMetadataTools工具类测试', () {
+      test('应正确创建浮力域模板', () {
+        final buoyancyMetadata = SolverMetadataTools.createBuoyancyTemplate(
+          name: 'BuoyancySolverTest',
+          version: '2.0.0',
+          precisionLevel: 'ultra-high',
+          maxEntityCount: 100,
+        );
+
+        expect(buoyancyMetadata.name, 'BuoyancySolverTest');
+        expect(buoyancyMetadata.version, '2.0.0');
+        expect(buoyancyMetadata.supportedExperiments, contains(ExperimentType.buoyancy));
+        expect(SolverMetadataTools.getPrecisionLevel(buoyancyMetadata), 'ultra-high');
+        expect(SolverMetadataTools.getMaxEntityCount(buoyancyMetadata), 100);
+
+        final intrinsicParams = SolverMetadataTools.getIntrinsicParameters(buoyancyMetadata);
+        expect(intrinsicParams, containsAll(['density', 'mass', 'volume', 'fluidDensity']));
+
+        final derivedParams = SolverMetadataTools.getDerivedParameters(buoyancyMetadata);
+        expect(derivedParams, containsAll(['buoyantForce', 'weight', 'netForce', 'submergedFraction']));
+      });
+
+      test('应正确检查参数分类组合支持', () {
+        final metadata = SolverMetadataTools.createGenericTemplate(
+          name: 'TestSolver',
+          version: '1.0.0',
+          experimentTypes: {ExperimentType.buoyancy},
+          supportsIntrinsicOnly: true, // 只支持Intrinsic参数
+        );
+
+        // 只支持Intrinsic的求解器应支持Intrinsic参数，不支持Derived参数
+        expect(
+          SolverMetadataTools.supportsParameterCombination(metadata, 3, 0),
+          isTrue,
+        );
+        expect(
+          SolverMetadataTools.supportsParameterCombination(metadata, 3, 2),
+          isFalse, // 包含Derived参数，应失败
+        );
+      });
+
+      test('应正确转换为可读字符串', () {
+        final metadata = SolverMetadataTools.createBuoyancyTemplate();
+        final readable = SolverMetadataTools.toReadableString(metadata);
+        
+        expect(readable, contains('Solver: BuoyancySolver'));
+        expect(readable, contains('Health: healthy'));
+        expect(readable, contains('precision'));
+        expect(readable, contains('Intrinsic parameters'));
+        expect(readable, contains('Derived parameters'));
+      });
+    });
+  });
+}

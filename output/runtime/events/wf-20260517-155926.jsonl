@@ -1,0 +1,2 @@
+{"schemaVersion":"2.0","sessionId":"wf-20260517-155926","createdAt":"2026-05-17T07:59:27.039Z"}
+{"seq":1,"ts":"2026-05-17T07:59:27.039Z","sessionId":"wf-20260517-155926","kind":"stage_started","stage":"ANALYSE","taskId":null,"attempt":null,"payload":{"stageInput":"lever experiment development"},"causationId":null,"correlationId":null,"snapshotHint":false,"schemaVersion":"2.0"}

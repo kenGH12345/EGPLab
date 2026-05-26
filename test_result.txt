@@ -1,0 +1,16 @@
+﻿Resolving dependencies...
+Downloading packages...
+  matcher 0.12.19 (0.12.20 available)
+  meta 1.17.0 (1.18.2 available)
+  test_api 0.7.10 (0.7.12 available)
+  vector_math 2.2.0 (2.3.0 available)
+Got dependencies!
+4 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+00:00 +0: loading C:/workspace/EGPLab/test/yaml_and_mutable_test.dart
+00:00 +0: (setUpAll)
+00:00 +0: YAML 閰嶇疆鍖栵紙C 椤癸級 T-11.1: 绾?YAML 鏂板厓浠?LED 鏃犻渶 Dart 鏀瑰姩鍗冲彲鍒涘缓
+00:00 +1: YAML 閰嶇疆鍖栵紙C 椤癸級 T-11.2: LED 鐨?anode 绔彛鏂瑰悜瑙ｆ瀽涓?input
+00:00 +2: YAML 閰嶇疆鍖栵紙C 椤癸級 T-12.1: burnt-bulb 鍒悕涓?burnt_bulb 琛屼负涓€鑷?00:00 +3: Immutable 鐘舵€佺粍浠讹紙B 椤癸級 T-13.1: SwitchComponent 閫氳繃 copyWith 鐢熸垚鏂板揩鐓?00:00 +4: Immutable 鐘舵€佺粍浠讹紙B 椤癸級 T-13.2: BurnoutComponent 閫氳繃 copyWith 鐢熸垚鏂板揩鐓?00:00 +5: Immutable 鐘舵€佺粍浠讹紙B 椤癸級 T-13.3: toggleSwitch 鏇挎崲涓烘柊鐨勭粍浠跺疄渚?00:00 +6: Immutable 鐘舵€佺粍浠讹紙B 椤癸級 T-13.4: EventApplySystem 閫氳繃 EventQueueResource 鏇挎崲 BurnoutComponent
+00:00 +7: (tearDownAll)
+00:00 +7: All tests passed!

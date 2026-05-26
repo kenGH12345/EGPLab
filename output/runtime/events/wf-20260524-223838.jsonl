@@ -1,0 +1,2 @@
+{"schemaVersion":"2.0","sessionId":"wf-20260524-223838","createdAt":"2026-05-24T14:38:38.947Z"}
+{"seq":1,"ts":"2026-05-24T14:38:38.947Z","sessionId":"wf-20260524-223838","kind":"stage_started","stage":"TEST","taskId":null,"attempt":null,"payload":{"stageInput":"c:/workspace/EGPLab/output/architecture-principles.md"},"causationId":null,"correlationId":null,"snapshotHint":false,"schemaVersion":"2.0"}

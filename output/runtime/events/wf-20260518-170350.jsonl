@@ -1,0 +1,2 @@
+{"schemaVersion":"2.0","sessionId":"wf-20260518-170350","createdAt":"2026-05-18T09:03:51.184Z"}
+{"seq":1,"ts":"2026-05-18T09:03:51.184Z","sessionId":"wf-20260518-170350","kind":"stage_started","stage":"ANALYSE","taskId":null,"attempt":null,"payload":{"stageInput":"历史审查发现Lever域3类共性问题9处违规代码;根因=§3.5参数分类判定法未被系统性执行"},"causationId":null,"correlationId":null,"snapshotHint":false,"schemaVersion":"2.0"}

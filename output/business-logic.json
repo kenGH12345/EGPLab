@@ -1,0 +1,26 @@
+{
+  "patterns": {
+    "entryPoints": [],
+    "coreServices": [],
+    "businessFlows": []
+  },
+  "layers": {
+    "controller": [],
+    "service": [],
+    "repository": [],
+    "model": [],
+    "util": [],
+    "unknown": []
+  },
+  "callGraph": {
+    "nodes": [],
+    "edges": []
+  },
+  "metrics": {
+    "filesAnalyzed": 0,
+    "symbolsFound": 0,
+    "callRelations": 0,
+    "extractionMs": 2,
+    "strategy": "codegraph-fallback"
+  }
+}

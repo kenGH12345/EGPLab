@@ -1,0 +1,28 @@
+kind: burnt_bulb
+aliases:
+  - burnt-bulb
+overrides:
+  - resistance
+
+components:
+  - type: ResistanceComponent
+    props:
+      resistance: infinity
+  - type: BurnoutComponent
+    props:
+      destroyed: true
+  - type: PortComponent
+    props:
+      key: a
+      direction: bidirectional
+  - type: PortComponent
+    props:
+      key: b
+      direction: bidirectional
+  - type: VisualComponent
+    props:
+      shape: circle
+      icon: lightbulb_outline
+      primaryColor: grey
+      width: 64
+      height: 64

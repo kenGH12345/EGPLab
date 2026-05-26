@@ -1,0 +1,74 @@
+{
+  "protocolVersion": "evidence-v1",
+  "generatedAt": "2026-05-25T09:27:16.123Z",
+  "sessionId": "wf-20260525-172715",
+  "runCategory": "prod",
+  "traceFingerprint": {
+    "exists": true,
+    "path": "C:\\workspace\\EGPLab\\output\\health\\prod\\workflow-trace.jsonl",
+    "size": 1823,
+    "mtime": "2026-05-25T09:27:16.075Z",
+    "hash": "458c3453ae5fcfddc458ead0b27d5d6b9d7d020fda1b112bfc00db6565ca2433"
+  },
+  "qualityReportFingerprint": {
+    "exists": false,
+    "path": "C:\\workspace\\EGPLab\\output\\health\\prod\\quality-report.md",
+    "size": 0,
+    "hash": null,
+    "mtime": null
+  },
+  "evolutionLogFingerprint": {
+    "exists": false,
+    "path": "C:\\workspace\\EGPLab\\output\\health\\prod\\evolution-log.json",
+    "size": 0,
+    "hash": null,
+    "mtime": null
+  },
+  "stageArtifacts": [
+    {
+      "stage": "ANALYSE",
+      "exists": true,
+      "path": "C:\\workspace\\EGPLab\\output\\analysis.md",
+      "size": 13036,
+      "mtime": "2026-05-25T08:58:44.093Z",
+      "hash": "d6adab41174b2177c1a909eefc09c322f4b842556dbaedfde521e8bc9135fd67"
+    },
+    {
+      "stage": "ARCHITECT",
+      "exists": true,
+      "path": "C:\\workspace\\EGPLab\\output\\architecture.md",
+      "size": 19357,
+      "mtime": "2026-05-25T04:45:07.010Z",
+      "hash": "5c7fe77fab9ae18af7ad44268c2b586c26076b5563910f2b28a31ffa5166ab73"
+    },
+    {
+      "stage": "PLAN",
+      "exists": true,
+      "path": "C:\\workspace\\EGPLab\\output\\execution-plan.md",
+      "size": 13393,
+      "mtime": "2026-05-25T04:47:58.757Z",
+      "hash": "835b643e28407323daeb7278a918d5e732b0b17d5a0836ec19b01e9a230b289a"
+    },
+    {
+      "stage": "CODE",
+      "exists": true,
+      "path": "C:\\workspace\\EGPLab\\output\\code.diff",
+      "size": 771,
+      "mtime": "2026-05-22T15:39:10.236Z",
+      "hash": "97a4ab660e16bb9bf1cc617609fb7b5cf7f86a3a321307fc8d74c4b605124545"
+    },
+    {
+      "stage": "TEST",
+      "exists": true,
+      "path": "C:\\workspace\\EGPLab\\output\\test-report.md",
+      "size": 3193,
+      "mtime": "2026-05-24T14:07:13.926Z",
+      "hash": "6276eb13f98b5dc0e56d6ede6963e3244c5bde153f9e83e05356fe90bea24e5b"
+    }
+  ],
+  "verification": {
+    "missingStageArtifacts": [],
+    "stageCount": 5,
+    "completedStages": 0
+  }
+}

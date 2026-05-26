@@ -1,0 +1,18 @@
+kind: light_source
+aliases: [light, lamp]
+overrides:
+  - directionDeg
+  - maxDistance
+
+components:
+  - type: LightSourceComponent
+    props:
+      directionDeg: 30.0
+      maxDistance: 800.0
+  - type: VisualComponent
+    props:
+      shape: circle
+      icon: wb_sunny
+      primaryColor: yellow
+      width: 36
+      height: 36

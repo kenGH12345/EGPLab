@@ -1,0 +1,2 @@
+{"schemaVersion":"2.0","sessionId":"wf-20260520-214133","createdAt":"2026-05-20T13:41:33.503Z"}
+{"seq":1,"ts":"2026-05-20T13:41:33.503Z","sessionId":"wf-20260520-214133","kind":"stage_started","stage":"ANALYSE","taskId":null,"attempt":null,"payload":{"stageInput":"MechanicsSolver registry implementation"},"causationId":null,"correlationId":null,"snapshotHint":false,"schemaVersion":"2.0"}

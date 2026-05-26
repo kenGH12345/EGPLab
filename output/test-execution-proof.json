@@ -1,0 +1,42 @@
+{
+  "executedAt": "2026-05-24T14:38:47.972Z",
+  "sessionId": "",
+  "command": "flutter test",
+  "exitCode": 0,
+  "passed": true,
+  "totalTests": 0,
+  "passedTests": 0,
+  "failedTests": 0,
+  "skippedTests": 0,
+  "durationMs": 8981,
+  "passRate": 0,
+  "testStatus": {
+    "overallPassed": true,
+    "rootCause": "tests_passed",
+    "contradiction": false,
+    "countsKnown": true,
+    "countsPassed": true,
+    "processPassed": true,
+    "stderrPresent": false,
+    "stderrExcerpt": "",
+    "outputTail": "284: C:/workspace/EGPLab/test/t6_t8_buoyancy_test.dart: T-8 DomainRouter integration BuoyancyDomain registers under \"buoyancy\" key\n00:04 +285: C:/workspace/EGPLab/test/t6_t8_buoyancy_test.dart: T-new Density conservation (C30/D23) density is intrinsic: averageDensity reads density field\n00:04 +286: C:/workspace/EGPLab/test/t6_t8_buoyancy_test.dart: T-new Density conservation (C30/D23) changing volume preserves density (m = ρ × V)\n00:04 +287: C:/workspace/EGPLab/test/t6_t8_buoyancy_test.dart: T-new Density conservation (C30/D23) wood block: ρ=500 always floats regardless of volume\n00:04 +288: C:/workspace/EGPLab/test/t6_t8_buoyancy_test.dart: T-new Multi-body horizontal layout 3 bodies get evenly spaced centeredX positions\n00:04 +289: C:/workspace/EGPLab/test/t6_t8_buoyancy_test.dart: T-new Multi-body horizontal layout single body: centeredX remains centered\n00:04 +290: C:/workspace/EGPLab/test/t6_t8_buoyancy_test.dart: T-new Dynamic water surface dynamicWaterSurfaceY shifts upward when bodies displace water\n00:04 +291: C:/workspace/EGPLab/test/t6_t8_buoyancy_test.dart: T-new Dynamic water surface no bodies: dynamicWaterSurfaceY equals baseWaterSurfaceY\n00:04 +292: All tests passed!",
+    "reasons": [
+      {
+        "dimension": "test-counts",
+        "passed": true,
+        "totalTests": 0,
+        "passedTests": null,
+        "failedTests": 0,
+        "skippedTests": null,
+        "message": "0/0 parsed tests passed, 0 failed"
+      },
+      {
+        "dimension": "process-exit",
+        "passed": true,
+        "exitCode": 0,
+        "message": "Process exited with code 0"
+      }
+    ]
+  },
+  "proofHash": "94492a938f64e9f474e219a66974b12ef9b4d46e1743cbab4b01539a1c3e9b55"
+}

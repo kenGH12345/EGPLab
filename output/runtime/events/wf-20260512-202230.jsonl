@@ -1,0 +1,2 @@
+{"schemaVersion":"2.0","sessionId":"wf-20260512-202230","createdAt":"2026-05-12T12:22:30.901Z"}
+{"seq":1,"ts":"2026-05-12T12:22:30.901Z","sessionId":"wf-20260512-202230","kind":"stage_started","stage":"PLAN","taskId":null,"attempt":null,"payload":{"stageInput":"ARCHITECT approved"},"causationId":null,"correlationId":null,"snapshotHint":false,"schemaVersion":"2.0"}

@@ -1,0 +1,2 @@
+{"schemaVersion":"2.0","sessionId":"wf-20260513-185119","createdAt":"2026-05-13T10:51:20.120Z"}
+{"seq":1,"ts":"2026-05-13T10:51:20.120Z","sessionId":"wf-20260513-185119","kind":"stage_started","stage":"ANALYSE","taskId":null,"attempt":null,"payload":{"stageInput":"history_context_refs:019e207380957ff9a95c2c7890ba1eab,019e207e32047ff9a95c383b9d1d3d75,019e208a80047ff9a95c4ee450012176"},"causationId":null,"correlationId":null,"snapshotHint":false,"schemaVersion":"2.0"}

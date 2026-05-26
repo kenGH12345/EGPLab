@@ -1,0 +1,104 @@
+{
+  "domain": "circuit",
+  "expectedPhenomena": ["PH-C2", "PH-C5"],
+  "referenceReview": {
+    "benchmarkIds": ["PhET Circuit Construction Kit Simulation", "人教版九年级 §15.3 串并联电路"],
+    "reviewNoteZh": "过载保护现象观察，对标 PhET 电路搭建模拟"
+  },
+  "solverProfile": {
+    "profileId": "SOLVER-C1",
+    "overrideParams": {}
+  },
+  "metadata": {
+    "title": "灯泡过载演示",
+    "description": "9V 电池接 0.5W 低额定灯泡，实际功率远超额定值，演示过载红色高亮 → 烧毁灰色半透明的视觉演进。",
+    "difficulty": "intermediate",
+    "tags": ["circuit", "overload", "burnout", "visual-state"],
+    "objectives": {
+      "knowledge": [
+        "理解电功率概念：P = I²R = V²/R，知道灯泡亮度由实际功率决定",
+        "理解额定功率与实际功率的区别：实际功率超过额定功率时灯泡可能烧毁",
+        "知道家庭电路中电流过大的原因：用电器总功率过大"
+      ],
+      "ability": [
+        "能计算灯泡的实际功率并与额定功率对比",
+        "能根据过载现象判断用电器工作状态"
+      ],
+      "literacy": [
+        "树立安全用电意识，避免用电器超负荷工作",
+        "体会物理规律对安全用电的指导意义"
+      ]
+    },
+    "procedure": [
+      {
+        "phase": "intro",
+        "title": "认识额定功率",
+        "description": "观察9V电池接0.5W低额定灯泡的电路，了解灯泡额定参数",
+        "relatedFormulas": ["Ohms Law"],
+        "relatedComponents": ["battery", "bulb"],
+        "objectivesServed": ["knowledge[0]"]
+      },
+      {
+        "phase": "hypothesis",
+        "title": "猜想过载后果",
+        "description": "猜想当实际功率远超额定功率时灯泡会发生什么",
+        "relatedFormulas": ["Ohms Law"],
+        "relatedComponents": ["battery", "bulb"],
+        "objectivesServed": ["knowledge[1]"]
+      },
+      {
+        "phase": "explore",
+        "title": "探究过载现象",
+        "description": "观察灯泡从正常发光→红色高亮→烧毁灰色的视觉演进过程",
+        "relatedFormulas": ["Ohms Law"],
+        "relatedComponents": ["battery", "bulb"],
+        "objectivesServed": ["knowledge[1]", "ability[1]"]
+      },
+      {
+        "phase": "verify",
+        "title": "计算实际功率",
+        "description": "计算 P = V²/R = 9²/10 = 8.1W，远超额定0.5W，验证过载",
+        "relatedFormulas": ["Ohms Law"],
+        "relatedComponents": ["battery", "bulb"],
+        "objectivesServed": ["knowledge[0]", "ability[0]"]
+      },
+      {
+        "phase": "conclude",
+        "title": "总结与安全意识",
+        "description": "归纳电流过大的原因和危害，讨论家庭安全用电措施",
+        "relatedFormulas": ["Ohms Law"],
+        "relatedComponents": ["battery", "bulb"],
+        "objectivesServed": ["knowledge[2]", "literacy[0]", "literacy[1]"]
+      }
+    ]
+  },
+  "components": [
+    {
+      "id": "battery",
+      "kind": "battery",
+      "props": { "voltage": 9.0 },
+      "anchor": { "x": 100, "y": 100 }
+    },
+    {
+      "id": "fragile_bulb",
+      "kind": "bulb",
+      "props": { "resistance": 10.0, "ratedPower": 0.5 },
+      "anchor": { "x": 320, "y": 100 }
+    }
+  ],
+  "adaptation": {
+    "simplified": "只用1个灯泡演示过载，固定电源电压，逐步减小电阻观察灯泡亮度变化",
+    "extended": "引入多个灯泡并联过载情景，增加电流表实时监测，探究额定功率与实际功率的关系",
+    "forSpecialNeeds": "提供过载动画模拟选项，提供预设电阻组合选择"
+  },
+  "organization": {
+    "groupSize": 2,
+    "roles": ["接线操作员", "数据记录员"],
+    "timeAllocation": { "intro": 5, "hypothesis": 5, "explore": 15, "verify": 10, "conclude": 5 },
+    "materials": "每组1套电路元件（电池、灯泡、变阻器、电流表）、记录表"
+  },
+  "connections": [
+    { "from": "battery/positive", "to": "fragile_bulb/a" },
+    { "from": "fragile_bulb/b", "to": "battery/negative" }
+  ]
+}

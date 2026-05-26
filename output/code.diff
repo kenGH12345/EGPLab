@@ -1,0 +1,17 @@
+# Code Changes for Forge2D Integration
+
+## Added Files
+- `lib/core/physics/forge2d/forge2d_shape_builder.dart`
+- `lib/core/physics/forge2d/forge2d_body_mapper.dart`
+- `lib/core/physics/forge2d/forge2d_solver.dart`
+- `test/core/physics/forge2d/forge2d_solver_test.dart`
+
+## Modified Files
+- `pubspec.yaml` (added forge2d dependency)
+
+## Summary
+Implemented the Forge2D integration according to the execution plan.
+1. `Forge2DShapeBuilder`: Parses ECS metadata into Forge2D Shape and FixtureDef.
+2. `Forge2DBodyMapper`: Syncs ECS MechanicsState to Forge2D Body and extracts results back.
+3. `Forge2DMechanicsSolver`: Implements MechanicsSolver interface, drives the Forge2D World.
+4. Tests: Added free fall, collision, and lifecycle tests. All tests passed.

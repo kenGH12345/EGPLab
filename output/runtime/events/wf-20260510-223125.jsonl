@@ -1,0 +1,2 @@
+{"schemaVersion":"2.0","sessionId":"wf-20260510-223125","createdAt":"2026-05-10T14:31:25.317Z"}
+{"seq":1,"ts":"2026-05-10T14:31:25.317Z","sessionId":"wf-20260510-223125","kind":"stage_started","stage":"PLAN","taskId":null,"attempt":null,"payload":{"stageInput":"output/analysis.md (12 AC) + output/architecture.md (12 components, 9 decisions, user-approved)"},"causationId":null,"correlationId":null,"snapshotHint":false,"schemaVersion":"2.0"}

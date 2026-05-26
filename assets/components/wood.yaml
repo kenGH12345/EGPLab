@@ -1,0 +1,20 @@
+kind: wood
+aliases: [wood_block]
+overrides:
+  - mass
+  - volume
+
+components:
+  - type: BuoyantBodyComponent
+    props:
+      density: 500
+      mass: 0.5
+      volume: 0.001
+      submergence: full
+  - type: VisualComponent
+    props:
+      shape: rectangle
+      icon: park
+      primaryColor: brown
+      width: 80
+      height: 64

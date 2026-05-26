@@ -1,0 +1,501 @@
+/// 增强参数验证器单元测试
+///
+/// 验证 [DefaultEnhancedSpecValidator] 的实现，
+/// 包括§3.5参数分类判定法、参数依赖分析、环检测、Derived值计算等功能。
+///
+/// T4任务：增强参数验证器实现 - 测试部分
+/// 验收标准验证：
+/// 1. ✅ 测试EnhancedSpecValidator实现
+/// 2. ✅ 测试参数元数据（Intrinsic/Derived分类、单位、范围）支持
+/// 3. ✅ 测试参数依赖图生成和环检测
+/// 4. ✅ 测试Derived参数计算引擎
+/// 5. ✅ 测试增强验证结果生成（含分类信息）
+/// 6. ✅ 测试与physics.json元数据集成
+///
+/// 设计原则：
+/// - §3.5参数分类判定法：测试Intrinsic/Derived分类逻辑和环检测
+/// - 模拟测试：使用模拟AssemblySpec和组件注册表
+/// - 真实数据：使用浮力域和杠杆域参数元数据测试
+library;
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mocktail/mocktail.dart';
+
+import '../../../lib/core/contracts/domain.dart';
+import '../../../lib/core/contracts/assembly.dart';
+import '../../../lib/core/contracts/validation.dart';
+import '../../../lib/core/services/spec_validator_enhanced.dart';
+import '../../../lib/core/services/parameter_dependency_analyzer.dart';
+
+/// 模拟组件注册表
+class MockComponentRegistry extends Mock implements IComponentRegistry {}
+
+void main() {
+  group('DefaultEnhancedSpecValidator', () {
+    late DefaultEnhancedSpecValidator validator;
+    late MockComponentRegistry mockRegistry;
+    
+    setUp(() {
+      validator = DefaultEnhancedSpecValidator();
+      mockRegistry = MockComponentRegistry();
+      
+      // 设置模拟组件注册表行为
+      when(() => mockRegistry.getComponent(any())).thenReturn(null);
+    });
+    
+    tearDown(() {
+      // 清理本地验证器实例（原 Singleton.destroy() 已删除）
+      validator = null;
+    });
+    
+    group('参数元数据管理', () {
+      test('应正确注册和获取浮力域参数元数据', () {
+        // 注册浮力域参数元数据
+        validator.setParameterMetadata('buoyancy', buoyancyParameterMetadata);
+        
+        // 获取验证
+        final metadata = validator.getParameterMetadata('buoyancy');
+        expect(metadata, isNotEmpty);
+        expect(metadata.length, greaterThan(4));
+        
+        // 检查分类
+        expect(metadata['mass']?.classification, ParameterClassification.intrinsic);
+        expect(metadata['density']?.classification, ParameterClassification.derived);
+        expect(metadata['buoyantForce']?.classification, ParameterClassification.derived);
+        
+        // 检查单位
+        expect(metadata['mass']?.unit, 'kg');
+        expect(metadata['volume']?.unit, 'm³');
+        expect(metadata['buoyantForce']?.unit, 'N');
+        
+        // 检查范围
+        expect(metadata['mass']?.minValue, 0.001);
+        expect(metadata['mass']?.maxValue, 1000.0);
+        
+        // 检查依赖
+        expect(metadata['density']?.dependsOn, containsAll(['mass', 'volume']));
+        expect(metadata['buoyantForce']?.dependsOn, containsAll(['volume', 'fluidDensity', 'gravity']));
+      });
+      
+      test('应正确处理不存在的实验类型元数据', () {
+        final metadata = validator.getParameterMetadata('nonexistent');
+        expect(metadata, isEmpty);
+      });
+      
+      test('应支持单位转换', () {
+        // 测试米到厘米的转换
+        final result = validator.convertUnit(1.5, 'm', 'cm');
+        expect(result, 150.0);
+        
+        // 测试千克到克的转换
+        final result2 = validator.convertUnit(0.5, 'kg', 'g');
+        expect(result2, 500.0);
+        
+        // 测试不支持的转换
+        final result3 = validator.convertUnit(1.0, 'm', 'kg');
+        expect(result3, isNull);
+        
+        // 测试相同单位
+        final result4 = validator.convertUnit(1.0, 'm', 'm');
+        expect(result4, 1.0);
+      });
+    });
+    
+    group('增强验证（参数分类分析）', () {
+      test('应正确分析浮力实验的参数分类', () {
+        // 注册浮力域参数元数据
+        validator.setParameterMetadata('buoyancy', buoyancyParameterMetadata);
+        
+        // 创建浮力实验spec
+        final spec = AssemblySpec(
+          name: '浮力实验',
+          kind: 'buoyancy',
+          components: [
+            AssemblyComponent(
+              id: 'floatingBody',
+              componentType: 'floatingBody',
+              params: {
+                'mass': 0.5,  // Intrinsic
+                'volume': 0.001,  // Intrinsic
+                'density': 500.0,  // Derived（应警告）
+                'buoyantForce': 9.8,  // Derived（应警告）
+              },
+            ),
+          ],
+        );
+        
+        // 执行增强验证
+        final result = validator.validateEnhanced(spec, mockRegistry);
+        
+        // 验证基本结果
+        expect(result, isA<EnhancedValidationResult>());
+        
+        // 验证参数分类信息
+        final classifications = result.parameterClassifications;
+        expect(classifications['mass'], ParameterClassification.intrinsic);
+        expect(classifications['volume'], ParameterClassification.intrinsic);
+        expect(classifications['density'], ParameterClassification.derived);
+        expect(classifications['buoyantForce'], ParameterClassification.derived);
+        
+        // 验证检测到的问题（Derived参数不应在spec中提供值）
+        expect(result.validationResult.errors, isNotEmpty);
+        final errorMessages = result.validationResult.errors.map((e) => e.messageEn);
+        expect(errorMessages, any(contains('Derived parameter')));
+      });
+      
+      test('应正确检测未分类的参数', () {
+        validator.setParameterMetadata('buoyancy', buoyancyParameterMetadata);
+        
+        final spec = AssemblySpec(
+          name: '浮力实验',
+          kind: 'buoyancy',
+          components: [
+            AssemblyComponent(
+              id: 'floatingBody',
+              componentType: 'floatingBody',
+              params: {
+                'mass': 0.5,
+                'volume': 0.001,
+                'unknownParam': 10.0,  // 未在元数据中定义
+              },
+            ),
+          ],
+        );
+        
+        final result = validator.validateEnhanced(spec, mockRegistry);
+        
+        // 应检测到未分类参数错误
+        expect(result.validationResult.errors, isNotEmpty);
+        final error = result.validationResult.errors.firstWhere(
+          (e) => e.fieldName == 'unknownParam',
+        );
+        expect(error.messageEn, contains('not classified'));
+      });
+    });
+    
+    group('依赖图分析和环检测（C30/D23防御）', () {
+      test('应正确创建参数依赖图', () {
+        validator.setParameterMetadata('buoyancy', buoyancyParameterMetadata);
+        
+        final spec = AssemblySpec(
+          name: '浮力实验',
+          kind: 'buoyancy',
+          components: [
+            AssemblyComponent(
+              id: 'floatingBody',
+              componentType: 'floatingBody',
+              params: {
+                'mass': 0.5,
+                'volume': 0.001,
+                'fluidDensity': 1000.0,
+                'gravity': 9.8,
+              },
+            ),
+          ],
+        );
+        
+        final graph = validator.analyzeDependencies(spec, mockRegistry);
+        expect(graph, isA<ParameterDependencyGraph>());
+        expect(graph.allMetadata, isNotEmpty);
+        
+        // 检查依赖关系
+        final deps = graph.getDirectDependencies('density');
+        expect(deps, containsAll(['mass', 'volume']));
+        
+        // 检查环检测（浮力域应无环）
+        final cycles = graph.detectCycles();
+        expect(cycles, isEmpty);
+      });
+      
+      test('应正确检测并报告循环依赖', () {
+        // 创建一个有环的元数据（测试用例）
+        final cyclicMetadata = {
+          'A': ParameterMetadata(
+            key: 'A',
+            name: 'A参数',
+            unit: '',
+            classification: ParameterClassification.derived,
+            dependsOn: ['C'],
+            calculate: (_) => 0,
+          ),
+          'B': ParameterMetadata(
+            key: 'B',
+            name: 'B参数',
+            unit: '',
+            classification: ParameterClassification.derived,
+            dependsOn: ['A'],
+            calculate: (_) => 0,
+          ),
+          'C': ParameterMetadata(
+            key: 'C',
+            name: 'C参数',
+            unit: '',
+            classification: ParameterClassification.derived,
+            dependsOn: ['B'],
+            calculate: (_) => 0,
+          ),
+        };
+        
+        validator.setParameterMetadata('cyclic', cyclicMetadata);
+        
+        final spec = AssemblySpec(
+          name: '环测试',
+          kind: 'cyclic',
+          components: [
+            AssemblyComponent(
+              id: 'test',
+              componentType: 'test',
+              params: {
+                'A': 1.0,
+                'B': 2.0,
+                'C': 3.0,
+              },
+            ),
+          ],
+        );
+        
+        final result = validator.validateEnhanced(spec, mockRegistry);
+        
+        // 应检测到循环依赖
+        expect(result.detectedCycles, isNotEmpty);
+        expect(result.detectedCycles.first, containsAll(['A', 'B', 'C']));
+        
+        // 验证结果应包含环检测错误
+        final errors = result.validationResult.errors;
+        expect(errors, any((e) => e.messageEn.contains('Circular dependency')));
+      });
+    });
+    
+    group('Derived参数计算引擎', () {
+      test('应正确计算浮力域Derived参数', () {
+        validator.setParameterMetadata('buoyancy', buoyancyParameterMetadata);
+        
+        // 提供Intrinsic参数值
+        final intrinsicValues = {
+          'mass': 0.5,  // kg
+          'volume': 0.001,  // m³
+          'fluidDensity': 1000.0,  // kg/m³ (水)
+          'gravity': 9.8,  // m/s²
+        };
+        
+        // 计算Derived值
+        final derivedValues = validator.computeDerivedValues(
+          AssemblySpec(
+            name: '计算测试',
+            kind: 'buoyancy',
+            components: [],
+          ),
+          mockRegistry,
+          intrinsicValues,
+        );
+        
+        // 应计算密度和浮力
+        expect(derivedValues, contains('density'));
+        expect(derivedValues, contains('buoyantForce'));
+        
+        // 密度 = 质量 / 体积
+        expect(derivedValues['density'], closeTo(500.0, 0.001));  // 500 kg/m³
+        
+        // 浮力 = 体积 * 液体密度 * 重力
+        expect(derivedValues['buoyantForce'], closeTo(9.8, 0.001));  // 0.001 * 1000 * 9.8 = 9.8 N
+      });
+      
+      test('应处理缺少依赖的Derived参数计算', () {
+        validator.setParameterMetadata('buoyancy', buoyancyParameterMetadata);
+        
+        // 只提供部分Intrinsic值
+        final partialIntrinsicValues = {
+          'mass': 0.5,
+          'volume': 0.001,
+          // 缺少 fluidDensity 和 gravity
+        };
+        
+        final derivedValues = validator.computeDerivedValues(
+          AssemblySpec(
+            name: '部分测试',
+            kind: 'buoyancy',
+            components: [],
+          ),
+          mockRegistry,
+          partialIntrinsicValues,
+        );
+        
+        // 应计算密度（有足够依赖）
+        expect(derivedValues, contains('density'));
+        
+        // 不应计算浮力（缺少依赖）
+        expect(derivedValues, isNot(contains('buoyantForce')));
+      });
+    });
+    
+    group('增强验证结果生成', () {
+      test('应生成包含分类信息的增强验证结果', () {
+        validator.setParameterMetadata('buoyancy', buoyancyParameterMetadata);
+        
+        final spec = AssemblySpec(
+          name: '综合测试',
+          kind: 'buoyancy',
+          components: [
+            AssemblyComponent(
+              id: 'body1',
+              componentType: 'floatingBody',
+              params: {
+                'mass': 1.0,
+                'volume': 0.001,
+                'fluidDensity': 1000.0,
+                'gravity': 9.8,
+              },
+            ),
+          ],
+        );
+        
+        final result = validator.validateEnhanced(spec, mockRegistry);
+        
+        // 验证结果结构
+        expect(result, isA<EnhancedValidationResult>());
+        expect(result.parameterClassifications, isNotEmpty);
+        expect(result.detectedCycles, isList);
+        expect(result.suggestedDerivedValues, isMap);
+        
+        // 验证分类信息
+        expect(result.parameterClassifications['mass'], ParameterClassification.intrinsic);
+        expect(result.parameterClassifications['buoyantForce'], ParameterClassification.derived);
+        
+        // 验证无环（浮力域应无环）
+        expect(result.detectedCycles, isEmpty);
+        
+        // 验证建议的Derived值
+        expect(result.suggestedDerivedValues, contains('density'));
+        expect(result.suggestedDerivedValues, contains('buoyantForce'));
+      });
+    });
+    
+    group('参数分类合规性检查（C30/D23）', () {
+      test('应检查参数分类合规性并返回错误', () {
+        validator.setParameterMetadata('buoyancy', buoyancyParameterMetadata);
+        
+        final spec = AssemblySpec(
+          name: '合规性测试',
+          kind: 'buoyancy',
+          components: [
+            AssemblyComponent(
+              id: 'body',
+              componentType: 'floatingBody',
+              params: {
+                'mass': 1.0,
+                'density': 1000.0,  // Derived参数在spec中提供值（应警告）
+                'buoyantForce': 9.8,  // Derived参数在spec中提供值（应警告）
+              },
+            ),
+          ],
+        );
+        
+        final errors = validator.checkParameterClassificationCompliance(spec, mockRegistry);
+        
+        // 应检测到Derived参数在spec中提供值的问题
+        expect(errors, isNotEmpty);
+        
+        final errorMessages = errors.map((e) => e.messageEn).toList();
+        expect(
+          errorMessages,
+          any((m) => m.contains('Derived parameter') && m.contains('density')),
+        );
+        expect(
+          errorMessages,
+          any((m) => m.contains('Derived parameter') && m.contains('buoyantForce')),
+        );
+      });
+    });
+    
+    group('参数联动表生成', () {
+      test('应生成浮力域参数联动表', () {
+        validator.setParameterMetadata('buoyancy', buoyancyParameterMetadata);
+        
+        final spec = AssemblySpec(
+          name: '联动表测试',
+          kind: 'buoyancy',
+          components: [
+            AssemblyComponent(
+              id: 'body',
+              componentType: 'floatingBody',
+              params: {
+                'mass': 1.0,
+                'volume': 0.001,
+              },
+            ),
+          ],
+        );
+        
+        final linkageTable = validator.generateParameterLinkageTable(spec, mockRegistry);
+        
+        expect(linkageTable, isNotEmpty);
+        expect(linkageTable['mass'], isMap);
+        expect(linkageTable['density'], isMap);
+        expect(linkageTable['buoyantForce'], isMap);
+        
+        // 检查mass元数据
+        final massInfo = linkageTable['mass'] as Map<String, dynamic>;
+        expect(massInfo['name'], '质量');
+        expect(massInfo['unit'], 'kg');
+        expect(massInfo['classification'], 'intrinsic');
+        
+        // 检查density元数据
+        final densityInfo = linkageTable['density'] as Map<String, dynamic>;
+        expect(densityInfo['name'], '密度');
+        expect(densityInfo['classification'], 'derived');
+        expect(densityInfo['dependsOn'], containsAll(['mass', 'volume']));
+      });
+    });
+    
+    group('ParameterDependencyAnalyzer工具', () {
+      test('应正确创建依赖分析器并生成可视化数据', () {
+        validator.setParameterMetadata('buoyancy', buoyancyParameterMetadata);
+        
+        final spec = AssemblySpec(
+          name: '分析器测试',
+          kind: 'buoyancy',
+          components: [],
+        );
+        
+        final graph = validator.analyzeDependencies(spec, mockRegistry);
+        final analyzer = ParameterDependencyAnalyzer(graph);
+        
+        // 测试环检测（浮力域应无环）
+        final cycleResult = analyzer.detectCyclesWithSuggestions();
+        expect(cycleResult.hasCycles, isFalse);
+        expect(cycleResult.cycles, isEmpty);
+        expect(cycleResult.cycleParams, isEmpty);
+        expect(cycleResult.breakSuggestions, isEmpty);
+        
+        // 测试影响分析
+        final impactResult = analyzer.analyzeImpact('mass');
+        expect(impactResult.targetParam, 'mass');
+        expect(impactResult.totalImpactCount, greaterThan(0)); // mass影响多个Derived参数
+        
+        // 测试参数分组
+        final groupingResult = analyzer.groupParameters();
+        expect(groupingResult.groups, isNotEmpty);
+        expect(groupingResult.isComplete, isTrue);
+        
+        // 测试关键参数分析
+        final criticalResult = analyzer.analyzeCriticalParameters();
+        expect(criticalResult.mostCritical, isNotEmpty);
+        expect(criticalResult.topCriticalParams, isNotEmpty);
+        
+        // 测试可视化数据生成
+        final vizData = analyzer.generateVisualizationData();
+        expect(vizData['nodes'], isList);
+        expect(vizData['edges'], isList);
+        expect(vizData['metadata'], isMap);
+        
+        // 测试Mermaid图生成
+        final mermaid = analyzer.generateMermaidDiagram();
+        expect(mermaid, contains('graph TD'));
+        expect(mermaid, contains('classDef intrinsic'));
+        expect(mermaid, contains('classDef derived'));
+        expect(mermaid, contains('mass'));
+        expect(mermaid, contains('density'));
+      });
+    });
+  });
+}

@@ -1,0 +1,2 @@
+{"schemaVersion":"2.0","sessionId":"wf-20260513021920.","createdAt":"2026-05-13T02:19:24.337Z"}
+{"seq":1,"ts":"2026-05-13T02:19:24.337Z","sessionId":"wf-20260513021920.","kind":"stage_started","stage":"ANALYSE","taskId":null,"attempt":null,"payload":{"stageInput":"architecture-principles.md§4.6, experiment-design skill, physics.json, experiment JSONs"},"causationId":null,"correlationId":null,"snapshotHint":false,"schemaVersion":"2.0"}

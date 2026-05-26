@@ -1,0 +1,2 @@
+{"schemaVersion":"2.0","sessionId":"wf-20260519-003040","createdAt":"2026-05-18T16:30:40.778Z"}
+{"seq":1,"ts":"2026-05-18T16:30:40.778Z","sessionId":"wf-20260519-003040","kind":"stage_started","stage":"ANALYSE","taskId":null,"attempt":null,"payload":{"stageInput":"ref: output/architecture-principles.md, output/code-graph-index.json, assets/knowledge/physics.json, lib/domains/"},"causationId":null,"correlationId":null,"snapshotHint":false,"schemaVersion":"2.0"}

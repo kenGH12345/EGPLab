@@ -1,0 +1,2 @@
+{"schemaVersion":"2.0","sessionId":"wf-20260524-232533","createdAt":"2026-05-24T15:25:34.126Z"}
+{"seq":1,"ts":"2026-05-24T15:25:34.126Z","sessionId":"wf-20260524-232533","kind":"stage_started","stage":"PLAN","taskId":null,"attempt":null,"payload":{"stageInput":"c:/workspace/EGPLab/output/architecture.md"},"causationId":null,"correlationId":null,"snapshotHint":false,"schemaVersion":"2.0"}

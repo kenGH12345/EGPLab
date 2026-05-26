@@ -1,0 +1,2 @@
+{"schemaVersion":"2.0","sessionId":"wf-20260517-004523","createdAt":"2026-05-16T16:45:23.698Z"}
+{"seq":1,"ts":"2026-05-16T16:45:23.697Z","sessionId":"wf-20260517-004523","kind":"stage_started","stage":"ANALYSE","taskId":null,"attempt":null,"payload":{"stageInput":"architecture-principles.md, domain_knowledge_model.dart, knowledge_backed_validator.dart, knowledge_boot_validator.dart, physics.json"},"causationId":null,"correlationId":null,"snapshotHint":false,"schemaVersion":"2.0"}

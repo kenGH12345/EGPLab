@@ -1,0 +1,132 @@
+{
+  "generated": "2026-05-12T04:02:45.366Z",
+  "strategy": "ide-first",
+  "stats": {
+    "totalEndpoints": 0,
+    "totalHandlers": 9,
+    "totalRoutes": 0,
+    "frameworks": [],
+    "strategy": "ide-first",
+    "httpMethods": {}
+  },
+  "endpoints": [],
+  "handlers": [
+    {
+      "symbol": {
+        "name": "postTick",
+        "kind": "function",
+        "file": "test/contracts_and_router_test.dart",
+        "line": 133,
+        "signature": "EcsWorld world",
+        "summary": ""
+      },
+      "category": "crud",
+      "callsOut": 12,
+      "calledByCount": 18
+    },
+    {
+      "symbol": {
+        "name": "loadAssembly",
+        "kind": "function",
+        "file": "lib/providers/experiment_provider.dart",
+        "line": 102,
+        "signature": "AssemblySpec spec",
+        "summary": "5. tick → 读 SolveResult + analyzer.analyze"
+      },
+      "category": "crud",
+      "callsOut": 21,
+      "calledByCount": 18
+    },
+    {
+      "symbol": {
+        "name": "postTick",
+        "kind": "function",
+        "file": "lib/core/contracts/base_domain.dart",
+        "line": 49,
+        "signature": "EcsWorld world",
+        "summary": ""
+      },
+      "category": "crud",
+      "callsOut": 12,
+      "calledByCount": 18
+    },
+    {
+      "symbol": {
+        "name": "postTick",
+        "kind": "function",
+        "file": "lib/core/contracts/domain.dart",
+        "line": 64,
+        "signature": "EcsWorld world",
+        "summary": "Default implementation is a no-op."
+      },
+      "category": "crud",
+      "callsOut": 12,
+      "calledByCount": 18
+    },
+    {
+      "symbol": {
+        "name": "loadAllFromAssets",
+        "kind": "function",
+        "file": "lib/core/factory/yaml_component_loader.dart",
+        "line": 21,
+        "signature": "{\r required ComponentTypeRegistry typeRe",
+        "summary": "失败时回退到旧的 `AssetManifest.json` 路径。"
+      },
+      "category": "crud",
+      "callsOut": 8,
+      "calledByCount": 18
+    },
+    {
+      "symbol": {
+        "name": "loadAllFromAssets",
+        "kind": "function",
+        "file": "lib/core/services/experiment_library_loader.dart",
+        "line": 21,
+        "signature": "{\r String assetDir =                    ",
+        "summary": "加载失败的单个文件只打印警告，不抛异常（保持启动鲁棒性）。"
+      },
+      "category": "crud",
+      "callsOut": 8,
+      "calledByCount": 18
+    },
+    {
+      "symbol": {
+        "name": "createFromYaml",
+        "kind": "function",
+        "file": "lib/core/factory/yaml_to_ecs_factory.dart",
+        "line": 15,
+        "signature": "\r String kind, Map<String, dynamic> yaml",
+        "summary": ""
+      },
+      "category": "crud",
+      "callsOut": 1,
+      "calledByCount": 13
+    },
+    {
+      "symbol": {
+        "name": "getNodeVoltage",
+        "kind": "function",
+        "file": "lib/providers/experiment_provider.dart",
+        "line": 250,
+        "signature": "String nodeId",
+        "summary": "Get solved values for a component by entity ID, or null if not solved."
+      },
+      "category": "crud",
+      "callsOut": 21,
+      "calledByCount": 9
+    },
+    {
+      "symbol": {
+        "name": "loadFromStrings",
+        "kind": "function",
+        "file": "lib/core/factory/yaml_component_loader.dart",
+        "line": 40,
+        "signature": "\r List<String> yamls, { required Compone",
+        "summary": "从一组内联 YAML 字符串批量注册（测试友好）。"
+      },
+      "category": "crud",
+      "callsOut": 8,
+      "calledByCount": 8
+    }
+  ]
+}

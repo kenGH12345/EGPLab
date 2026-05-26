@@ -1,0 +1,2 @@
+{"schemaVersion":"2.0","sessionId":"wf-20260520-081546","createdAt":"2026-05-20T00:15:46.919Z"}
+{"seq":1,"ts":"2026-05-20T00:15:46.919Z","sessionId":"wf-20260520-081546","kind":"stage_started","stage":"PLAN","taskId":null,"attempt":null,"payload":{"stageInput":"ARCHITECT approved: 3 new validation methods, SolverProfile.backend field, 4 files to modify"},"causationId":null,"correlationId":null,"snapshotHint":false,"schemaVersion":"2.0"}

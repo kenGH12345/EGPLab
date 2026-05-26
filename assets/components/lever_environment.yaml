@@ -1,0 +1,8 @@
+kind: lever_environment
+overrides:
+  - gravity
+
+components:
+  - type: LeverEnvironmentComponent
+    props:
+      gravity: 9.8

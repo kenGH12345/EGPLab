@@ -1,0 +1,24 @@
+kind: resistor
+aliases: []
+overrides:
+  - resistance
+
+components:
+  - type: ResistanceComponent
+    props:
+      resistance: 100.0
+  - type: PortComponent
+    props:
+      key: a
+      direction: bidirectional
+  - type: PortComponent
+    props:
+      key: b
+      direction: bidirectional
+  - type: VisualComponent
+    props:
+      shape: rectangle
+      icon: linear_scale
+      primaryColor: blue
+      width: 60
+      height: 24

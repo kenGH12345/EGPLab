@@ -1,0 +1,32 @@
+kind: bulb
+aliases: []
+overrides:
+  - resistance
+  - ratedPower
+  - destroyed
+
+components:
+  - type: ResistanceComponent
+    props:
+      resistance: 10.0
+  - type: RatedPowerComponent
+    props:
+      ratedPower: 0.5
+  - type: BurnoutComponent
+    props:
+      destroyed: false
+  - type: PortComponent
+    props:
+      key: a
+      direction: bidirectional
+  - type: PortComponent
+    props:
+      key: b
+      direction: bidirectional
+  - type: VisualComponent
+    props:
+      shape: circle
+      icon: lightbulb
+      primaryColor: yellow
+      width: 64
+      height: 64

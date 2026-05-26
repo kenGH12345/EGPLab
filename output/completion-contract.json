@@ -1,0 +1,139 @@
+{
+  "round": "phase1-simulation-runtime-2026-05-16",
+  "session": "wf-20260516-001331",
+  "stage": "TEST",
+  "scope": "Verify Phase 1 core simulation infrastructure: SimulationClock fixed-step, Integrator Euler/RK4, EventQueueResource, Provider dt propagation, immutable runtime components, circuit event queue adoption, and system ordering/dt tests",
+  "commands": [
+    "flutter analyze",
+    "flutter test"
+  ],
+  "userEntryCommands": [
+    "flutter test"
+  ],
+  "verificationCommands": [
+    "flutter analyze",
+    "flutter test",
+    "Select-String -Path lib\\domains\\circuit\\**\\*.dart -Pattern \"switchComp.isOpen =|burnout.destroyed =|burnout.actualPower =|existing.state =|existing.brightness =\""
+  ],
+  "expectedArtifacts": [
+    "lib/core/ecs/simulation_clock.dart",
+    "lib/core/ecs/integrator.dart",
+    "lib/core/ecs/event_queue_resource.dart",
+    "output/code.diff",
+    "output/test-report.md"
+  ],
+  "mustNotContain": [
+    "lib/domains/circuit/**/*.dart::switchComp.isOpen =",
+    "lib/domains/circuit/**/*.dart::burnout.destroyed =",
+    "lib/domains/circuit/**/*.dart::burnout.actualPower =",
+    "lib/domains/circuit/**/*.dart::existing.state =",
+    "lib/domains/circuit/**/*.dart::existing.brightness ="
+  ],
+  "capabilityChange": true,
+  "featureAdoption": {
+    "capabilities": [
+      {
+        "capability": "SimulationClock fixed-step dt propagation",
+        "producer": "lib/core/ecs/simulation_clock.dart",
+        "consumers": [
+          "ExperimentProvider.advanceFixedStep",
+          "EcsSystemDriver.tick(dt)",
+          "fake provider dt propagation tests"
+        ],
+        "adoptionTest": "test/experiment_provider_test.dart verifies fixed-step dt reaches an EcsSystem"
+      },
+      {
+        "capability": "Integrator Euler/RK4",
+        "producer": "lib/core/ecs/integrator.dart",
+        "consumers": [
+          "test/core/ecs/integrator_test.dart",
+          "future ODE systems"
+        ],
+        "adoptionTest": "Euler and RK4 are invoked through the Integrator contract with analytic ODE expectations"
+      },
+      {
+        "capability": "EventQueueResource discrete event pipeline",
+        "producer": "lib/core/ecs/event_queue_resource.dart",
+        "consumers": [
+          "OverloadCheckSystem",
+          "EventApplySystem",
+          "CircuitDomain"
+        ],
+        "adoptionTest": "test/ecs_test.dart and test/yaml_and_mutable_test.dart verify enqueue, drain, and burnout update"
+      },
+      {
+        "capability": "Immutable runtime component replacement",
+        "producer": "SwitchComponent, BurnoutComponent, LightingStateComponent copyWith",
+        "consumers": [
+          "CircuitDomain toggle handlers",
+          "EventApplySystem",
+          "LightingStateSystem"
+        ],
+        "adoptionTest": "static mutation scan plus tests prove replacement instead of direct field mutation"
+      }
+    ]
+  },
+  "downstreamConsumers": [
+    {
+      "name": "ExperimentProvider fixed-step dt propagation",
+      "evidence": [
+        "test/experiment_provider_test.dart",
+        "lib/providers/experiment_provider.dart"
+      ]
+    },
+    {
+      "name": "Circuit overload events use EventQueueResource",
+      "evidence": [
+        "lib/domains/circuit/ecs/overload_check_system.dart",
+        "lib/domains/circuit/ecs/event_apply_system.dart",
+        "test/yaml_and_mutable_test.dart"
+      ]
+    },
+    {
+      "name": "Immutable runtime state components are consumed by circuit systems",
+      "evidence": [
+        "lib/domains/circuit/circuit_domain.dart",
+        "lib/domains/circuit/ecs/lighting_state_system.dart",
+        "test/k2_lighting_state_system_test.dart"
+      ]
+    }
+  ],
+  "semanticQuality": {
+    "mustProve": [
+      "fixed-step dt is greater than zero and reaches EcsSystem.update",
+      "Rk4Integrator is more accurate than EulerIntegrator on the selected analytic ODE",
+      "Circuit overload events are enqueued into EventQueueResource and drained by EventApplySystem",
+      "Runtime state components are replaced through copyWith and replaceComponent instead of direct field mutation"
+    ]
+  },
+  "semanticRegression": {
+    "baselineTests": {
+      "expected": "Existing Flutter tests remain green unless environment reports a pre-existing failure",
+      "verifiedBy": "flutter test"
+    },
+    "noRegressionGuards": [
+      "flutter analyze has no errors",
+      "flutter test passes",
+      "direct mutation scan finds no forbidden production code assignments"
+    ]
+  },
+  "fallbackPolicy": {
+    "perTaskFailure": "If full tests fail, identify whether failure is introduced by this workflow or pre-existing; fix introduced failures within three rounds.",
+    "rollbackProcedure": "Use IDE tool commit history for edited files; do not use git because the workspace is not a git repository.",
+    "downgradeTriggers": [
+      {
+        "condition": "EventQueueResource adoption breaks circuit overload behavior",
+        "action": "Stop and report root cause after targeted circuit tests"
+      },
+      {
+        "condition": "Provider fixed-step breaks existing no-argument tick behavior",
+        "action": "Restore tick compatibility and isolate advanceFixedStep path"
+      }
+    ]
+  },
+  "logFiles": [
+    "output/test-report.md",
+    "output/health/prod/workflow-trace.jsonl"
+  ],
+  "timeoutMs": 180000
+}

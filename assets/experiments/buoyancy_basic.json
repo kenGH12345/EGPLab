@@ -1,0 +1,101 @@
+{
+  "domain": "buoyancy",
+  "expectedPhenomena": ["PH-B1", "PH-B2", "PH-B5"],
+  "referenceReview": {
+    "benchmarkIds": ["PhET Buoyancy Simulation", "人教版八年级下册 §10.1 浮力"],
+    "reviewNoteZh": "基础浮力现象观察，对标 PhET 浮沉探究模式"
+  },
+  "solverProfile": {
+    "profileId": "SOLVER-B1",
+    "overrideParams": {}
+  },
+  "metadata": {
+    "title": "浮力入门：阿基米德原理",
+    "description": "调节物体密度和液体密度，观察浮力与重力的对比及浮沉变化。",
+    "difficulty": "beginner",
+    "tags": ["buoyancy", "physics", "starter"],
+    "objectives": {
+      "knowledge": [
+        "理解浮力的概念：液体对浸入其中的物体产生向上的托力",
+        "知道浮力大小与物体密度、液体密度的关系",
+        "能判断物体在液体中的浮沉条件：ρ物体<ρ液体则上浮，ρ物体>ρ液体则下沉"
+      ],
+      "ability": [
+        "能通过调节密度参数观察物体的浮沉现象归纳浮沉条件",
+        "会比较浮力与重力的大小关系来判断物体运动状态"
+      ],
+      "literacy": [
+        "培养从实验现象中归纳物理规律的科学思维",
+        "认识浮力在生活中的广泛应用（船舶、潜水艇等）"
+      ]
+    },
+    "procedure": [
+      {
+        "phase": "intro",
+        "title": "认识浮力",
+        "description": "观察物体在水中的初始状态",
+        "relatedFormulas": ["Weight of object"],
+        "relatedComponents": ["body", "water"],
+        "objectivesServed": ["knowledge[0]"]
+      },
+      {
+        "phase": "hypothesis",
+        "title": "猜想浮沉条件",
+        "description": "根据物体密度与水密度的对比，猜想物体会浮还是沉",
+        "relatedFormulas": ["Weight of object", "Archimedes Principle"],
+        "relatedComponents": ["body", "water"],
+        "objectivesServed": ["knowledge[2]", "ability[1]"]
+      },
+      {
+        "phase": "explore",
+        "title": "探究浮力与重力",
+        "description": "调节密度滑块，观察物体所受浮力与重力的大小对比，分析浮沉原因",
+        "relatedFormulas": ["Archimedes Principle", "Weight of object"],
+        "relatedComponents": ["body", "water"],
+        "objectivesServed": ["knowledge[1]", "ability[0]"]
+      },
+      {
+        "phase": "verify",
+        "title": "验证浮沉条件",
+        "description": "对比物体密度与液体密度，验证ρ物体<ρ液体时上浮、ρ物体>ρ液体时下沉",
+        "relatedFormulas": ["Submersion fraction (floating)"],
+        "relatedComponents": ["body", "water"],
+        "objectivesServed": ["knowledge[2]", "ability[1]"]
+      },
+      {
+        "phase": "conclude",
+        "title": "总结与应用",
+        "description": "归纳浮沉条件，联系生活中的浮力应用实例",
+        "relatedFormulas": ["Archimedes Principle"],
+        "relatedComponents": ["body", "water"],
+        "objectivesServed": ["literacy[0]", "literacy[1]"]
+      }
+    ]
+  },
+  "components": [
+    {
+      "id": "water",
+      "kind": "water",
+      "props": {},
+      "anchor": { "x": 80, "y": 200 }
+    },
+    {
+      "id": "body",
+      "kind": "wood",
+      "props": {},
+      "anchor": { "x": 350, "y": 260 }
+    }
+  ],
+  "adaptation": {
+    "simplified": "只提供2种密度物体（木块和铁块），液体只用水",
+    "extended": "引入多种液体（盐水、油），增加形状不规则物体，探究浮力与形状的关系",
+    "forSpecialNeeds": "提供密度预设选项，无需精确调节滑块"
+  },
+  "organization": {
+    "groupSize": 2,
+    "roles": ["操作员", "观察记录员"],
+    "timeAllocation": { "intro": 5, "hypothesis": 5, "explore": 15, "verify": 10, "conclude": 5 },
+    "materials": "每组1套浮力装置、不同密度物体若干、液体容器、记录表"
+  },
+  "connections": []
+}

@@ -1,0 +1,1011 @@
+﻿00:00 +0: loading C:/workspace/EGPLab/test/canvas/buoyancy_canvas_test.dart
+Shell: Failed to init NativeSymbolResolver (SymInitialize 3221225476)
+00:00 +0: C:/workspace/EGPLab/test/canvas/buoyancy_canvas_test.dart: (setUpAll)
+00:00 +0: C:/workspace/EGPLab/test/canvas/buoyancy_canvas_test.dart: BuoyancyCanvas widget tests AC-T4-B1: renders InteractiveViewer
+00:00 +1: C:/workspace/EGPLab/test/canvas/buoyancy_canvas_test.dart: BuoyancyCanvas widget tests AC-T4-B1: renders InteractiveViewer
+00:00 +2: C:/workspace/EGPLab/test/canvas/buoyancy_canvas_test.dart: BuoyancyCanvas widget tests AC-T4-B1: renders InteractiveViewer
+00:00 +3: C:/workspace/EGPLab/test/canvas/buoyancy_canvas_test.dart: BuoyancyCanvas widget tests AC-T4-B1: renders InteractiveViewer
+00:00 +4: C:/workspace/EGPLab/test/canvas/buoyancy_canvas_test.dart: BuoyancyCanvas widget tests AC-T4-B1: renders InteractiveViewer
+00:00 +5: C:/workspace/EGPLab/test/canvas/buoyancy_canvas_test.dart: BuoyancyCanvas widget tests AC-T4-B1: renders InteractiveViewer
+00:00 +6: C:/workspace/EGPLab/test/canvas/buoyancy_canvas_test.dart: BuoyancyCanvas widget tests AC-T4-B1: renders InteractiveViewer
+00:00 +7: C:/workspace/EGPLab/test/canvas/buoyancy_canvas_test.dart: BuoyancyCanvas widget tests AC-T4-B1: renders InteractiveViewer
+00:00 +8: C:/workspace/EGPLab/test/canvas/buoyancy_canvas_test.dart: BuoyancyCanvas widget tests AC-T4-B1: renders InteractiveViewer
+00:00 +9: C:/workspace/EGPLab/test/canvas/buoyancy_canvas_test.dart: BuoyancyCanvas widget tests AC-T4-B1: renders InteractiveViewer
+00:00 +10: C:/workspace/EGPLab/test/canvas/buoyancy_canvas_test.dart: BuoyancyCanvas widget tests AC-T4-B1: renders InteractiveViewer
+00:00 +11: C:/workspace/EGPLab/test/canvas/buoyancy_canvas_test.dart: BuoyancyCanvas widget tests AC-T4-B1: renders InteractiveViewer
+00:00 +12: C:/workspace/EGPLab/test/canvas/circuit_canvas_test.dart: CircuitCanvas widget tests AC-T4-C1: renders InteractiveViewer
+00:00 +13: C:/workspace/EGPLab/test/canvas/circuit_canvas_test.dart: CircuitCanvas widget tests AC-T4-C1: renders InteractiveViewer
+00:00 +14: C:/workspace/EGPLab/test/canvas/circuit_canvas_test.dart: CircuitCanvas widget tests AC-T4-C1: renders InteractiveViewer
+00:00 +15: C:/workspace/EGPLab/test/canvas/circuit_canvas_test.dart: CircuitCanvas widget tests AC-T4-C1: renders InteractiveViewer
+00:00 +16: C:/workspace/EGPLab/test/canvas/circuit_canvas_test.dart: CircuitCanvas widget tests AC-T4-C1: renders InteractiveViewer
+00:00 +17: C:/workspace/EGPLab/test/canvas/circuit_canvas_test.dart: CircuitCanvas widget tests AC-T4-C1: renders InteractiveViewer
+00:00 +18: C:/workspace/EGPLab/test/canvas/circuit_canvas_test.dart: CircuitCanvas widget tests AC-T4-C1: renders InteractiveViewer
+00:00 +19: C:/workspace/EGPLab/test/canvas/lever_canvas_test.dart: LeverCanvas widget tests AC-T4-L1: renders InteractiveViewer
+00:00 +20: C:/workspace/EGPLab/test/canvas/lever_canvas_test.dart: LeverCanvas widget tests AC-T4-L1: renders InteractiveViewer
+00:00 +21: C:/workspace/EGPLab/test/canvas/lever_canvas_test.dart: LeverCanvas widget tests AC-T4-L1: renders InteractiveViewer
+00:00 +22: C:/workspace/EGPLab/test/canvas/lever_canvas_test.dart: LeverCanvas widget tests AC-T4-L1: renders InteractiveViewer
+00:00 +23: C:/workspace/EGPLab/test/canvas/lever_canvas_test.dart: LeverCanvas widget tests AC-T4-L1: renders InteractiveViewer
+00:00 +24: C:/workspace/EGPLab/test/canvas/lever_canvas_test.dart: LeverCanvas widget tests AC-T4-L1: renders InteractiveViewer
+00:00 +25: C:/workspace/EGPLab/test/canvas/lever_canvas_test.dart: LeverCanvas widget tests AC-T4-L1: renders InteractiveViewer
+00:00 +26: C:/workspace/EGPLab/test/canvas/lever_canvas_test.dart: LeverCanvas widget tests AC-T4-L1: renders InteractiveViewer
+00:00 +27: C:/workspace/EGPLab/test/canvas/lever_canvas_test.dart: LeverCanvas widget tests AC-T4-L1: renders InteractiveViewer
+00:00 +28: C:/workspace/EGPLab/test/canvas/lever_canvas_test.dart: LeverCanvas widget tests AC-T4-L1: renders InteractiveViewer
+00:00 +29: C:/workspace/EGPLab/test/canvas/lever_canvas_test.dart: LeverCanvas widget tests AC-T4-L1: renders InteractiveViewer
+00:00 +30: C:/workspace/EGPLab/test/canvas/lever_canvas_test.dart: LeverCanvas widget tests AC-T4-L1: renders InteractiveViewer
+00:00 +31: C:/workspace/EGPLab/test/canvas/lever_canvas_test.dart: LeverCanvas widget tests AC-T4-L1: renders InteractiveViewer
+00:00 +32: C:/workspace/EGPLab/test/canvas/lever_canvas_test.dart: LeverCanvas widget tests AC-T4-L1: renders InteractiveViewer
+00:00 +33: C:/workspace/EGPLab/test/canvas/lever_canvas_test.dart: LeverCanvas widget tests AC-T4-L1: renders InteractiveViewer
+00:00 +34: C:/workspace/EGPLab/test/canvas/optics_canvas_test.dart: OpticsCanvas widget tests AC-T4-O1: renders InteractiveViewer
+00:00 +35: C:/workspace/EGPLab/test/canvas/optics_canvas_test.dart: OpticsCanvas widget tests AC-T4-O1: renders InteractiveViewer
+00:00 +36: C:/workspace/EGPLab/test/canvas/lever_canvas_test.dart: LeverCanvas widget tests AC-T4-L3: weight entity renders after assembly
+00:00 +37: C:/workspace/EGPLab/test/canvas/lever_canvas_test.dart: LeverCanvas widget tests AC-T4-L3: weight entity renders after assembly
+00:00 +38: C:/workspace/EGPLab/test/canvas/lever_canvas_test.dart: LeverCanvas widget tests AC-T4-L3: weight entity renders after assembly
+00:00 +39: C:/workspace/EGPLab/test/canvas/optics_canvas_test.dart: OpticsCanvas widget tests AC-T4-O2: light source entity renders after assembly
+00:00 +40: C:/workspace/EGPLab/test/canvas/optics_canvas_test.dart: OpticsCanvas widget tests AC-T4-O3: mirror entity renders after assembly
+00:00 +41: C:/workspace/EGPLab/test/canvas/optics_canvas_test.dart: (tearDownAll)
+00:00 +41: C:/workspace/EGPLab/test/diagnostics_test.dart: T-9: ResultReporter actualPower < 30% rated 鈫?BULB_DIM
+00:00 +42: C:/workspace/EGPLab/test/diagnostics_test.dart: T-9: ResultReporter 30%~110% 鈫?BULB_NORMAL
+00:00 +43: C:/workspace/EGPLab/test/diagnostics_test.dart: T-9: ResultReporter >110% 鏈儳姣?鈫?BULB_OVERLOAD
+00:00 +44: C:/workspace/EGPLab/test/diagnostics_test.dart: T-9: ResultReporter destroyed 鈫?BULB_BURNT (浼樺厛绾ф渶楂?
+00:00 +45: C:/workspace/EGPLab/test/diagnostics_test.dart: T-10: AnomalyDetector Burnout.destroyed 鈫?OVERLOAD_BURNOUT
+00:00 +46: C:/workspace/EGPLab/test/diagnostics_test.dart: T-10: AnomalyDetector 澶х數娴?+ 浣庣數闃?鈫?SHORT_CIRCUIT
+00:00 +47: C:/workspace/EGPLab/test/diagnostics_test.dart: T-10: AnomalyDetector 鐢垫簮 + 闂悎寮€鍏?+ 鍏?0 鐢垫祦 鈫?OPEN_CIRCUIT
+00:00 +48: C:/workspace/EGPLab/test/diagnostics_test.dart: T-10: AnomalyDetector 鏈湪 SolveResult 涓殑鐢甸樆鍏冧欢 鈫?ISOLATED_COMPONENT
+00:00 +49: C:/workspace/EGPLab/test/domains/circuit/interactive_domain_test.dart: CircuitDomain interactive capability rejects unknown action and missing switch targets
+00:00 +50: C:/workspace/EGPLab/test/domains/circuit/interactive_domain_test.dart: CircuitDomain interactive capability toggles SwitchComponent for a valid target
+00:00 +51: C:/workspace/EGPLab/test/domains/circuit/interactive_domain_test.dart: CircuitDomain interactive capability returns empty snapshot when no solve result exists
+00:00 +52: C:/workspace/EGPLab/test/domains/circuit/interactive_domain_test.dart: CircuitDomain interactive capability returns node voltages and per-component values from solve result
+00:01 +53: C:/workspace/EGPLab/test/ecs_test.dart: (setUpAll)
+00:01 +53: C:/workspace/EGPLab/test/ecs_test.dart: ECS 鏍稿績鍔熻兘 T-1: battery 瀹炰綋鍖呭惈 VoltageSource + Resistance + 2xPort
+00:01 +54: C:/workspace/EGPLab/test/ecs_test.dart: ECS 鏍稿績鍔熻兘 T-2: bulb 瀹炰綋鍖呭惈 Resistance + RatedPower + Burnout
+00:01 +55: C:/workspace/EGPLab/test/ecs_test.dart: ECS 鏍稿績鍔熻兘 T-3: position + switch component corresponds to ECS components
+00:01 +56: C:/workspace/EGPLab/test/ecs_test.dart: ECS 鏍稿績鍔熻兘 T-4: query2 杩斿洖鍚屾椂鍚?Resistance 鍜?Burnout 鐨勫疄浣?00:01 +57: C:/workspace/EGPLab/test/ecs_test.dart: ECS 鏍稿績鍔熻兘 T-5: query2 绛涢€?Burnout + RatedPower 瀹炰綋
+00:01 +58: C:/workspace/EGPLab/test/ecs_test.dart: ECS 鏍稿績鍔熻兘 T-6: switch open 鏃?StampSystem 璺宠繃璇ョ數闃?stamp锛堣涓哄紑璺級
+00:01 +59: C:/workspace/EGPLab/test/ecs_test.dart: ECS 鏍稿績鍔熻兘 T-8: OverloadCheckSystem 鐢熸垚鐑ф瘉浜嬩欢
+00:01 +60: C:/workspace/EGPLab/test/ecs_test.dart: (tearDownAll)
+00:01 +60: C:/workspace/EGPLab/test/experiment_library_test.dart: T-7: SpecMetadata toJson 鐪佺暐 null 瀛楁
+00:01 +61: C:/workspace/EGPLab/test/experiment_library_test.dart: T-7: SpecMetadata fromJson 澶勭悊绌哄瓧娈?00:01 +62: C:/workspace/EGPLab/test/experiment_library_test.dart: T-7: SpecMetadata AssemblySpec 涓嶅惈 metadata 瀛楁鏃朵粛鑳?fromJson锛堝悜鍚庡吋瀹癸級
+00:01 +63: C:/workspace/EGPLab/test/experiment_library_test.dart: T-7: SpecMetadata AssemblySpec 鍚?metadata 鏃?fromJson 瑙ｆ瀽姝ｇ‘
+00:01 +64: C:/workspace/EGPLab/test/experiment_library_test.dart: T-7: SpecMetadata toJson 鍚?metadata 鏃惰緭鍑?metadata 瀛楁
+00:01 +65: C:/workspace/EGPLab/test/experiment_library_test.dart: T-8: ExperimentLibraryLoader.parseFromJsonString 姝ｅ父 JSON 鈫?AssemblySpec
+00:01 +66: C:/workspace/EGPLab/test/experiment_library_test.dart: T-8: ExperimentLibraryLoader.parseFromJsonString 鎹熷潖 JSON 鈫?鎶?FormatException 鐢辫皟鐢ㄦ柟鎹曡幏
+00:01 +67: C:/workspace/EGPLab/test/experiment_library_test.dart: T-8: ExperimentLibraryLoader.parseFromJsonString 鏍硅妭鐐归潪 Map 鈫?FormatException
+00:01 +68: C:/workspace/EGPLab/test/experiment_provider_test.dart: (setUpAll)
+00:01 +68: C:/workspace/EGPLab/test/experiment_provider_test.dart: valid spec 鈫?瑁呴厤鎴愬姛锛宧asWorld + diagnostics 闈炵┖
+00:01 +69: C:/workspace/EGPLab/test/experiment_provider_test.dart: 鏈敞鍐?domain 鈫?ValidationError.unknownDomain锛屼笉宕╂簝
+00:01 +70: C:/workspace/EGPLab/test/experiment_provider_test.dart: invalid spec (unknown kind) 鈫?ValidationError 鑱氬悎锛屼笉杩涘叆瑁呴厤
+00:01 +71: C:/workspace/EGPLab/test/experiment_provider_test.dart: toggleSwitch wrapper dispatches through interactive domain capability
+00:01 +72: C:/workspace/EGPLab/test/experiment_provider_test.dart: initialize() 鍔犺浇 0 璧勪骇鏃?library 涓虹┖浣嗕笉宕╂簝
+[ExperimentLibrary] AssetManifest.loadFromAssetBundle failed: Binding has not yet been initialized.
+The "instance" getter on the ServicesBinding binding mixin is only available once that binding has been initialized.
+Typically, this is done by calling "WidgetsFlutterBinding.ensureInitialized()" or "runApp()" (the latter calls the former). Typically this call is done in the "void main()" method. The "ensureInitialized" method is idempotent; calling it multiple times is not harmful. After calling that method, the "instance" getter will return the binding.
+In a test, one can call "TestWidgetsFlutterBinding.ensureInitialized()" as the first line in the test's "main()" method to initialize the binding.
+If ServicesBinding is a custom binding mixin, there must also be a custom binding class, like WidgetsFlutterBinding, but that mixes in the selected binding, and that is the class that must be constructed before using the "instance" getter.; falling back to legacy parsing.
+[ExperimentLibrary] AssetManifest.bin.json parse failed: Binding has not yet been initialized.
+The "instance" getter on the ServicesBinding binding mixin is only available once that binding has been initialized.
+Typically, this is done by calling "WidgetsFlutterBinding.ensureInitialized()" or "runApp()" (the latter calls the former). Typically this call is done in the "void main()" method. The "ensureInitialized" method is idempotent; calling it multiple times is not harmful. After calling that method, the "instance" getter will return the binding.
+In a test, one can call "TestWidgetsFlutterBinding.ensureInitialized()" as the first line in the test's "main()" method to initialize the binding.
+If ServicesBinding is a custom binding mixin, there must also be a custom binding class, like WidgetsFlutterBinding, but that mixes in the selected binding, and that is the class that must be constructed before using the "instance" getter.
+[ExperimentLibrary] AssetManifest.json parse failed: Binding has not yet been initialized.
+The "instance" getter on the ServicesBinding binding mixin is only available once that binding has been initialized.
+Typically, this is done by calling "WidgetsFlutterBinding.ensureInitialized()" or "runApp()" (the latter calls the former). Typically this call is done in the "void main()" method. The "ensureInitialized" method is idempotent; calling it multiple times is not harmful. After calling that method, the "instance" getter will return the binding.
+In a test, one can call "TestWidgetsFlutterBinding.ensureInitialized()" as the first line in the test's "main()" method to initialize the binding.
+If ServicesBinding is a custom binding mixin, there must also be a custom binding class, like WidgetsFlutterBinding, but that mixes in the selected binding, and that is the class that must be constructed before using the "instance" getter.
+[ExperimentLibrary] all manifest sources failed; experiment library will be empty.
+00:01 +73: C:/workspace/EGPLab/test/experiment_provider_test.dart: physics library entries load into worlds instead of failing silently
+00:01 +74: C:/workspace/EGPLab/test/experiment_provider_test.dart: (tearDownAll)
+00:01 +74: C:/workspace/EGPLab/test/k1_port_offset_test.dart: K-1 绔彛鍋忕Щ瑙勫垯 battery: positive 绔彛鍦?X 璐熶晶锛宯egative 绔彛鍦?X 姝ｄ晶
+00:01 +75: C:/workspace/EGPLab/test/k1_port_offset_test.dart: K-1 绔彛鍋忕Щ瑙勫垯 骞惰仈锛氫袱涓伅娉″叡浜悓涓€瀵圭數姹犵鍙ｏ紝杩炵嚎璧风偣涓嶅叏閮ㄩ噸鍚?00:01 +76: C:/workspace/EGPLab/test/k1_port_offset_test.dart: K-1 绔彛鍋忕Щ瑙勫垯 鏈煡绔彛閿€€鍖栦负鍏冧欢涓績锛堝悜鍚庡吋瀹癸級
+00:01 +77: C:/workspace/EGPLab/test/k2_lighting_state_system_test.dart: (setUpAll)
+00:01 +77: C:/workspace/EGPLab/test/k2_lighting_state_system_test.dart: K-2 LightingStateSystem AC-K-2-1: power < rated 鈫?state = normal
+00:01 +78: C:/workspace/EGPLab/test/k2_lighting_state_system_test.dart: K-2 LightingStateSystem AC-K-2-2: power > rated 鈫?state = overload, brightness > normal max
+00:01 +79: C:/workspace/EGPLab/test/k2_lighting_state_system_test.dart: K-2 LightingStateSystem AC-K-2-3: BurnoutComponent.destroyed = true 鈫?state = destroyed
+00:01 +80: C:/workspace/EGPLab/test/k2_lighting_state_system_test.dart: K-2 LightingStateSystem AC-K-2-4a: SolveResult 涓嶅瓨鍦?鈫?state = off
+00:01 +81: C:/workspace/EGPLab/test/k2_lighting_state_system_test.dart: K-2 LightingStateSystem AC-K-2-4b: 鐢垫祦 鈮?0 鈫?state = off
+00:01 +82: C:/workspace/EGPLab/test/k2_lighting_state_system_test.dart: K-2 LightingStateSystem AC-K-2-5: CircuitDomain.setupSystems 娉ㄥ唽 7 涓?system 鍚?LightingStateSystem
+00:01 +83: C:/workspace/EGPLab/test/k2_lighting_state_system_test.dart: K-2 LightingStateSystem 澶?tick 鐘舵€佹洿鏂帮細normal 鈫?overload 鈫?destroyed 渚濇鍒囨崲
+00:01 +84: C:/workspace/EGPLab/test/k2_lighting_state_system_test.dart: K-2 LightingStateSystem 闈炵數璺厓浠讹紙鏃?RatedPower锛変笉鍐?LightingStateComponent
+00:01 +85: C:/workspace/EGPLab/test/k2_lighting_state_system_test.dart: (tearDownAll)
+00:01 +85: C:/workspace/EGPLab/test/k4_lighting_e2e_test.dart: (setUpAll)
+00:01 +85: C:/workspace/EGPLab/test/k4_lighting_e2e_test.dart: K-4 e2e: with_overload.json 鈫?鐏场杩涘叆 overload 鈫?destroyed
+00:01 +86: C:/workspace/EGPLab/test/k4_lighting_e2e_test.dart: K-4 e2e: parallel_bulbs.json 鈫?涓や釜鐏场閮芥槸 normal 鎬侊紙棰濆畾鍖归厤锛?00:01 +87: C:/workspace/EGPLab/test/k4_lighting_e2e_test.dart: (tearDownAll)
+00:01 +87: C:/workspace/EGPLab/test/k6_icon_registry_drift_test.dart: K-6 _resolveIcon 闃叉紓绉?AC-K-6-1+3: 鎵€鏈?yaml icon 瀛楁閮藉懡涓樉寮忔槧灏勶紙< 200ms锛?00:01 +88: C:/workspace/EGPLab/test/k6_icon_registry_drift_test.dart: K-6 _resolveIcon 闃叉紓绉?AC-K-6-1 瀛愰泦: 宸茬煡 yaml icon 鏄惧紡鏍￠獙锛堥槻姝?yaml 瑙ｆ瀽璺宠繃鐨勫洖褰掞級
+00:01 +89: C:/workspace/EGPLab/test/k6_icon_registry_drift_test.dart: K-6 _resolveIcon 闃叉紓绉?AC-K-6-2: question_mark 瀹堝崼璇箟锛堟湭鐭?icon 鍚嶈繑鍥?question_mark锛?00:01 +90: C:/workspace/EGPLab/test/k6_icon_registry_drift_test.dart: K-6 _resolveIcon 闃叉紓绉?battery_full 宸叉槧灏勫埌 battery_charging_full锛圵indows 娓叉煋绋冲畾锛?00:01 +91: C:/workspace/EGPLab/test/spec_validator_test.dart: valid spec 鈫?ValidationResult.valid
+00:01 +92: C:/workspace/EGPLab/test/spec_validator_test.dart: emptyComponents 鐭矾杩斿洖锛堜笉鍐嶇户缁疮璁★級
+00:01 +93: C:/workspace/EGPLab/test/spec_validator_test.dart: unknownKind 閿欒鍚?available 鍒楄〃
+00:01 +94: C:/workspace/EGPLab/test/spec_validator_test.dart: duplicateComponentId 鎶ュ憡姣忎釜閲嶅 id 涓€娆?00:01 +95: C:/workspace/EGPLab/test/spec_validator_test.dart: malformedConnection: 绔偣涓嶅惈鏂滄潬
+00:01 +96: C:/workspace/EGPLab/test/spec_validator_test.dart: componentNotFound: connection 寮曠敤鏈０鏄庣殑 id
+00:01 +97: C:/workspace/EGPLab/test/spec_validator_test.dart: portNotFound: 绔彛鍚嶆湭鍦?kind 澹版槑
+00:01 +98: C:/workspace/EGPLab/test/spec_validator_test.dart: 鏀堕泦澶氱閿欒 鈥斺€?涓€娆¤繑鍥炲畬鏁磋瘖鏂紙DEC-G锛?00:01 +99: C:/workspace/EGPLab/test/t18_t20_lever_test.dart: T-19 LeverEquilibriumSystem physics symmetric beam with equal weights 鈫?balanced
+00:01 +100: C:/workspace/EGPLab/test/t18_t20_lever_test.dart: T-19 LeverEquilibriumSystem physics heavier left weight 鈫?left_heavy with positive netMoment
+00:01 +101: C:/workspace/EGPLab/test/t18_t20_lever_test.dart: T-19 LeverEquilibriumSystem physics heavier right weight 鈫?right_heavy with negative netMoment
+00:01 +102: C:/workspace/EGPLab/test/t18_t20_lever_test.dart: T-19 LeverEquilibriumSystem physics weight on pivot contributes zero torque
+00:01 +103: C:/workspace/EGPLab/test/t18_t20_lever_test.dart: T-19 LeverEquilibriumSystem physics out-of-range anchor is clamped to beam ends
+00:01 +104: C:/workspace/EGPLab/test/t18_t20_lever_test.dart: T-19 LeverEquilibriumSystem physics unequal-arm lever demonstrates mechanical advantage
+00:01 +105: C:/workspace/EGPLab/test/t18_t20_lever_test.dart: T-19 LeverEquilibriumSystem physics no beam in world 鈫?silent no-op
+00:01 +106: C:/workspace/EGPLab/test/t18_t20_lever_test.dart: T-20 LeverResultWriteSystem packs LeverResultComponent into public LeverSolveResult resource
+00:01 +107: C:/workspace/EGPLab/test/t18_t20_lever_test.dart: T-20 LeverResultWriteSystem returns LeverSolveResult.empty() when no beam exists
+00:01 +108: C:/workspace/EGPLab/test/t18_t20_lever_test.dart: T-20 LeverResultWriteSystem tiltDegrees is clamped to [-15, +15] for extreme imbalance
+00:01 +109: C:/workspace/EGPLab/test/t18_t20_lever_test.dart: T-18 LeverDomain IDomain v2 contract implements IDomain v2 contract end-to-end
+00:01 +110: C:/workspace/EGPLab/test/t18_t20_lever_test.dart: T-18 LeverDomain IDomain v2 contract implements IDomain v2 contract end-to-end
+00:01 +111: C:/workspace/EGPLab/test/t18_t20_lever_test.dart: T-18 LeverDomain IDomain v2 contract implements IDomain v2 contract end-to-end
+00:01 +112: C:/workspace/EGPLab/test/t18_t20_lever_test.dart: T-18 LeverDomain IDomain v2 contract implements IDomain v2 contract end-to-end
+00:01 +113: C:/workspace/EGPLab/test/t18_t20_lever_test.dart: T-18 LeverDomain IDomain v2 contract implements IDomain v2 contract end-to-end
+00:02 +114: C:/workspace/EGPLab/test/t18_t20_lever_test.dart: T-18 LeverDomain IDomain v2 contract implements IDomain v2 contract end-to-end
+00:02 +115: C:/workspace/EGPLab/test/t18_t20_lever_test.dart: T-18 LeverDomain IDomain v2 contract implements IDomain v2 contract end-to-end
+00:02 +116: C:/workspace/EGPLab/test/t18_t20_lever_test.dart: T-18 LeverDomain IDomain v2 contract implements IDomain v2 contract end-to-end
+00:02 +117: C:/workspace/EGPLab/test/t18_t20_lever_test.dart: T-18 LeverDomain IDomain v2 contract implements IDomain v2 contract end-to-end
+00:02 +118: C:/workspace/EGPLab/test/t18_t20_lever_test.dart: T-18 LeverDomain IDomain v2 contract implements IDomain v2 contract end-to-end
+00:02 +119: C:/workspace/EGPLab/test/t18_t20_lever_test.dart: T-18 LeverDomain IDomain v2 contract implements IDomain v2 contract end-to-end
+鈺愨晲鈺?EXCEPTION CAUGHT BY WIDGETS LIBRARY 鈺炩晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲
+The following assertion was thrown building OverlayPortal(dirty, state: _OverlayPortalState#28376):
+No Overlay widget found.
+OverlayPortal widgets require an Overlay widget ancestor.
+An overlay lets widgets float on top of other widget children.
+To introduce an Overlay widget, you can either directly include one, or use a widget that contains
+an Overlay itself, such as a Navigator, WidgetApp, MaterialApp, or CupertinoApp.
+The specific widget that could not find a Overlay ancestor was:
+  OverlayPortal
+The ancestors of this widget were:
+  ...
+  Semantics
+  _FocusInheritedScope
+  Focus
+  MouseRegion-[GlobalKey#2667d]
+  _ActionsScope
+  ...
+
+The relevant error-causing widget was:
+  Slider Slider:file:///C:/workspace/EGPLab/lib/core/canvas/experiment_control_panel.dart:97:18
+
+When the exception was thrown, this was the stack:
+#0      _RenderTheaterMarker.of (package:flutter/src/widgets/overlay.dart:2211:5)
+#1      _OverlayPortalState._getLocation.#marker#initializer (package:flutter/src/widgets/overlay.dart:1924:67)
+#2      _OverlayPortalState._getLocation (package:flutter/src/widgets/overlay.dart)
+#3      _OverlayPortalState.build (package:flutter/src/widgets/overlay.dart:2033:24)
+#4      StatefulElement.build (package:flutter/src/widgets/framework.dart:5931:27)
+#5      ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5817:15)
+#6      StatefulElement.performRebuild (package:flutter/src/widgets/framework.dart:5982:11)
+#7      Element.rebuild (package:flutter/src/widgets/framework.dart:5529:7)
+#8      ComponentElement._firstBuild (package:flutter/src/widgets/framework.dart:5799:5)
+#9      StatefulElement._firstBuild (package:flutter/src/widgets/framework.dart:5973:11)
+#10     ComponentElement.mount (package:flutter/src/widgets/framework.dart:5793:5)
+...     Normal element mounting (85 frames)
+#95     Element.inflateWidget (package:flutter/src/widgets/framework.dart:4587:20)
+#96     MultiChildRenderObjectElement.inflateWidget (package:flutter/src/widgets/framework.dart:7264:36)
+#97     MultiChildRenderObjectElement.mount (package:flutter/src/widgets/framework.dart:7279:32)
+#98     Element.inflateWidget (package:flutter/src/widgets/framework.dart:4587:20)
+#99     MultiChildRenderObjectElement.inflateWidget (package:flutter/src/widgets/framework.dart:7264:36)
+#100    MultiChildRenderObjectElement.mount (package:flutter/src/widgets/framework.dart:7279:32)
+...     Normal element mounting (63 frames)
+#163    Element.inflateWidget (package:flutter/src/widgets/framework.dart:4587:20)
+#164    MultiChildRenderObjectElement.inflateWidget (package:flutter/src/widgets/framework.dart:7264:36)
+#165    MultiChildRenderObjectElement.mount (package:flutter/src/widgets/framework.dart:7279:32)
+...     Normal element mounting (7 frames)
+#172    SingleChildWidgetElementMixin.mount (package:nested/nested.dart:222:11)
+...     Normal element mounting (19 frames)
+#191    _InheritedProviderScopeElement.mount (package:provider/src/inherited_provider.dart:424:11)
+...     Normal element mounting (7 frames)
+#198    SingleChildWidgetElementMixin.mount (package:nested/nested.dart:222:11)
+...     Normal element mounting (7 frames)
+#205    Element.inflateWidget (package:flutter/src/widgets/framework.dart:4587:20)
+#206    Element.updateChild (package:flutter/src/widgets/framework.dart:4053:20)
+#207    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5841:16)
+#208    Element.rebuild (package:flutter/src/widgets/framework.dart:5529:7)
+#209    ProxyElement.update (package:flutter/src/widgets/framework.dart:6149:5)
+#210    _InheritedNotifierElement.update (package:flutter/src/widgets/inherited_notifier.dart:108:11)
+#211    Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+#212    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5841:16)
+#213    StatefulElement.performRebuild (package:flutter/src/widgets/framework.dart:5982:11)
+#214    Element.rebuild (package:flutter/src/widgets/framework.dart:5529:7)
+#215    StatefulElement.update (package:flutter/src/widgets/framework.dart:6007:5)
+#216    Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+#217    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5841:16)
+#218    Element.rebuild (package:flutter/src/widgets/framework.dart:5529:7)
+#219    ProxyElement.update (package:flutter/src/widgets/framework.dart:6149:5)
+#220    _InheritedNotifierElement.update (package:flutter/src/widgets/inherited_notifier.dart:108:11)
+#221    Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+#222    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5841:16)
+#223    StatefulElement.performRebuild (package:flutter/src/widgets/framework.dart:5982:11)
+#224    Element.rebuild (package:flutter/src/widgets/framework.dart:5529:7)
+#225    StatefulElement.update (package:flutter/src/widgets/framework.dart:6007:5)
+#226    Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+#227    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5841:16)
+#228    StatefulElement.performRebuild (package:flutter/src/widgets/framework.dart:5982:11)
+#229    Element.rebuild (package:flutter/src/widgets/framework.dart:5529:7)
+#230    StatefulElement.update (package:flutter/src/widgets/framework.dart:6007:5)
+#231    Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+#232    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5841:16)
+#233    Element.rebuild (package:flutter/src/widgets/framework.dart:5529:7)
+#234    ProxyElement.update (package:flutter/src/widgets/framework.dart:6149:5)
+#235    Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+#236    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5841:16)
+#237    StatefulElement.performRebuild (package:flutter/src/widgets/framework.dart:5982:11)
+#238    Element.rebuild (package:flutter/src/widgets/framework.dart:5529:7)
+#239    StatefulElement.update (package:flutter/src/widgets/framework.dart:6007:5)
+#240    Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+#241    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5841:16)
+#242    Element.rebuild (package:flutter/src/widgets/framework.dart:5529:7)
+#243    ProxyElement.update (package:flutter/src/widgets/framework.dart:6149:5)
+#244    Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+#245    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5841:16)
+#246    Element.rebuild (package:flutter/src/widgets/framework.dart:5529:7)
+#247    ProxyElement.update (package:flutter/src/widgets/framework.dart:6149:5)
+#248    Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+#249    _RawViewElement._updateChild (package:flutter/src/widgets/view.dart:481:16)
+#250    _RawViewElement.update (package:flutter/src/widgets/view.dart:568:5)
+#251    Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+#252    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5841:16)
+#253    Element.rebuild (package:flutter/src/widgets/framework.dart:5529:7)
+#254    StatelessElement.update (package:flutter/src/widgets/framework.dart:5895:5)
+#255    Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+#256    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5841:16)
+#257    StatefulElement.performRebuild (package:flutter/src/widgets/framework.dart:5982:11)
+#258    Element.rebuild (package:flutter/src/widgets/framework.dart:5529:7)
+#259    StatefulElement.update (package:flutter/src/widgets/framework.dart:6007:5)
+#260    Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+#261    RootElement._rebuild (package:flutter/src/widgets/binding.dart:1822:16)
+#262    RootElement.update (package:flutter/src/widgets/binding.dart:1800:5)
+#263    RootElement.performRebuild (package:flutter/src/widgets/binding.dart:1814:7)
+#264    Element.rebuild (package:flutter/src/widgets/framework.dart:5529:7)
+#265    BuildScope._tryRebuild (package:flutter/src/widgets/framework.dart:2750:15)
+#266    BuildScope._flushDirtyElements (package:flutter/src/widgets/framework.dart:2807:11)
+#267    BuildOwner.buildScope (package:flutter/src/widgets/framework.dart:3111:18)
+#268    AutomatedTestWidgetsFlutterBinding.drawFrame (package:flutter_test/src/binding.dart:2131:19)
+#269    RendererBinding._handlePersistentFrameCallback (package:flutter/src/rendering/binding.dart:495:5)
+#270    SchedulerBinding._invokeFrameCallback (package:flutter/src/scheduler/binding.dart:1430:15)
+#271    SchedulerBinding.handleDrawFrame (package:flutter/src/scheduler/binding.dart:1345:9)
+#272    AutomatedTestWidgetsFlutterBinding.pump.<anonymous closure> (package:flutter_test/src/binding.dart:1960:9)
+#275    TestAsyncUtils.guard (package:flutter_test/src/test_async_utils.dart:74:41)
+#276    AutomatedTestWidgetsFlutterBinding.pump (package:flutter_test/src/binding.dart:1949:27)
+#277    WidgetTester.pumpWidget.<anonymous closure> (package:flutter_test/src/widget_tester.dart:598:22)
+#280    TestAsyncUtils.guard (package:flutter_test/src/test_async_utils.dart:74:41)
+#281    WidgetTester.pumpWidget (package:flutter_test/src/widget_tester.dart:595:27)
+#282    main.<anonymous closure>.<anonymous closure> (file:///C:/workspace/EGPLab/test/t18_t20_lever_test.dart:225:20)
+#283    testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:29)
+<asynchronous suspension>
+#284    TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1682:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided 5 frames from dart:async and package:stack_trace)
+
+鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲
+鈺愨晲鈺?EXCEPTION CAUGHT BY WIDGETS LIBRARY 鈺炩晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲
+The following assertion was thrown building OverlayPortal(dirty, state: _OverlayPortalState#215b1):
+No Overlay widget found.
+OverlayPortal widgets require an Overlay widget ancestor.
+An overlay lets widgets float on top of other widget children.
+To introduce an Overlay widget, you can either directly include one, or use a widget that contains
+an Overlay itself, such as a Navigator, WidgetApp, MaterialApp, or CupertinoApp.
+The specific widget that could not find a Overlay ancestor was:
+  OverlayPortal
+The ancestors of this widget were:
+  ...
+  Semantics
+  _FocusInheritedScope
+  Focus
+  MouseRegion-[GlobalKey#734a0]
+  _ActionsScope
+  ...
+
+The relevant error-causing widget was:
+  Slider Slider:file:///C:/workspace/EGPLab/lib/core/canvas/experiment_control_panel.dart:97:18
+
+When the exception was thrown, this was the stack:
+#0      _RenderTheaterMarker.of (package:flutter/src/widgets/overlay.dart:2211:5)
+#1      _OverlayPortalState._getLocation.#marker#initializer (package:flutter/src/widgets/overlay.dart:1924:67)
+#2      _OverlayPortalState._getLocation (package:flutter/src/widgets/overlay.dart)
+#3      _OverlayPortalState.build (package:flutter/src/widgets/overlay.dart:2033:24)
+#4      StatefulElement.build (package:flutter/src/widgets/framework.dart:5931:27)
+#5      ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5817:15)
+#6      StatefulElement.performRebuild (package:flutter/src/widgets/framework.dart:5982:11)
+#7      Element.rebuild (package:flutter/src/widgets/framework.dart:5529:7)
+#8      ComponentElement._firstBuild (package:flutter/src/widgets/framework.dart:5799:5)
+#9      StatefulElement._firstBuild (package:flutter/src/widgets/framework.dart:5973:11)
+#10     ComponentElement.mount (package:flutter/src/widgets/framework.dart:5793:5)
+...     Normal element mounting (85 frames)
+#95     Element.inflateWidget (package:flutter/src/widgets/framework.dart:4587:20)
+#96     MultiChildRenderObjectElement.inflateWidget (package:flutter/src/widgets/framework.dart:7264:36)
+#97     MultiChildRenderObjectElement.mount (package:flutter/src/widgets/framework.dart:7279:32)
+#98     Element.inflateWidget (package:flutter/src/widgets/framework.dart:4587:20)
+#99     MultiChildRenderObjectElement.inflateWidget (package:flutter/src/widgets/framework.dart:7264:36)
+#100    MultiChildRenderObjectElement.mount (package:flutter/src/widgets/framework.dart:7279:32)
+...     Normal element mounting (63 frames)
+#163    Element.inflateWidget (package:flutter/src/widgets/framework.dart:4587:20)
+#164    MultiChildRenderObjectElement.inflateWidget (package:flutter/src/widgets/framework.dart:7264:36)
+#165    MultiChildRenderObjectElement.mount (package:flutter/src/widgets/framework.dart:7279:32)
+...     Normal element mounting (7 frames)
+#172    SingleChildWidgetElementMixin.mount (package:nested/nested.dart:222:11)
+...     Normal element mounting (19 frames)
+#191    _InheritedProviderScopeElement.mount (package:provider/src/inherited_provider.dart:424:11)
+...     Normal element mounting (7 frames)
+#198    SingleChildWidgetElementMixin.mount (package:nested/nested.dart:222:11)
+...     Normal element mounting (7 frames)
+#205    Element.inflateWidget (package:flutter/src/widgets/framework.dart:4587:20)
+#206    Element.updateChild (package:flutter/src/widgets/framework.dart:4053:20)
+#207    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5841:16)
+#208    Element.rebuild (package:flutter/src/widgets/framework.dart:5529:7)
+#209    ProxyElement.update (package:flutter/src/widgets/framework.dart:6149:5)
+#210    _InheritedNotifierElement.update (package:flutter/src/widgets/inherited_notifier.dart:108:11)
+#211    Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+#212    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5841:16)
+#213    StatefulElement.performRebuild (package:flutter/src/widgets/framework.dart:5982:11)
+#214    Element.rebuild (package:flutter/src/widgets/framework.dart:5529:7)
+#215    StatefulElement.update (package:flutter/src/widgets/framework.dart:6007:5)
+#216    Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+#217    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5841:16)
+#218    Element.rebuild (package:flutter/src/widgets/framework.dart:5529:7)
+#219    ProxyElement.update (package:flutter/src/widgets/framework.dart:6149:5)
+#220    _InheritedNotifierElement.update (package:flutter/src/widgets/inherited_notifier.dart:108:11)
+#221    Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+#222    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5841:16)
+#223    StatefulElement.performRebuild (package:flutter/src/widgets/framework.dart:5982:11)
+#224    Element.rebuild (package:flutter/src/widgets/framework.dart:5529:7)
+#225    StatefulElement.update (package:flutter/src/widgets/framework.dart:6007:5)
+#226    Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+#227    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5841:16)
+#228    StatefulElement.performRebuild (package:flutter/src/widgets/framework.dart:5982:11)
+#229    Element.rebuild (package:flutter/src/widgets/framework.dart:5529:7)
+#230    StatefulElement.update (package:flutter/src/widgets/framework.dart:6007:5)
+#231    Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+#232    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5841:16)
+#233    Element.rebuild (package:flutter/src/widgets/framework.dart:5529:7)
+#234    ProxyElement.update (package:flutter/src/widgets/framework.dart:6149:5)
+#235    Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+#236    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5841:16)
+#237    StatefulElement.performRebuild (package:flutter/src/widgets/framework.dart:5982:11)
+#238    Element.rebuild (package:flutter/src/widgets/framework.dart:5529:7)
+#239    StatefulElement.update (package:flutter/src/widgets/framework.dart:6007:5)
+#240    Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+#241    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5841:16)
+#242    Element.rebuild (package:flutter/src/widgets/framework.dart:5529:7)
+#243    ProxyElement.update (package:flutter/src/widgets/framework.dart:6149:5)
+#244    Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+#245    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5841:16)
+#246    Element.rebuild (package:flutter/src/widgets/framework.dart:5529:7)
+#247    ProxyElement.update (package:flutter/src/widgets/framework.dart:6149:5)
+#248    Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+#249    _RawViewElement._updateChild (package:flutter/src/widgets/view.dart:481:16)
+#250    _RawViewElement.update (package:flutter/src/widgets/view.dart:568:5)
+#251    Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+#252    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5841:16)
+#253    Element.rebuild (package:flutter/src/widgets/framework.dart:5529:7)
+#254    StatelessElement.update (package:flutter/src/widgets/framework.dart:5895:5)
+#255    Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+#256    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5841:16)
+#257    StatefulElement.performRebuild (package:flutter/src/widgets/framework.dart:5982:11)
+#258    Element.rebuild (package:flutter/src/widgets/framework.dart:5529:7)
+#259    StatefulElement.update (package:flutter/src/widgets/framework.dart:6007:5)
+#260    Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+#261    RootElement._rebuild (package:flutter/src/widgets/binding.dart:1822:16)
+#262    RootElement.update (package:flutter/src/widgets/binding.dart:1800:5)
+#263    RootElement.performRebuild (package:flutter/src/widgets/binding.dart:1814:7)
+#264    Element.rebuild (package:flutter/src/widgets/framework.dart:5529:7)
+#265    BuildScope._tryRebuild (package:flutter/src/widgets/framework.dart:2750:15)
+#266    BuildScope._flushDirtyElements (package:flutter/src/widgets/framework.dart:2807:11)
+#267    BuildOwner.buildScope (package:flutter/src/widgets/framework.dart:3111:18)
+#268    AutomatedTestWidgetsFlutterBinding.drawFrame (package:flutter_test/src/binding.dart:2131:19)
+#269    RendererBinding._handlePersistentFrameCallback (package:flutter/src/rendering/binding.dart:495:5)
+#270    SchedulerBinding._invokeFrameCallback (package:flutter/src/scheduler/binding.dart:1430:15)
+#271    SchedulerBinding.handleDrawFrame (package:flutter/src/scheduler/binding.dart:1345:9)
+#272    AutomatedTestWidgetsFlutterBinding.pump.<anonymous closure> (package:flutter_test/src/binding.dart:1960:9)
+#275    TestAsyncUtils.guard (package:flutter_test/src/test_async_utils.dart:74:41)
+#276    AutomatedTestWidgetsFlutterBinding.pump (package:flutter_test/src/binding.dart:1949:27)
+#277    WidgetTester.pumpWidget.<anonymous closure> (package:flutter_test/src/widget_tester.dart:598:22)
+#280    TestAsyncUtils.guard (package:flutter_test/src/test_async_utils.dart:74:41)
+#281    WidgetTester.pumpWidget (package:flutter_test/src/widget_tester.dart:595:27)
+#282    main.<anonymous closure>.<anonymous closure> (file:///C:/workspace/EGPLab/test/t18_t20_lever_test.dart:225:20)
+#283    testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:29)
+<asynchronous suspension>
+#284    TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1682:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided 5 frames from dart:async and package:stack_trace)
+
+鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲
+鈺愨晲鈺?EXCEPTION CAUGHT BY WIDGETS LIBRARY 鈺炩晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲
+The following assertion was thrown building OverlayPortal(dirty, state: _OverlayPortalState#107d4):
+No Overlay widget found.
+OverlayPortal widgets require an Overlay widget ancestor.
+An overlay lets widgets float on top of other widget children.
+To introduce an Overlay widget, you can either directly include one, or use a widget that contains
+an Overlay itself, such as a Navigator, WidgetApp, MaterialApp, or CupertinoApp.
+The specific widget that could not find a Overlay ancestor was:
+  OverlayPortal
+The ancestors of this widget were:
+  ...
+  Semantics
+  _FocusInheritedScope
+  Focus
+  MouseRegion-[GlobalKey#df22a]
+  _ActionsScope
+  ...
+
+The relevant error-causing widget was:
+  Slider Slider:file:///C:/workspace/EGPLab/lib/core/canvas/experiment_control_panel.dart:97:18
+
+When the exception was thrown, this was the stack:
+#0      _RenderTheaterMarker.of (package:flutter/src/widgets/overlay.dart:2211:5)
+#1      _OverlayPortalState._getLocation.#marker#initializer (package:flutter/src/widgets/overlay.dart:1924:67)
+#2      _OverlayPortalState._getLocation (package:flutter/src/widgets/overlay.dart)
+#3      _OverlayPortalState.build (package:flutter/src/widgets/overlay.dart:2033:24)
+#4      StatefulElement.build (package:flutter/src/widgets/framework.dart:5931:27)
+#5      ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5817:15)
+#6      StatefulElement.performRebuild (package:flutter/src/widgets/framework.dart:5982:11)
+#7      Element.rebuild (package:flutter/src/widgets/framework.dart:5529:7)
+#8      ComponentElement._firstBuild (package:flutter/src/widgets/framework.dart:5799:5)
+#9      StatefulElement._firstBuild (package:flutter/src/widgets/framework.dart:5973:11)
+#10     ComponentElement.mount (package:flutter/src/widgets/framework.dart:5793:5)
+...     Normal element mounting (85 frames)
+#95     Element.inflateWidget (package:flutter/src/widgets/framework.dart:4587:20)
+#96     MultiChildRenderObjectElement.inflateWidget (package:flutter/src/widgets/framework.dart:7264:36)
+#97     MultiChildRenderObjectElement.mount (package:flutter/src/widgets/framework.dart:7279:32)
+#98     Element.inflateWidget (package:flutter/src/widgets/framework.dart:4587:20)
+#99     MultiChildRenderObjectElement.inflateWidget (package:flutter/src/widgets/framework.dart:7264:36)
+#100    MultiChildRenderObjectElement.mount (package:flutter/src/widgets/framework.dart:7279:32)
+...     Normal element mounting (63 frames)
+#163    Element.inflateWidget (package:flutter/src/widgets/framework.dart:4587:20)
+#164    MultiChildRenderObjectElement.inflateWidget (package:flutter/src/widgets/framework.dart:7264:36)
+#165    MultiChildRenderObjectElement.mount (package:flutter/src/widgets/framework.dart:7279:32)
+...     Normal element mounting (7 frames)
+#172    SingleChildWidgetElementMixin.mount (package:nested/nested.dart:222:11)
+...     Normal element mounting (19 frames)
+#191    _InheritedProviderScopeElement.mount (package:provider/src/inherited_provider.dart:424:11)
+...     Normal element mounting (7 frames)
+#198    SingleChildWidgetElementMixin.mount (package:nested/nested.dart:222:11)
+...     Normal element mounting (7 frames)
+#205    Element.inflateWidget (package:flutter/src/widgets/framework.dart:4587:20)
+#206    Element.updateChild (package:flutter/src/widgets/framework.dart:4053:20)
+#207    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5841:16)
+#208    Element.rebuild (package:flutter/src/widgets/framework.dart:5529:7)
+#209    ProxyElement.update (package:flutter/src/widgets/framework.dart:6149:5)
+#210    _InheritedNotifierElement.update (package:flutter/src/widgets/inherited_notifier.dart:108:11)
+#211    Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+#212    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5841:16)
+#213    StatefulElement.performRebuild (package:flutter/src/widgets/framework.dart:5982:11)
+#214    Element.rebuild (package:flutter/src/widgets/framework.dart:5529:7)
+#215    StatefulElement.update (package:flutter/src/widgets/framework.dart:6007:5)
+#216    Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+#217    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5841:16)
+#218    Element.rebuild (package:flutter/src/widgets/framework.dart:5529:7)
+#219    ProxyElement.update (package:flutter/src/widgets/framework.dart:6149:5)
+#220    _InheritedNotifierElement.update (package:flutter/src/widgets/inherited_notifier.dart:108:11)
+#221    Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+#222    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5841:16)
+#223    StatefulElement.performRebuild (package:flutter/src/widgets/framework.dart:5982:11)
+#224    Element.rebuild (package:flutter/src/widgets/framework.dart:5529:7)
+#225    StatefulElement.update (package:flutter/src/widgets/framework.dart:6007:5)
+#226    Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+#227    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5841:16)
+#228    StatefulElement.performRebuild (package:flutter/src/widgets/framework.dart:5982:11)
+#229    Element.rebuild (package:flutter/src/widgets/framework.dart:5529:7)
+#230    StatefulElement.update (package:flutter/src/widgets/framework.dart:6007:5)
+#231    Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+#232    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5841:16)
+#233    Element.rebuild (package:flutter/src/widgets/framework.dart:5529:7)
+#234    ProxyElement.update (package:flutter/src/widgets/framework.dart:6149:5)
+#235    Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+#236    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5841:16)
+#237    StatefulElement.performRebuild (package:flutter/src/widgets/framework.dart:5982:11)
+#238    Element.rebuild (package:flutter/src/widgets/framework.dart:5529:7)
+#239    StatefulElement.update (package:flutter/src/widgets/framework.dart:6007:5)
+#240    Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+#241    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5841:16)
+#242    Element.rebuild (package:flutter/src/widgets/framework.dart:5529:7)
+#243    ProxyElement.update (package:flutter/src/widgets/framework.dart:6149:5)
+#244    Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+#245    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5841:16)
+#246    Element.rebuild (package:flutter/src/widgets/framework.dart:5529:7)
+#247    ProxyElement.update (package:flutter/src/widgets/framework.dart:6149:5)
+#248    Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+#249    _RawViewElement._updateChild (package:flutter/src/widgets/view.dart:481:16)
+#250    _RawViewElement.update (package:flutter/src/widgets/view.dart:568:5)
+#251    Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+#252    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5841:16)
+#253    Element.rebuild (package:flutter/src/widgets/framework.dart:5529:7)
+#254    StatelessElement.update (package:flutter/src/widgets/framework.dart:5895:5)
+#255    Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+#256    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5841:16)
+#257    StatefulElement.performRebuild (package:flutter/src/widgets/framework.dart:5982:11)
+#258    Element.rebuild (package:flutter/src/widgets/framework.dart:5529:7)
+#259    StatefulElement.update (package:flutter/src/widgets/framework.dart:6007:5)
+#260    Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+#261    RootElement._rebuild (package:flutter/src/widgets/binding.dart:1822:16)
+#262    RootElement.update (package:flutter/src/widgets/binding.dart:1800:5)
+#263    RootElement.performRebuild (package:flutter/src/widgets/binding.dart:1814:7)
+#264    Element.rebuild (package:flutter/src/widgets/framework.dart:5529:7)
+#265    BuildScope._tryRebuild (package:flutter/src/widgets/framework.dart:2750:15)
+#266    BuildScope._flushDirtyElements (package:flutter/src/widgets/framework.dart:2807:11)
+#267    BuildOwner.buildScope (package:flutter/src/widgets/framework.dart:3111:18)
+#268    AutomatedTestWidgetsFlutterBinding.drawFrame (package:flutter_test/src/binding.dart:2131:19)
+#269    RendererBinding._handlePersistentFrameCallback (package:flutter/src/rendering/binding.dart:495:5)
+#270    SchedulerBinding._invokeFrameCallback (package:flutter/src/scheduler/binding.dart:1430:15)
+#271    SchedulerBinding.handleDrawFrame (package:flutter/src/scheduler/binding.dart:1345:9)
+#272    AutomatedTestWidgetsFlutterBinding.pump.<anonymous closure> (package:flutter_test/src/binding.dart:1960:9)
+#275    TestAsyncUtils.guard (package:flutter_test/src/test_async_utils.dart:74:41)
+#276    AutomatedTestWidgetsFlutterBinding.pump (package:flutter_test/src/binding.dart:1949:27)
+#277    WidgetTester.pumpWidget.<anonymous closure> (package:flutter_test/src/widget_tester.dart:598:22)
+#280    TestAsyncUtils.guard (package:flutter_test/src/test_async_utils.dart:74:41)
+#281    WidgetTester.pumpWidget (package:flutter_test/src/widget_tester.dart:595:27)
+#282    main.<anonymous closure>.<anonymous closure> (file:///C:/workspace/EGPLab/test/t18_t20_lever_test.dart:225:20)
+#283    testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:29)
+<asynchronous suspension>
+#284    TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1682:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided 5 frames from dart:async and package:stack_trace)
+
+鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲
+鈺愨晲鈺?EXCEPTION CAUGHT BY WIDGETS LIBRARY 鈺炩晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲
+The following assertion was thrown building OverlayPortal(dirty, state: _OverlayPortalState#6743c):
+No Overlay widget found.
+OverlayPortal widgets require an Overlay widget ancestor.
+An overlay lets widgets float on top of other widget children.
+To introduce an Overlay widget, you can either directly include one, or use a widget that contains
+an Overlay itself, such as a Navigator, WidgetApp, MaterialApp, or CupertinoApp.
+The specific widget that could not find a Overlay ancestor was:
+  OverlayPortal
+The ancestors of this widget were:
+  ...
+  Semantics
+  _FocusInheritedScope
+  Focus
+  MouseRegion-[GlobalKey#4911c]
+  _ActionsScope
+  ...
+
+The relevant error-causing widget was:
+  Slider Slider:file:///C:/workspace/EGPLab/lib/core/canvas/experiment_control_panel.dart:97:18
+
+When the exception was thrown, this was the stack:
+#0      _RenderTheaterMarker.of (package:flutter/src/widgets/overlay.dart:2211:5)
+#1      _OverlayPortalState._getLocation.#marker#initializer (package:flutter/src/widgets/overlay.dart:1924:67)
+#2      _OverlayPortalState._getLocation (package:flutter/src/widgets/overlay.dart)
+#3      _OverlayPortalState.build (package:flutter/src/widgets/overlay.dart:2033:24)
+#4      StatefulElement.build (package:flutter/src/widgets/framework.dart:5931:27)
+#5      ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5817:15)
+#6      StatefulElement.performRebuild (package:flutter/src/widgets/framework.dart:5982:11)
+#7      Element.rebuild (package:flutter/src/widgets/framework.dart:5529:7)
+#8      ComponentElement._firstBuild (package:flutter/src/widgets/framework.dart:5799:5)
+#9      StatefulElement._firstBuild (package:flutter/src/widgets/framework.dart:5973:11)
+#10     ComponentElement.mount (package:flutter/src/widgets/framework.dart:5793:5)
+...     Normal element mounting (85 frames)
+#95     Element.inflateWidget (package:flutter/src/widgets/framework.dart:4587:20)
+#96     MultiChildRenderObjectElement.inflateWidget (package:flutter/src/widgets/framework.dart:7264:36)
+#97     MultiChildRenderObjectElement.mount (package:flutter/src/widgets/framework.dart:7279:32)
+#98     Element.inflateWidget (package:flutter/src/widgets/framework.dart:4587:20)
+#99     MultiChildRenderObjectElement.inflateWidget (package:flutter/src/widgets/framework.dart:7264:36)
+#100    MultiChildRenderObjectElement.mount (package:flutter/src/widgets/framework.dart:7279:32)
+...     Normal element mounting (63 frames)
+#163    Element.inflateWidget (package:flutter/src/widgets/framework.dart:4587:20)
+#164    MultiChildRenderObjectElement.inflateWidget (package:flutter/src/widgets/framework.dart:7264:36)
+#165    MultiChildRenderObjectElement.mount (package:flutter/src/widgets/framework.dart:7279:32)
+...     Normal element mounting (7 frames)
+#172    SingleChildWidgetElementMixin.mount (package:nested/nested.dart:222:11)
+...     Normal element mounting (19 frames)
+#191    _InheritedProviderScopeElement.mount (package:provider/src/inherited_provider.dart:424:11)
+...     Normal element mounting (7 frames)
+#198    SingleChildWidgetElementMixin.mount (package:nested/nested.dart:222:11)
+...     Normal element mounting (7 frames)
+#205    Element.inflateWidget (package:flutter/src/widgets/framework.dart:4587:20)
+#206    Element.updateChild (package:flutter/src/widgets/framework.dart:4053:20)
+#207    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5841:16)
+#208    Element.rebuild (package:flutter/src/widgets/framework.dart:5529:7)
+#209    ProxyElement.update (package:flutter/src/widgets/framework.dart:6149:5)
+#210    _InheritedNotifierElement.update (package:flutter/src/widgets/inherited_notifier.dart:108:11)
+#211    Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+#212    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5841:16)
+#213    StatefulElement.performRebuild (package:flutter/src/widgets/framework.dart:5982:11)
+#214    Element.rebuild (package:flutter/src/widgets/framework.dart:5529:7)
+#215    StatefulElement.update (package:flutter/src/widgets/framework.dart:6007:5)
+#216    Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+#217    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5841:16)
+#218    Element.rebuild (package:flutter/src/widgets/framework.dart:5529:7)
+#219    ProxyElement.update (package:flutter/src/widgets/framework.dart:6149:5)
+#220    _InheritedNotifierElement.update (package:flutter/src/widgets/inherited_notifier.dart:108:11)
+#221    Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+#222    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5841:16)
+#223    StatefulElement.performRebuild (package:flutter/src/widgets/framework.dart:5982:11)
+#224    Element.rebuild (package:flutter/src/widgets/framework.dart:5529:7)
+#225    StatefulElement.update (package:flutter/src/widgets/framework.dart:6007:5)
+#226    Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+#227    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5841:16)
+#228    StatefulElement.performRebuild (package:flutter/src/widgets/framework.dart:5982:11)
+#229    Element.rebuild (package:flutter/src/widgets/framework.dart:5529:7)
+#230    StatefulElement.update (package:flutter/src/widgets/framework.dart:6007:5)
+#231    Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+#232    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5841:16)
+#233    Element.rebuild (package:flutter/src/widgets/framework.dart:5529:7)
+#234    ProxyElement.update (package:flutter/src/widgets/framework.dart:6149:5)
+#235    Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+#236    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5841:16)
+#237    StatefulElement.performRebuild (package:flutter/src/widgets/framework.dart:5982:11)
+#238    Element.rebuild (package:flutter/src/widgets/framework.dart:5529:7)
+#239    StatefulElement.update (package:flutter/src/widgets/framework.dart:6007:5)
+#240    Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+#241    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5841:16)
+#242    Element.rebuild (package:flutter/src/widgets/framework.dart:5529:7)
+#243    ProxyElement.update (package:flutter/src/widgets/framework.dart:6149:5)
+#244    Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+#245    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5841:16)
+#246    Element.rebuild (package:flutter/src/widgets/framework.dart:5529:7)
+#247    ProxyElement.update (package:flutter/src/widgets/framework.dart:6149:5)
+#248    Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+#249    _RawViewElement._updateChild (package:flutter/src/widgets/view.dart:481:16)
+#250    _RawViewElement.update (package:flutter/src/widgets/view.dart:568:5)
+#251    Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+#252    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5841:16)
+#253    Element.rebuild (package:flutter/src/widgets/framework.dart:5529:7)
+#254    StatelessElement.update (package:flutter/src/widgets/framework.dart:5895:5)
+#255    Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+#256    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5841:16)
+#257    StatefulElement.performRebuild (package:flutter/src/widgets/framework.dart:5982:11)
+#258    Element.rebuild (package:flutter/src/widgets/framework.dart:5529:7)
+#259    StatefulElement.update (package:flutter/src/widgets/framework.dart:6007:5)
+#260    Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+#261    RootElement._rebuild (package:flutter/src/widgets/binding.dart:1822:16)
+#262    RootElement.update (package:flutter/src/widgets/binding.dart:1800:5)
+#263    RootElement.performRebuild (package:flutter/src/widgets/binding.dart:1814:7)
+#264    Element.rebuild (package:flutter/src/widgets/framework.dart:5529:7)
+#265    BuildScope._tryRebuild (package:flutter/src/widgets/framework.dart:2750:15)
+#266    BuildScope._flushDirtyElements (package:flutter/src/widgets/framework.dart:2807:11)
+#267    BuildOwner.buildScope (package:flutter/src/widgets/framework.dart:3111:18)
+#268    AutomatedTestWidgetsFlutterBinding.drawFrame (package:flutter_test/src/binding.dart:2131:19)
+#269    RendererBinding._handlePersistentFrameCallback (package:flutter/src/rendering/binding.dart:495:5)
+#270    SchedulerBinding._invokeFrameCallback (package:flutter/src/scheduler/binding.dart:1430:15)
+#271    SchedulerBinding.handleDrawFrame (package:flutter/src/scheduler/binding.dart:1345:9)
+#272    AutomatedTestWidgetsFlutterBinding.pump.<anonymous closure> (package:flutter_test/src/binding.dart:1960:9)
+#275    TestAsyncUtils.guard (package:flutter_test/src/test_async_utils.dart:74:41)
+#276    AutomatedTestWidgetsFlutterBinding.pump (package:flutter_test/src/binding.dart:1949:27)
+#277    WidgetTester.pumpWidget.<anonymous closure> (package:flutter_test/src/widget_tester.dart:598:22)
+#280    TestAsyncUtils.guard (package:flutter_test/src/test_async_utils.dart:74:41)
+#281    WidgetTester.pumpWidget (package:flutter_test/src/widget_tester.dart:595:27)
+#282    main.<anonymous closure>.<anonymous closure> (file:///C:/workspace/EGPLab/test/t18_t20_lever_test.dart:225:20)
+#283    testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:29)
+<asynchronous suspension>
+#284    TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1682:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided 5 frames from dart:async and package:stack_trace)
+
+鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲
+鈺愨晲鈺?EXCEPTION CAUGHT BY WIDGETS LIBRARY 鈺炩晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲
+The following assertion was thrown building OverlayPortal(dirty, state: _OverlayPortalState#535a5):
+No Overlay widget found.
+OverlayPortal widgets require an Overlay widget ancestor.
+An overlay lets widgets float on top of other widget children.
+To introduce an Overlay widget, you can either directly include one, or use a widget that contains
+an Overlay itself, such as a Navigator, WidgetApp, MaterialApp, or CupertinoApp.
+The specific widget that could not find a Overlay ancestor was:
+  OverlayPortal
+The ancestors of this widget were:
+  ...
+  Semantics
+  _FocusInheritedScope
+  Focus
+  MouseRegion-[GlobalKey#68853]
+  _ActionsScope
+  ...
+
+The relevant error-causing widget was:
+  Slider Slider:file:///C:/workspace/EGPLab/lib/core/canvas/experiment_control_panel.dart:97:18
+
+When the exception was thrown, this was the stack:
+#0      _RenderTheaterMarker.of (package:flutter/src/widgets/overlay.dart:2211:5)
+#1      _OverlayPortalState._getLocation.#marker#initializer (package:flutter/src/widgets/overlay.dart:1924:67)
+#2      _OverlayPortalState._getLocation (package:flutter/src/widgets/overlay.dart)
+#3      _OverlayPortalState.build (package:flutter/src/widgets/overlay.dart:2033:24)
+#4      StatefulElement.build (package:flutter/src/widgets/framework.dart:5931:27)
+#5      ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5817:15)
+#6      StatefulElement.performRebuild (package:flutter/src/widgets/framework.dart:5982:11)
+#7      Element.rebuild (package:flutter/src/widgets/framework.dart:5529:7)
+#8      ComponentElement._firstBuild (package:flutter/src/widgets/framework.dart:5799:5)
+#9      StatefulElement._firstBuild (package:flutter/src/widgets/framework.dart:5973:11)
+#10     ComponentElement.mount (package:flutter/src/widgets/framework.dart:5793:5)
+...     Normal element mounting (85 frames)
+#95     Element.inflateWidget (package:flutter/src/widgets/framework.dart:4587:20)
+#96     MultiChildRenderObjectElement.inflateWidget (package:flutter/src/widgets/framework.dart:7264:36)
+#97     MultiChildRenderObjectElement.mount (package:flutter/src/widgets/framework.dart:7279:32)
+#98     Element.inflateWidget (package:flutter/src/widgets/framework.dart:4587:20)
+#99     MultiChildRenderObjectElement.inflateWidget (package:flutter/src/widgets/framework.dart:7264:36)
+#100    MultiChildRenderObjectElement.mount (package:flutter/src/widgets/framework.dart:7279:32)
+...     Normal element mounting (63 frames)
+#163    Element.inflateWidget (package:flutter/src/widgets/framework.dart:4587:20)
+#164    MultiChildRenderObjectElement.inflateWidget (package:flutter/src/widgets/framework.dart:7264:36)
+#165    MultiChildRenderObjectElement.mount (package:flutter/src/widgets/framework.dart:7279:32)
+...     Normal element mounting (7 frames)
+#172    SingleChildWidgetElementMixin.mount (package:nested/nested.dart:222:11)
+...     Normal element mounting (19 frames)
+#191    _InheritedProviderScopeElement.mount (package:provider/src/inherited_provider.dart:424:11)
+...     Normal element mounting (7 frames)
+#198    SingleChildWidgetElementMixin.mount (package:nested/nested.dart:222:11)
+...     Normal element mounting (7 frames)
+#205    Element.inflateWidget (package:flutter/src/widgets/framework.dart:4587:20)
+#206    Element.updateChild (package:flutter/src/widgets/framework.dart:4053:20)
+#207    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5841:16)
+#208    Element.rebuild (package:flutter/src/widgets/framework.dart:5529:7)
+#209    ProxyElement.update (package:flutter/src/widgets/framework.dart:6149:5)
+#210    _InheritedNotifierElement.update (package:flutter/src/widgets/inherited_notifier.dart:108:11)
+#211    Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+#212    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5841:16)
+#213    StatefulElement.performRebuild (package:flutter/src/widgets/framework.dart:5982:11)
+#214    Element.rebuild (package:flutter/src/widgets/framework.dart:5529:7)
+#215    StatefulElement.update (package:flutter/src/widgets/framework.dart:6007:5)
+#216    Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+#217    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5841:16)
+#218    Element.rebuild (package:flutter/src/widgets/framework.dart:5529:7)
+#219    ProxyElement.update (package:flutter/src/widgets/framework.dart:6149:5)
+#220    _InheritedNotifierElement.update (package:flutter/src/widgets/inherited_notifier.dart:108:11)
+#221    Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+#222    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5841:16)
+#223    StatefulElement.performRebuild (package:flutter/src/widgets/framework.dart:5982:11)
+#224    Element.rebuild (package:flutter/src/widgets/framework.dart:5529:7)
+#225    StatefulElement.update (package:flutter/src/widgets/framework.dart:6007:5)
+#226    Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+#227    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5841:16)
+#228    StatefulElement.performRebuild (package:flutter/src/widgets/framework.dart:5982:11)
+#229    Element.rebuild (package:flutter/src/widgets/framework.dart:5529:7)
+#230    StatefulElement.update (package:flutter/src/widgets/framework.dart:6007:5)
+#231    Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+#232    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5841:16)
+#233    Element.rebuild (package:flutter/src/widgets/framework.dart:5529:7)
+#234    ProxyElement.update (package:flutter/src/widgets/framework.dart:6149:5)
+#235    Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+#236    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5841:16)
+#237    StatefulElement.performRebuild (package:flutter/src/widgets/framework.dart:5982:11)
+#238    Element.rebuild (package:flutter/src/widgets/framework.dart:5529:7)
+#239    StatefulElement.update (package:flutter/src/widgets/framework.dart:6007:5)
+#240    Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+#241    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5841:16)
+#242    Element.rebuild (package:flutter/src/widgets/framework.dart:5529:7)
+#243    ProxyElement.update (package:flutter/src/widgets/framework.dart:6149:5)
+#244    Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+#245    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5841:16)
+#246    Element.rebuild (package:flutter/src/widgets/framework.dart:5529:7)
+#247    ProxyElement.update (package:flutter/src/widgets/framework.dart:6149:5)
+#248    Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+#249    _RawViewElement._updateChild (package:flutter/src/widgets/view.dart:481:16)
+#250    _RawViewElement.update (package:flutter/src/widgets/view.dart:568:5)
+#251    Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+#252    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5841:16)
+#253    Element.rebuild (package:flutter/src/widgets/framework.dart:5529:7)
+#254    StatelessElement.update (package:flutter/src/widgets/framework.dart:5895:5)
+#255    Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+#256    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5841:16)
+#257    StatefulElement.performRebuild (package:flutter/src/widgets/framework.dart:5982:11)
+#258    Element.rebuild (package:flutter/src/widgets/framework.dart:5529:7)
+#259    StatefulElement.update (package:flutter/src/widgets/framework.dart:6007:5)
+#260    Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+#261    RootElement._rebuild (package:flutter/src/widgets/binding.dart:1822:16)
+#262    RootElement.update (package:flutter/src/widgets/binding.dart:1800:5)
+#263    RootElement.performRebuild (package:flutter/src/widgets/binding.dart:1814:7)
+#264    Element.rebuild (package:flutter/src/widgets/framework.dart:5529:7)
+#265    BuildScope._tryRebuild (package:flutter/src/widgets/framework.dart:2750:15)
+#266    BuildScope._flushDirtyElements (package:flutter/src/widgets/framework.dart:2807:11)
+#267    BuildOwner.buildScope (package:flutter/src/widgets/framework.dart:3111:18)
+#268    AutomatedTestWidgetsFlutterBinding.drawFrame (package:flutter_test/src/binding.dart:2131:19)
+#269    RendererBinding._handlePersistentFrameCallback (package:flutter/src/rendering/binding.dart:495:5)
+#270    SchedulerBinding._invokeFrameCallback (package:flutter/src/scheduler/binding.dart:1430:15)
+#271    SchedulerBinding.handleDrawFrame (package:flutter/src/scheduler/binding.dart:1345:9)
+#272    AutomatedTestWidgetsFlutterBinding.pump.<anonymous closure> (package:flutter_test/src/binding.dart:1960:9)
+#275    TestAsyncUtils.guard (package:flutter_test/src/test_async_utils.dart:74:41)
+#276    AutomatedTestWidgetsFlutterBinding.pump (package:flutter_test/src/binding.dart:1949:27)
+#277    WidgetTester.pumpWidget.<anonymous closure> (package:flutter_test/src/widget_tester.dart:598:22)
+#280    TestAsyncUtils.guard (package:flutter_test/src/test_async_utils.dart:74:41)
+#281    WidgetTester.pumpWidget (package:flutter_test/src/widget_tester.dart:595:27)
+#282    main.<anonymous closure>.<anonymous closure> (file:///C:/workspace/EGPLab/test/t18_t20_lever_test.dart:225:20)
+#283    testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:29)
+<asynchronous suspension>
+#284    TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1682:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided 5 frames from dart:async and package:stack_trace)
+
+鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲
+鈺愨晲鈺?EXCEPTION CAUGHT BY WIDGETS LIBRARY 鈺炩晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲
+The following assertion was thrown building OverlayPortal(dirty, state: _OverlayPortalState#ba89e):
+No Overlay widget found.
+OverlayPortal widgets require an Overlay widget ancestor.
+An overlay lets widgets float on top of other widget children.
+To introduce an Overlay widget, you can either directly include one, or use a widget that contains
+an Overlay itself, such as a Navigator, WidgetApp, MaterialApp, or CupertinoApp.
+The specific widget that could not find a Overlay ancestor was:
+  OverlayPortal
+The ancestors of this widget were:
+  ...
+  Semantics
+  _FocusInheritedScope
+  Focus
+  MouseRegion-[GlobalKey#c4513]
+  _ActionsScope
+  ...
+
+The relevant error-causing widget was:
+  Slider Slider:file:///C:/workspace/EGPLab/lib/core/canvas/experiment_control_panel.dart:97:18
+
+When the exception was thrown, this was the stack:
+#0      _RenderTheaterMarker.of (package:flutter/src/widgets/overlay.dart:2211:5)
+#1      _OverlayPortalState._getLocation.#marker#initializer (package:flutter/src/widgets/overlay.dart:1924:67)
+#2      _OverlayPortalState._getLocation (package:flutter/src/widgets/overlay.dart)
+#3      _OverlayPortalState.build (package:flutter/src/widgets/overlay.dart:2033:24)
+#4      StatefulElement.build (package:flutter/src/widgets/framework.dart:5931:27)
+#5      ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5817:15)
+#6      StatefulElement.performRebuild (package:flutter/src/widgets/framework.dart:5982:11)
+#7      Element.rebuild (package:flutter/src/widgets/framework.dart:5529:7)
+#8      ComponentElement._firstBuild (package:flutter/src/widgets/framework.dart:5799:5)
+#9      StatefulElement._firstBuild (package:flutter/src/widgets/framework.dart:5973:11)
+#10     ComponentElement.mount (package:flutter/src/widgets/framework.dart:5793:5)
+...     Normal element mounting (85 frames)
+#95     Element.inflateWidget (package:flutter/src/widgets/framework.dart:4587:20)
+#96     MultiChildRenderObjectElement.inflateWidget (package:flutter/src/widgets/framework.dart:7264:36)
+#97     MultiChildRenderObjectElement.mount (package:flutter/src/widgets/framework.dart:7279:32)
+#98     Element.inflateWidget (package:flutter/src/widgets/framework.dart:4587:20)
+#99     MultiChildRenderObjectElement.inflateWidget (package:flutter/src/widgets/framework.dart:7264:36)
+#100    MultiChildRenderObjectElement.mount (package:flutter/src/widgets/framework.dart:7279:32)
+...     Normal element mounting (63 frames)
+#163    Element.inflateWidget (package:flutter/src/widgets/framework.dart:4587:20)
+#164    MultiChildRenderObjectElement.inflateWidget (package:flutter/src/widgets/framework.dart:7264:36)
+#165    MultiChildRenderObjectElement.mount (package:flutter/src/widgets/framework.dart:7279:32)
+...     Normal element mounting (7 frames)
+#172    SingleChildWidgetElementMixin.mount (package:nested/nested.dart:222:11)
+...     Normal element mounting (19 frames)
+#191    _InheritedProviderScopeElement.mount (package:provider/src/inherited_provider.dart:424:11)
+...     Normal element mounting (7 frames)
+#198    SingleChildWidgetElementMixin.mount (package:nested/nested.dart:222:11)
+...     Normal element mounting (7 frames)
+#205    Element.inflateWidget (package:flutter/src/widgets/framework.dart:4587:20)
+#206    Element.updateChild (package:flutter/src/widgets/framework.dart:4053:20)
+#207    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5841:16)
+#208    Element.rebuild (package:flutter/src/widgets/framework.dart:5529:7)
+#209    ProxyElement.update (package:flutter/src/widgets/framework.dart:6149:5)
+#210    _InheritedNotifierElement.update (package:flutter/src/widgets/inherited_notifier.dart:108:11)
+#211    Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+#212    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5841:16)
+#213    StatefulElement.performRebuild (package:flutter/src/widgets/framework.dart:5982:11)
+#214    Element.rebuild (package:flutter/src/widgets/framework.dart:5529:7)
+#215    StatefulElement.update (package:flutter/src/widgets/framework.dart:6007:5)
+#216    Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+#217    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5841:16)
+#218    Element.rebuild (package:flutter/src/widgets/framework.dart:5529:7)
+#219    ProxyElement.update (package:flutter/src/widgets/framework.dart:6149:5)
+#220    _InheritedNotifierElement.update (package:flutter/src/widgets/inherited_notifier.dart:108:11)
+#221    Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+#222    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5841:16)
+#223    StatefulElement.performRebuild (package:flutter/src/widgets/framework.dart:5982:11)
+#224    Element.rebuild (package:flutter/src/widgets/framework.dart:5529:7)
+#225    StatefulElement.update (package:flutter/src/widgets/framework.dart:6007:5)
+#226    Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+#227    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5841:16)
+#228    StatefulElement.performRebuild (package:flutter/src/widgets/framework.dart:5982:11)
+#229    Element.rebuild (package:flutter/src/widgets/framework.dart:5529:7)
+#230    StatefulElement.update (package:flutter/src/widgets/framework.dart:6007:5)
+#231    Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+#232    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5841:16)
+#233    Element.rebuild (package:flutter/src/widgets/framework.dart:5529:7)
+#234    ProxyElement.update (package:flutter/src/widgets/framework.dart:6149:5)
+#235    Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+#236    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5841:16)
+#237    StatefulElement.performRebuild (package:flutter/src/widgets/framework.dart:5982:11)
+#238    Element.rebuild (package:flutter/src/widgets/framework.dart:5529:7)
+#239    StatefulElement.update (package:flutter/src/widgets/framework.dart:6007:5)
+#240    Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+#241    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5841:16)
+#242    Element.rebuild (package:flutter/src/widgets/framework.dart:5529:7)
+#243    ProxyElement.update (package:flutter/src/widgets/framework.dart:6149:5)
+#244    Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+#245    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5841:16)
+#246    Element.rebuild (package:flutter/src/widgets/framework.dart:5529:7)
+#247    ProxyElement.update (package:flutter/src/widgets/framework.dart:6149:5)
+#248    Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+#249    _RawViewElement._updateChild (package:flutter/src/widgets/view.dart:481:16)
+#250    _RawViewElement.update (package:flutter/src/widgets/view.dart:568:5)
+#251    Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+#252    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5841:16)
+#253    Element.rebuild (package:flutter/src/widgets/framework.dart:5529:7)
+#254    StatelessElement.update (package:flutter/src/widgets/framework.dart:5895:5)
+#255    Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+#256    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5841:16)
+#257    StatefulElement.performRebuild (package:flutter/src/widgets/framework.dart:5982:11)
+#258    Element.rebuild (package:flutter/src/widgets/framework.dart:5529:7)
+#259    StatefulElement.update (package:flutter/src/widgets/framework.dart:6007:5)
+#260    Element.updateChild (package:flutter/src/widgets/framework.dart:4037:15)
+#261    RootElement._rebuild (package:flutter/src/widgets/binding.dart:1822:16)
+#262    RootElement.update (package:flutter/src/widgets/binding.dart:1800:5)
+#263    RootElement.performRebuild (package:flutter/src/widgets/binding.dart:1814:7)
+#264    Element.rebuild (package:flutter/src/widgets/framework.dart:5529:7)
+#265    BuildScope._tryRebuild (package:flutter/src/widgets/framework.dart:2750:15)
+#266    BuildScope._flushDirtyElements (package:flutter/src/widgets/framework.dart:2807:11)
+#267    BuildOwner.buildScope (package:flutter/src/widgets/framework.dart:3111:18)
+#268    AutomatedTestWidgetsFlutterBinding.drawFrame (package:flutter_test/src/binding.dart:2131:19)
+#269    RendererBinding._handlePersistentFrameCallback (package:flutter/src/rendering/binding.dart:495:5)
+#270    SchedulerBinding._invokeFrameCallback (package:flutter/src/scheduler/binding.dart:1430:15)
+#271    SchedulerBinding.handleDrawFrame (package:flutter/src/scheduler/binding.dart:1345:9)
+#272    AutomatedTestWidgetsFlutterBinding.pump.<anonymous closure> (package:flutter_test/src/binding.dart:1960:9)
+#275    TestAsyncUtils.guard (package:flutter_test/src/test_async_utils.dart:74:41)
+#276    AutomatedTestWidgetsFlutterBinding.pump (package:flutter_test/src/binding.dart:1949:27)
+#277    WidgetTester.pumpWidget.<anonymous closure> (package:flutter_test/src/widget_tester.dart:598:22)
+#280    TestAsyncUtils.guard (package:flutter_test/src/test_async_utils.dart:74:41)
+#281    WidgetTester.pumpWidget (package:flutter_test/src/widget_tester.dart:595:27)
+#282    main.<anonymous closure>.<anonymous closure> (file:///C:/workspace/EGPLab/test/t18_t20_lever_test.dart:225:20)
+#283    testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:29)
+<asynchronous suspension>
+#284    TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1682:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided 5 frames from dart:async and package:stack_trace)
+
+鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲
+鈺愨晲鈺?EXCEPTION CAUGHT BY RENDERING LIBRARY 鈺炩晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲
+The following assertion was thrown during layout:
+A RenderFlex overflowed by 599416 pixels on the bottom.
+
+The relevant error-causing widget was:
+  Column Column:file:///C:/workspace/EGPLab/lib/core/canvas/base_experiment_canvas.dart:113:18
+
+The overflowing RenderFlex has an orientation of Axis.vertical.
+The edge of the RenderFlex that is overflowing has been marked in the rendering with a yellow and
+black striped pattern. This is usually caused by the contents being too big for the RenderFlex.
+Consider applying a flex factor (e.g. using an Expanded widget) to force the children of the
+RenderFlex to fit within the available space instead of being sized to their natural size.
+This is considered an error condition because it indicates that there is content that cannot be
+seen. If the content is legitimately bigger than the available space, consider clipping it with a
+ClipRect widget before putting it in the flex, or using a scrollable container rather than a Flex,
+like a ListView.
+The specific RenderFlex in question is: RenderFlex#2c3ba OVERFLOWING:
+  creator: Column 鈫?Consumer<ExperimentProvider> 鈫?LeverCanvas 鈫?Builder 鈫?    _InheritedProviderScope<ExperimentProvider?> 鈫?ChangeNotifierProvider<ExperimentProvider> 鈫?    Directionality 鈫?_FocusInheritedScope 鈫?_FocusScopeWithExternalFocusNode 鈫?_FocusInheritedScope 鈫?    Focus 鈫?FocusTraversalGroup 鈫?鈰?  parentData: <none>
+  constraints: BoxConstraints(w=800.0, h=600.0)
+  size: Size(800.0, 600.0)
+  direction: vertical
+  mainAxisAlignment: start
+  mainAxisSize: max
+  crossAxisAlignment: center
+  verticalDirection: down
+  spacing: 0.0
+鈼⑩棨鈼⑩棨鈼⑩棨鈼⑩棨鈼⑩棨鈼⑩棨鈼⑩棨鈼⑩棨鈼⑩棨鈼⑩棨鈼⑩棨鈼⑩棨鈼⑩棨鈼⑩棨鈼⑩棨鈼⑩棨鈼⑩棨鈼⑩棨鈼⑩棨鈼⑩棨鈼⑩棨鈼⑩棨鈼⑩棨鈼⑩棨鈼⑩棨鈼⑩棨鈼⑩棨鈼⑩棨鈼⑩棨鈼⑩棨鈼⑩棨鈼⑩棨鈼⑩棨鈼⑩棨鈼⑩棨鈼⑩棨鈼⑩棨鈼⑩棨鈼⑩棨鈼⑩棨鈼⑩棨鈼⑩棨鈼⑩棨鈼⑩棨鈼⑩棨鈼⑩棨鈼⑩棨鈼⑩棨鈼⑩棨鈼⑩棨
+鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲
+鈺愨晲鈺?EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK 鈺炩晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺?The following message was thrown:
+Multiple exceptions (7) were detected during the running of the current test, and at least one was
+unexpected.
+鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲
+00:02 +119 -1: C:/workspace/EGPLab/test/t2_idomain_v2_test.dart: T-2: CircuitDomain IDomain v2 buildCanvas returns a non-null widget
+00:02 +119 -1: C:/workspace/EGPLab/test/t18_t20_lever_test.dart: T-18 LeverDomain IDomain v2 contract implements IDomain v2 contract end-to-end [E]
+  Test failed. See exception logs above.
+  The test description was: implements IDomain v2 contract end-to-end
+  
+00:02 +120 -1: C:/workspace/EGPLab/test/t2_idomain_v2_test.dart: T-2: CircuitDomain IDomain v2 buildCanvas returns a non-null widget
+00:02 +121 -1: C:/workspace/EGPLab/test/t2_idomain_v2_test.dart: T-2: CircuitDomain IDomain v2 buildCanvas returns a non-null widget
+00:02 +122 -1: C:/workspace/EGPLab/test/t2_idomain_v2_test.dart: T-2: CircuitDomain IDomain v2 buildCanvas returns a non-null widget
+00:02 +123 -1: C:/workspace/EGPLab/test/t2_idomain_v2_test.dart: T-2: CircuitDomain IDomain v2 buildCanvas returns a non-null widget
+00:02 +124 -1: C:/workspace/EGPLab/test/t2_idomain_v2_test.dart: T-2: CircuitDomain IDomain v2 buildCanvas returns a non-null widget
+00:02 +125 -1: C:/workspace/EGPLab/test/t2_idomain_v2_test.dart: T-2: CircuitDomain IDomain v2 buildCanvas returns a non-null widget
+00:02 +126 -1: C:/workspace/EGPLab/test/t2_idomain_v2_test.dart: T-2: CircuitDomain IDomain v2 buildCanvas returns a non-null widget
+00:02 +127 -1: C:/workspace/EGPLab/test/t2_idomain_v2_test.dart: T-2: CircuitDomain IDomain v2 buildCanvas returns a non-null widget
+00:02 +128 -1: C:/workspace/EGPLab/test/t6_t8_buoyancy_test.dart: T-14 partial submergence (Archimedes) partial body publishes Archimedes fields through ResultWriteSystem
+00:02 +129 -1: C:/workspace/EGPLab/test/t6_t8_buoyancy_test.dart: T-17 Archimedes end-to-end (multi-body pipeline) cork floats, wood rises, stone sinks 鈥?all satisfy F_b=W_d
+00:02 +130 -1: C:/workspace/EGPLab/test/t6_t8_buoyancy_test.dart: T-17 Archimedes end-to-end (multi-body pipeline) archimedes scene preserves Phase B legacy buoyancy_basic behavior
+00:02 +131 -1: C:/workspace/EGPLab/test/t6_t8_buoyancy_test.dart: T-6 BuoyancyResultWriteSystem publishes a BuoyancySolveResult resource keyed by entity id
+00:02 +132 -1: C:/workspace/EGPLab/test/t6_t8_buoyancy_test.dart: T-7 BuoyancyDomain IDomain v2 implements IDomain v2 contract end-to-end
+00:02 +133 -1: C:/workspace/EGPLab/test/t6_t8_buoyancy_test.dart: T-7 BuoyancyDomain IDomain v2 buildCanvas returns an InteractiveViewer
+00:02 +134 -1: C:/workspace/EGPLab/test/t6_t8_buoyancy_test.dart: T-7 BuoyancyDomain IDomain v2 buildCanvas returns an InteractiveViewer
+00:02 +135 -1: C:/workspace/EGPLab/test/t6_t8_buoyancy_test.dart: T-7 BuoyancyDomain IDomain v2 buildCanvas returns an InteractiveViewer
+00:02 +136 -1: C:/workspace/EGPLab/test/t6_t8_buoyancy_test.dart: T-7 BuoyancyDomain IDomain v2 buildCanvas returns an InteractiveViewer
+00:02 +137 -1: C:/workspace/EGPLab/test/t6_t8_buoyancy_test.dart: T-7 BuoyancyDomain IDomain v2 buildCanvas returns an InteractiveViewer
+00:02 +138 -1: C:/workspace/EGPLab/test/t6_t8_buoyancy_test.dart: T-7 BuoyancyDomain IDomain v2 buildCanvas returns an InteractiveViewer
+00:02 +139 -1: C:/workspace/EGPLab/test/t6_t8_buoyancy_test.dart: T-7 BuoyancyDomain IDomain v2 buildCanvas returns an InteractiveViewer
+00:02 +140 -1: C:/workspace/EGPLab/test/t6_t8_buoyancy_test.dart: T-7 BuoyancyDomain IDomain v2 buildCanvas returns an InteractiveViewer
+00:02 +141 -1: C:/workspace/EGPLab/test/t6_t8_buoyancy_test.dart: T-7 BuoyancyDomain IDomain v2 buildCanvas returns an InteractiveViewer
+00:02 +142 -1: C:/workspace/EGPLab/test/t6_t8_buoyancy_test.dart: T-7 BuoyancyDomain IDomain v2 buildCanvas returns an InteractiveViewer
+00:02 +143 -1: C:/workspace/EGPLab/test/t6_t8_buoyancy_test.dart: T-7 BuoyancyDomain IDomain v2 buildCanvas returns an InteractiveViewer
+00:02 +144 -1: C:/workspace/EGPLab/test/t6_t8_buoyancy_test.dart: T-7 BuoyancyDomain IDomain v2 buildCanvas returns an InteractiveViewer
+00:02 +145 -1: C:/workspace/EGPLab/test/t6_t8_buoyancy_test.dart: T-7 BuoyancyDomain IDomain v2 buildCanvas returns an InteractiveViewer
+00:02 +146 -1: C:/workspace/EGPLab/test/t6_t8_buoyancy_test.dart: T-7 BuoyancyDomain IDomain v2 buildCanvas returns an InteractiveViewer
+00:02 +147 -1: C:/workspace/EGPLab/test/t6_t8_buoyancy_test.dart: T-7 BuoyancyDomain IDomain v2 buildCanvas returns an InteractiveViewer
+00:02 +148 -1: C:/workspace/EGPLab/test/t6_t8_buoyancy_test.dart: T-7 BuoyancyDomain IDomain v2 buildCanvas returns an InteractiveViewer
+00:02 +149 -1: C:/workspace/EGPLab/test/t6_t8_buoyancy_test.dart: T-7 BuoyancyDomain IDomain v2 buildCanvas returns an InteractiveViewer
+00:02 +150 -1: C:/workspace/EGPLab/test/t6_t8_buoyancy_test.dart: T-7 BuoyancyDomain IDomain v2 buildCanvas returns an InteractiveViewer
+00:02 +151 -1: C:/workspace/EGPLab/test/t6_t8_buoyancy_test.dart: T-7 BuoyancyDomain IDomain v2 buildCanvas returns an InteractiveViewer
+00:02 +152 -1: C:/workspace/EGPLab/test/t6_t8_buoyancy_test.dart: T-7 BuoyancyDomain IDomain v2 buildCanvas returns an InteractiveViewer
+00:02 +153 -1: C:/workspace/EGPLab/test/t6_t8_buoyancy_test.dart: T-7 BuoyancyDomain IDomain v2 buildCanvas returns an InteractiveViewer
+00:02 +154 -1: C:/workspace/EGPLab/test/t6_t8_buoyancy_test.dart: T-7 BuoyancyDomain IDomain v2 buildCanvas returns an InteractiveViewer
+00:02 +155 -1: C:/workspace/EGPLab/test/t6_t8_buoyancy_test.dart: T-8 DomainRouter integration BuoyancyDomain registers under "buoyancy" key
+00:02 +156 -1: Some tests failed.

@@ -1,0 +1,349 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:egplab/core/mechanics/mechanics_solver_registry_enhanced.dart';
+import 'package:egplab/core/mechanics/solver_metadata.dart';
+import 'package:egplab/core/services/spec_validator_enhanced.dart';
+import 'package:egplab/core/mechanics/solver_state_serializer.dart';
+import 'package:egplab/core/mechanics/solver_state.dart';
+import 'package:egplab/core/mechanics/mechanics_state.dart';
+import 'package:egplab/domains/buoyancy/systems/buoyancy_solver_registration.dart';
+import 'package:egplab/domains/buoyancy/services/buoyancy_spec_validator.dart';
+import 'package:egplab/domains/buoyancy/systems/buoyancy_state_serializer.dart';
+import 'package:egplab/domains/buoyancy/canvas/buoyancy_egpspace_snapshot.dart';
+import 'package:egplab/domains/lever/systems/lever_solver_registration.dart';
+import 'package:egplab/domains/lever/services/lever_spec_validator.dart';
+import 'package:egplab/domains/lever/systems/lever_state_serializer.dart';
+import 'package:egplab/core/canvas/egpspace_compliance_checker.dart';
+import 'dart:math' as math;
+
+void main() {
+  group('四层架构集成测试', () {
+    // 1. 初始化测试资源
+    late DefaultEnhancedMechanicsSolverRegistry registry;
+    late DefaultEnhancedSpecValidator specValidator;
+    late DefaultSolverStateSerializer stateSerializer;
+    late EgpspaceComplianceChecker complianceChecker;
+    
+    setUp(() {
+      // 创建全局注册中心
+      registry = DefaultEnhancedMechanicsSolverRegistry();
+      
+      // 创建全局增强参数验证器
+      specValidator = DefaultEnhancedSpecValidator();
+      
+      // 创建状态序列化器
+      stateSerializer = DefaultSolverStateSerializer();
+      
+      // 创建EGPSpace合规性检查器
+      complianceChecker = EgpspaceComplianceChecker();
+      
+      // 注册两个域的求解器
+      final buoyancySolver = BuoyancySolverRegistration.solverInfo;
+      final leverSolver = LeverSolverRegistration.solverInfo;
+      
+      registry.registerSolver(buoyancySolver);
+      registry.registerSolver(leverSolver);
+    });
+    
+    test('1. 浮力域四层端到端流程', () {
+      // 第1层：注册发现
+      final buoyancySolver = registry.getSolverById('buoyancy-equilibrium-solver');
+      expect(buoyancySolver, isNotNull);
+      expect(buoyancySolver.name, 'Buoyancy Equilibrium Solver');
+      
+      // 第2层：参数验证
+      final spec = {
+        'density_fluid': 1000.0, // 水密度
+        'density_object': 500.0,  // 物体密度
+        'volume': 0.001,         // 体积 1L
+        'gravity': 9.8,          // 重力加速度
+      };
+      
+      final validationResult = specValidator.validate(
+        spec, 
+        'buoyancy', 
+        '1.0.0'
+      );
+      expect(validationResult.isValid, isTrue);
+      
+      // 第3层：计算求解（模拟）
+      // 使用MechanicsState模拟计算过程
+      final mockState = MechanicsState(
+        parameters: spec,
+        derivedValues: {
+          'buoyancy_force': 9.8,  // 浮力
+          'net_force': 4.9,      // 净力
+          'sink_ratio': 0.5,     // 下沉比例
+        },
+        timestamp: DateTime.now().millisecondsSinceEpoch,
+      );
+      
+      // 第4层：状态序列化
+      final serializedState = stateSerializer.serialize(
+        mockState, 
+        'buoyancy-equilibrium-solver', 
+        '1.0.0'
+      );
+      expect(serializedState, isA<SolverState>());
+      expect(serializedState.solverId, 'buoyancy-equilibrium-solver');
+      expect(serializedState.solverVersion, '1.0.0');
+      
+      // 第5层：EGPSpace快照
+      final viewport = const ViewportConfig(width: 800, height: 600);
+      final renderingParams = BuoyancyRenderingParams();
+      final snapshot = BuoyancyEGPSpaceSnapshot.fromMechanicsState(
+        serializedState.mechanicsState, 
+        viewport, 
+        renderingParams,
+      );
+      
+      expect(snapshot, isA<BuoyancyEGPSpaceSnapshot>());
+      expect(snapshot.components, isNotEmpty);
+      
+      // 第6层：EGPSpace合规性检查
+      final complianceResult = complianceChecker.checkDomainCompliance('buoyancy');
+      expect(complianceResult.isCompliant, isTrue);
+      
+      print('✅ 浮力域四层流程通过：注册→验证→计算→序列化→快照→合规性检查');
+    });
+    
+    test('2. 杠杆域四层端到端流程', () {
+      // 第1层：注册发现
+      final leverSolver = registry.getSolverById('lever-equilibrium-solver');
+      expect(leverSolver, isNotNull);
+      expect(leverSolver.name, 'Lever Equilibrium Solver');
+      
+      // 第2层：参数验证
+      final spec = {
+        'beam_length': 2.0,     // 梁长 2米
+        'pivot_x': 1.0,         // 支点位置 1米
+        'left_weight_mass': 2.0, // 左重物 2kg
+        'left_weight_arm': 0.5,  // 左力臂 0.5米
+        'right_weight_mass': 1.0, // 右重物 1kg
+        'right_weight_arm': 1.0,  // 右力臂 1米
+        'gravity': 9.8,          // 重力加速度
+      };
+      
+      final validationResult = specValidator.validate(
+        spec, 
+        'lever', 
+        '1.0.0'
+      );
+      expect(validationResult.isValid, isTrue);
+      
+      // 第3层：计算求解（模拟）
+      final leftMoment = 2.0 * 9.8 * 0.5;  // 2kg × 9.8 × 0.5m = 9.8 N·m
+      final rightMoment = 1.0 * 9.8 * 1.0; // 1kg × 9.8 × 1.0m = 9.8 N·m
+      
+      final mockState = MechanicsState(
+        parameters: spec,
+        derivedValues: {
+          'left_moment': leftMoment,
+          'right_moment': rightMoment,
+          'net_moment': 0.0,            // 平衡
+          'balance_state': 'balanced',
+        },
+        timestamp: DateTime.now().millisecondsSinceEpoch,
+      );
+      
+      // 第4层：状态序列化
+      final serializedState = stateSerializer.serialize(
+        mockState, 
+        'lever-equilibrium-solver', 
+        '1.0.0'
+      );
+      expect(serializedState, isA<SolverState>());
+      
+      // 第5层：EGPSpace快照
+      final viewport = const ViewportConfig(width: 800, height: 600);
+      final renderingParams = LeverRenderingParams();
+      final snapshot = LeverEGPSpaceSnapshot.fromMechanicsState(
+        serializedState.mechanicsState, 
+        viewport, 
+        renderingParams,
+      );
+      
+      expect(snapshot, isA<LeverEGPSpaceSnapshot>());
+      
+      // 第6层：EGPSpace合规性检查
+      final complianceResult = complianceChecker.checkDomainCompliance('lever');
+      expect(complianceResult.isCompliant, isTrue);
+      
+      print('✅ 杠杆域四层流程通过：注册→验证→计算→序列化→快照→合规性检查');
+    });
+    
+    test('3. 跨域注册中心容量测试', () {
+      // 测试注册中心能同时管理多个域
+      final allSolvers = registry.getAllSolvers();
+      expect(allSolvers.length, 2);
+      
+      // 验证元数据
+      for (final solver in allSolvers) {
+        expect(solver.id, isNotNull);
+        expect(solver.name, isNotNull);
+        expect(solver.domain, isNotNull);
+        expect(solver.version, isNotNull);
+        expect(solver.capabilities, isNotNull);
+      }
+      
+      // 测试按域查询
+      final buoyancySolvers = registry.getSolversByDomain('buoyancy');
+      expect(buoyancySolvers.length, 1);
+      
+      final leverSolvers = registry.getSolversByDomain('lever');
+      expect(leverSolvers.length, 1);
+      
+      print('✅ 跨域注册中心测试通过：容量=${allSolvers.length}，按域查询正常');
+    });
+    
+    test('4. 状态序列化完整性测试', () {
+      // 创建一个复杂的力学状态
+      final complexState = MechanicsState(
+        parameters: {
+          'key1': 'value1',
+          'key2': 123.45,
+          'key3': [1, 2, 3],
+          'key4': {'subkey': 42.0},
+        },
+        derivedValues: {
+          'derived1': 99.9,
+          'derived2': 'computed',
+        },
+        timestamp: 1234567890,
+      );
+      
+      // 序列化
+      final serialized = stateSerializer.serialize(
+        complexState, 
+        'test-solver', 
+        '2.0.0'
+      );
+      
+      // 验证基本属性
+      expect(serialized.solverId, 'test-solver');
+      expect(serialized.solverVersion, '2.0.0');
+      expect(serialized.checksum, isNotNull);
+      
+      // 验证反序列化（如果有实现）
+      // 注意：DefaultSolverStateSerializer目前只提供序列化，不提供反序列化
+      
+      print('✅ 状态序列化完整性测试通过：复杂状态可序列化，校验和存在');
+    });
+    
+    test('5. 参数验证器依赖分析测试', () {
+      // 测试增强参数验证器的依赖分析能力
+      final spec = {
+        'density_fluid': 1000.0,   // 水密度 (Intrinsic)
+        'density_object': 500.0,   // 物体密度 (Intrinsic)
+        'volume': 0.001,           // 体积 (Intrinsic)
+        'gravity': 9.8,            // 重力 (Intrinsic)
+        'mass': 500.0,             // 质量 (Derived: density_object × volume)
+        'weight': 4.9,            // 重量 (Derived: mass × gravity)
+        'buoyancy_force': 9.8,     // 浮力 (Derived: density_fluid × volume × gravity)
+        'net_force': 4.9,         // 净力 (Derived: weight - buoyancy_force)
+      };
+      
+      final validationResult = specValidator.validate(
+        spec, 
+        'buoyancy', 
+        '1.0.0'
+      );
+      
+      // 验证结果包含参数分类信息
+      expect(validationResult.parameterClassifications, isNotNull);
+      
+      // 验证Intrinsic和Derived参数分类
+      final classifications = validationResult.parameterClassifications!;
+      expect(classifications['density_fluid']?.isIntrinsic, isTrue);
+      expect(classifications['density_object']?.isIntrinsic, isTrue);
+      expect(classifications['mass']?.isIntrinsic, isFalse); // 应为Derived
+      
+      // 验证依赖图
+      expect(validationResult.dependencyGraph, isNotNull);
+      
+      print('✅ 参数验证器依赖分析测试通过：Intrinsic/Derived分类正确，依赖图存在');
+    });
+    
+    test('6. EGPSpace合规性统一检查', () {
+      // 检查所有域的合规性
+      final allDomains = ['buoyancy', 'lever'];
+      
+      for (final domain in allDomains) {
+        final complianceResult = complianceChecker.checkDomainCompliance(domain);
+        
+        // 必须通过的检查项
+        expect(complianceResult.isCompliant, isTrue, 
+          reason: '$domain 域未通过EGPSpace合规性检查：${complianceResult.violations}');
+        
+        // 检查具体合规性指标
+        expect(complianceResult.complianceScores['description_render_separation'] ?? 0, greaterThan(0.8),
+          reason: '$domain 域描述/渲染分离度不足');
+        
+        expect(complianceResult.complianceScores['atomic_rendering'] ?? 0, greaterThan(0.7),
+          reason: '$domain 域原子化绘制度不足');
+        
+        expect(complianceResult.complianceScores['zero_physics_in_canvas'] ?? 0, greaterThan(0.9),
+          reason: '$domain 域Canvas中仍有物理计算逻辑');
+        
+        print('✅ $domain 域EGPSpace合规性通过：${complianceResult.complianceScores}');
+      }
+      
+      print('✅ 所有域EGPSpace合规性检查通过');
+    });
+    
+    test('7. 性能基准测试（轻量）', () {
+      // 轻量级性能测试，不依赖复杂基准
+      final spec = {
+        'density_fluid': 1000.0,
+        'density_object': 500.0,
+        'volume': 0.001,
+        'gravity': 9.8,
+      };
+      
+      // 测试验证性能
+      final stopwatch1 = Stopwatch()..start();
+      for (var i = 0; i < 10; i++) {
+        specValidator.validate(spec, 'buoyancy', '1.0.0');
+      }
+      stopwatch1.stop();
+      
+      // 10次验证应<100ms
+      expect(stopwatch1.elapsedMilliseconds, lessThan(100), 
+        reason: '参数验证性能不达标：${stopwatch1.elapsedMilliseconds}ms');
+      
+      // 测试序列化性能
+      final simpleState = MechanicsState(
+        parameters: spec,
+        derivedValues: {},
+        timestamp: DateTime.now().millisecondsSinceEpoch,
+      );
+      
+      final stopwatch2 = Stopwatch()..start();
+      for (var i = 0; i < 10; i++) {
+        stateSerializer.serialize(simpleState, 'test', '1.0');
+      }
+      stopwatch2.stop();
+      
+      // 10次序列化应<50ms
+      expect(stopwatch2.elapsedMilliseconds, lessThan(50), 
+        reason: '状态序列化性能不达标：${stopwatch2.elapsedMilliseconds}ms');
+      
+      print('✅ 轻量级性能测试通过：验证=${stopwatch1.elapsedMilliseconds}ms，序列化=${stopwatch2.elapsedMilliseconds}ms');
+    });
+  });
+}
+
+// 为测试提供必要的类定义
+class ViewportConfig {
+  final double width;
+  final double height;
+  
+  const ViewportConfig({this.width = 800, this.height = 600});
+}
+
+class BuoyancyRenderingParams {
+  const BuoyancyRenderingParams();
+}
+
+class LeverRenderingParams {
+  const LeverRenderingParams();
+}

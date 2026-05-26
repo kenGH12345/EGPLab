@@ -1,0 +1,23 @@
+kind: voltmeter
+aliases: []
+overrides: []
+
+components:
+  - type: ResistanceComponent
+    props:
+      resistance: infinity
+  - type: PortComponent
+    props:
+      key: a
+      direction: bidirectional
+  - type: PortComponent
+    props:
+      key: b
+      direction: bidirectional
+  - type: VisualComponent
+    props:
+      shape: circle
+      icon: bolt
+      primaryColor: teal
+      width: 48
+      height: 48

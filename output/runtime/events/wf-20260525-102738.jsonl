@@ -1,0 +1,2 @@
+{"schemaVersion":"2.0","sessionId":"wf-20260525-102738","createdAt":"2026-05-25T02:27:43.625Z"}
+{"seq":1,"ts":"2026-05-25T02:27:43.625Z","sessionId":"wf-20260525-102738","kind":"stage_started","stage":"ARCHITECT","taskId":null,"attempt":null,"payload":{"stageInput":"ANALYSE阶段已输出需求规格：5个用户故事、5个验收标准、模块映射、风险分析。EDD完成Q1-Q10检查表。"},"causationId":null,"correlationId":null,"snapshotHint":false,"schemaVersion":"2.0"}

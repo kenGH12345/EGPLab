@@ -1,0 +1,2 @@
+{"schemaVersion":"2.0","sessionId":"wf-20260511-163347","createdAt":"2026-05-11T08:33:47.934Z"}
+{"seq":1,"ts":"2026-05-11T08:33:47.934Z","sessionId":"wf-20260511-163347","kind":"stage_started","stage":"DEVELOP","taskId":null,"attempt":null,"payload":{"stageInput":"output/execution-plan.md §5+§5.7 (approved); output/architecture.md §12; output/architecture-principles.md C1-C8"},"causationId":null,"correlationId":null,"snapshotHint":false,"schemaVersion":"2.0"}

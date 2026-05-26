@@ -1,0 +1,4 @@
+{"schemaVersion":"2.0","sessionId":"wf-20260509074109.","createdAt":"2026-05-09T07:41:12.538Z"}
+{"seq":1,"ts":"2026-05-09T07:41:12.538Z","sessionId":"wf-20260509074109.","kind":"stage_started","stage":"ANALYSE","taskId":null,"attempt":null,"payload":{"stageInput":""},"causationId":null,"correlationId":null,"snapshotHint":false,"schemaVersion":"2.0"}
+{"seq":2,"ts":"2026-05-09T07:44:29.258Z","sessionId":"wf-20260509074109.","kind":"stage_started","stage":"ARCHITECT","taskId":null,"attempt":null,"payload":{"stageInput":"output/analysis.md"},"causationId":null,"correlationId":null,"snapshotHint":false,"schemaVersion":"2.0"}
+{"seq":3,"ts":"2026-05-09T07:49:36.403Z","sessionId":"wf-20260509074109.","kind":"stage_started","stage":"PLAN","taskId":null,"attempt":null,"payload":{"stageInput":"output/architecture.md"},"causationId":null,"correlationId":null,"snapshotHint":false,"schemaVersion":"2.0"}

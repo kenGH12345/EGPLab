@@ -1,0 +1,123 @@
+{
+  "domain": "oscillator",
+  "expectedPhenomena": ["PH-R1", "PH-R2", "PH-R4"],
+  "referenceReview": {
+    "benchmarkIds": ["PhET Masses and Springs Simulation", "人教版选择性必修1 §2.1 简谐运动"],
+    "reviewNoteZh": "简谐运动基本现象观察，对标 PhET 弹簧振子模拟"
+  },
+  "solverProfile": {
+    "profileId": "SOLVER-R1",
+    "overrideParams": {}
+  },
+  "metadata": {
+    "title": "弹簧振子：简谐运动 F = -kx",
+    "description": "水平弹簧振子：弹簧一端固定于墙，另一端连接质量块。初始拉伸后释放，观察质量块围绕平衡位置的简谐运动。可调节弹簧劲度系数 k 和质量 m，验证周期公式 T = 2π√(m/k)。",
+    "difficulty": "intermediate",
+    "tags": ["oscillator", "SHM", "spring", "Hooke's law", "physics"],
+    "objectives": {
+      "knowledge": [
+        "理解简谐运动的定义：回复力与位移成正比且方向相反 (F = -kx)",
+        "理解简谐运动的周期公式 T = 2π√(m/k)，周期与振幅无关",
+        "理解简谐运动中动能与势能的相互转化，总机械能守恒"
+      ],
+      "ability": [
+        "能通过实验观察简谐运动位移随时间的变化规律",
+        "会利用周期公式计算弹簧振子的周期和频率"
+      ],
+      "literacy": [
+        "体会理想化模型（无阻尼、无摩擦）的科学思维方法",
+        "认识简谐运动是波动、声学等物理现象的基础"
+      ]
+    },
+    "procedure": [
+      {
+        "phase": "intro",
+        "title": "认识弹簧振子",
+        "description": "观察弹簧振子结构：固定墙、弹簧、质量块，理解平衡位置和回复力概念",
+        "relatedFormulas": ["Hooke's Law"],
+        "relatedComponents": ["fixed_wall", "spring", "mass_block"],
+        "objectivesServed": ["knowledge[0]"]
+      },
+      {
+        "phase": "hypothesis",
+        "title": "猜想运动规律",
+        "description": "猜想质量块被拉离平衡位置后释放的运动规律：位移如何变化？周期与什么有关？",
+        "relatedFormulas": ["Simple Harmonic Motion (SHM)", "SHM Period"],
+        "relatedComponents": ["spring", "mass_block"],
+        "objectivesServed": ["knowledge[1]"]
+      },
+      {
+        "phase": "explore",
+        "title": "探究简谐运动",
+        "description": "调节初始位移释放，观察质量块的往复运动；改变 k 和 m，观察周期变化",
+        "relatedFormulas": ["Hooke's Law", "Simple Harmonic Motion (SHM)", "SHM Period"],
+        "relatedComponents": ["spring", "mass_block"],
+        "objectivesServed": ["ability[0]", "knowledge[0]", "knowledge[1]"]
+      },
+      {
+        "phase": "verify",
+        "title": "验证周期公式",
+        "description": "记录不同 k、m 组合下的振动周期，验证 T = 2π√(m/k)，确认周期与振幅无关",
+        "relatedFormulas": ["SHM Period", "SHM Angular Frequency"],
+        "relatedComponents": ["spring", "mass_block"],
+        "objectivesServed": ["knowledge[1]", "ability[1]"]
+      },
+      {
+        "phase": "conclude",
+        "title": "总结能量转化",
+        "description": "归纳简谐运动中动能与势能的转化规律，理解总机械能守恒的条件",
+        "relatedFormulas": ["Kinetic Energy (SHM)", "Elastic Potential Energy"],
+        "relatedComponents": ["spring", "mass_block"],
+        "objectivesServed": ["knowledge[2]", "literacy[0]"]
+      }
+    ]
+  },
+  "components": [
+    {
+      "id": "wall",
+      "kind": "fixed_wall",
+      "props": {},
+      "anchor": { "x": 80, "y": 300 }
+    },
+    {
+      "id": "spring",
+      "kind": "spring",
+      "props": {
+        "springConstant": 20.0,
+        "naturalLength": 0.3
+      },
+      "anchor": { "x": 80, "y": 300 }
+    },
+    {
+      "id": "mass",
+      "kind": "mass_block",
+      "props": {
+        "mass": 1.0,
+        "initialDisplacement": 0.15,
+        "initialVelocity": 0.0
+      },
+      "anchor": { "x": 380, "y": 300 }
+    }
+  ],
+  "adaptation": {
+    "simplified": "固定弹簧劲度系数，只改变初始位移，观察简谐运动",
+    "extended": "引入阻尼振动观察，增加不同劲度系数弹簧对比，探究周期与质量/劲度系数的关系",
+    "forSpecialNeeds": "提供大按钮控制释放和暂停，减少精确拖拽操作"
+  },
+  "organization": {
+    "groupSize": 2,
+    "roles": ["操作员", "计时记录员"],
+    "timeAllocation": { "intro": 5, "hypothesis": 5, "explore": 15, "verify": 10, "conclude": 5 },
+    "materials": "每组1套弹簧振子装置、砝码若干、秒表、记录表"
+  },
+  "connections": [
+    {
+      "from": "wall/right",
+      "to": "spring/left_end"
+    },
+    {
+      "from": "spring/right_end",
+      "to": "mass/left_side"
+    }
+  ]
+}

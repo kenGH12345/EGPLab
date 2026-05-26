@@ -1,0 +1,2 @@
+{"schemaVersion":"2.0","sessionId":"wf-20260510-205939","createdAt":"2026-05-10T12:59:39.861Z"}
+{"seq":1,"ts":"2026-05-10T12:59:39.861Z","sessionId":"wf-20260510-205939","kind":"stage_started","stage":"PLAN","taskId":null,"attempt":null,"payload":{"stageInput":"output/architecture.md"},"causationId":null,"correlationId":null,"snapshotHint":false,"schemaVersion":"2.0"}

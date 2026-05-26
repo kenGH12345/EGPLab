@@ -1,0 +1,75 @@
+{
+  "version": "1.1.0",
+  "updatedAt": "2026-05-12T04:02:44.764Z",
+  "dirtyFlags": {
+    "structure": false,
+    "techStack": false,
+    "codeGraph": false,
+    "taskHistory": false,
+    "capabilityIndex": false
+  },
+  "structure": {
+    "packages": [],
+    "topDirs": []
+  },
+  "techStack": {
+    "frameworks": [
+      "Flutter"
+    ],
+    "architecture": "Unknown",
+    "dataLayer": {
+      "orm": [
+        "Hive"
+      ],
+      "databases": []
+    },
+    "testing": [
+      "unittest",
+      "flutter_test"
+    ]
+  },
+  "codeGraph": {
+    "symbolCount": 0,
+    "modules": [],
+    "hotspots": []
+  },
+  "recentTasks": [
+    {
+      "timestamp": "2026-05-12T02:46:29.721Z",
+      "goal": "EGPLab P3-P5 governance: Provider decoupling, BaseDomain extraction, IInteractiveDomain capability",
+      "outcome": "success",
+      "taskCount": 1,
+      "summary": "EGPLab P3-P5 governance: Provider decoupling, BaseDomain extraction, IInteractiveDomain capability — completed"
+    },
+    {
+      "timestamp": "2026-05-12T00:50:26.399Z",
+      "goal": "P1+P2 framework governance: factory uplift + ComponentMeta surgical excision (28 files, 8->0 reverse deps, 309 LOC dead ",
+      "outcome": "success",
+      "taskCount": 1,
+      "summary": "P1+P2 framework governance: factory uplift + ComponentMeta surgical excision (28 files, 8->0 reverse — completed"
+    },
+    {
+      "timestamp": "2026-05-11T09:54:16.552Z",
+      "goal": "Implement Archimedes principle (buoyancy extension) + Lever law (new lever domain): 22 tests added (85->107), 4 producti",
+      "outcome": "success",
+      "taskCount": 1,
+      "summary": "Implement Archimedes principle (buoyancy extension) + Lever law (new lever domain): 22 tests added ( — completed"
+    },
+    {
+      "timestamp": "2026-05-10T14:57:27.984Z",
+      "goal": "方案B+R1多学科扩展：IDomain/DomainRouter/SpecValidator/Diagnostics/3JSON实验库/AppBar 全链路落地",
+      "outcome": "success",
+      "taskCount": 1,
+      "summary": "方案B+R1多学科扩展：IDomain/DomainRouter/SpecValidator/Diagnostics/3JSON实验库/AppBar 全链路落地 — completed"
+    },
+    {
+      "timestamp": "2026-05-10T13:26:52.376Z",
+      "goal": "C/B/A 三项架构债治理：YAML 真配置化 + Mutable 状态组件 + ECS 选型 Rationale",
+      "outcome": "success",
+      "taskCount": 1,
+      "summary": "C/B/A 三项架构债治理：YAML 真配置化 + Mutable 状态组件 + ECS 选型 Rationale — completed"
+    }
+  ],
+  "capabilityIndex": null,
+  "distilledSummary": "## Architecture Knowledge Cache\n\n> Auto-distilled. Last updated: 2026-05-12T04:02:44.764Z\n\n### Tech Stack\n\n- Frameworks: Flutter\n- Architecture: Unknown\n- Data: Hive\n- Testing: unittest, flutter_test\n\n### 📖 Recent Tasks\n\n✅ [2026-05-12] EGPLab P3-P5 governance: Provider decoupling, BaseDomain extraction, IInteractiveDomain capability — completed\n✅ [2026-05-12] P1+P2 framework governance: factory uplift + ComponentMeta surgical excision (28 files, 8->0 reverse — completed\n✅ [2026-05-11] Implement Archimedes principle (buoyancy extension) + Lever law (new lever domain): 22 tests added ( — completed\n✅ [2026-05-10] 方案B+R1多学科扩展：IDomain/DomainRouter/SpecValidator/Diagnostics/3JSON实验库/AppBar 全链路落地 — completed\n✅ [2026-05-10] C/B/A 三项架构债治理：YAML 真配置化 + Mutable 状态组件 + ECS 选型 Rationale — completed\n\n> _Maintain continuity: avoid repeating completed work._\n"
+}

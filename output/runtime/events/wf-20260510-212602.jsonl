@@ -1,0 +1,2 @@
+{"schemaVersion":"2.0","sessionId":"wf-20260510-212602","createdAt":"2026-05-10T13:26:02.935Z"}
+{"seq":1,"ts":"2026-05-10T13:26:02.935Z","sessionId":"wf-20260510-212602","kind":"stage_started","stage":"TEST","taskId":null,"attempt":null,"payload":{"stageInput":"output/code.diff"},"causationId":null,"correlationId":null,"snapshotHint":false,"schemaVersion":"2.0"}

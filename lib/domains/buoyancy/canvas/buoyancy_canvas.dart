@@ -9,6 +9,7 @@ library;
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 
 import '../../../core/canvas/canvas.dart';
 import '../../../core/ecs/ecs_index.dart';
@@ -183,7 +184,7 @@ class BuoyancyCanvas extends BaseExperimentCanvas with PositionReconciler {
     BuildContext context,
     ExperimentProvider provider,
   ) {
-    return [buildAnimationDriver()];
+    return [_AnimationDriver(provider: provider)];
   }
 
   @override
@@ -670,4 +671,49 @@ class BuoyancyControlPanelState
     if (!iter.moveNext()) return null;
     return iter.current;
   }
+}
+
+/// Animation driver widget that ticks the ECS world on every frame.
+///
+/// This is required for [BuoyancyDynamicsSystem] to work correctly:
+/// - The dynamics system needs `dt > 0` to apply acceleration/velocity
+/// - Without this driver, `tick()` is only called on user interaction
+///   (slider drag), and `dt` defaults to `0.0`, causing the system
+///   to skip the update entirely.
+///
+/// Added to fix: objects not sinking when ρ_body > ρ_fluid.
+class _AnimationDriverState extends State<_AnimationDriver>
+    with SingleTickerProviderStateMixin {
+  late final Ticker _ticker;
+  Duration _lastTick = Duration.zero;
+
+  @override
+  void initState() {
+    super.initState();
+    _ticker = createTicker(_onTick)..start();
+  }
+
+  void _onTick(Duration elapsed) {
+    final dt = (elapsed - _lastTick).inMicroseconds / 1e6;
+    _lastTick = elapsed;
+    if (dt <= 0 || dt > 0.1) return; // Skip large dt (pause/resume)
+    widget.provider.tick(dt: dt);
+  }
+
+  @override
+  void dispose() {
+    _ticker.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => const SizedBox.shrink();
+}
+
+class _AnimationDriver extends StatefulWidget {
+  final ExperimentProvider provider;
+  const _AnimationDriver({required this.provider});
+
+  @override
+  State<_AnimationDriver> createState() => _AnimationDriverState();
 }

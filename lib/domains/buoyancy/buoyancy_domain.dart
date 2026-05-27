@@ -25,9 +25,11 @@ class BuoyancyDomain extends BaseDomain {
     return [
       BuoyancyEquilibriumSystem(),
       BuoyancyResultWriteSystem(),
-      // Enable Forge2D physics backend for real collision detection
-      // and rigid-body dynamics (body-body stacking, real friction).
-      BuoyancyDynamicsSystem(useForge2D: true),
+      // Use logic-based dynamics (verified working for sinking/floating).
+      // Forge2D backend is temporarily disabled due to sinking regression
+      // (objects don't sink when ρ_body > ρ_fluid).
+      // TODO: Fix Forge2D backend and re-enable after verification.
+      BuoyancyDynamicsSystem(useForge2D: false),
     ];
   }
 

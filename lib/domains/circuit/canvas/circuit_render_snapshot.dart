@@ -12,13 +12,18 @@ import '../ecs/lighting_state_component.dart';
 /// Build an orthogonal (Manhattan) wire path between two points.
 ///
 /// If start and end share the same x or y, returns a straight line.
-/// Otherwise, routes via a horizontal-vertical-horizontal dogleg
-/// through the midpoint x.
+/// Otherwise, routes via a single L-elbow whose corner sits at the
+/// left-most endpoint's column and the other endpoint's row. The vertical
+/// run therefore hugs the left-most column (the battery's left vertical edge
+/// in a rectangular loop) and the horizontal run hugs the target row,
+/// yielding one corner instead of a mid-span Z dog-leg. The corner is
+/// direction-independent (same result whether called start→end or end→start).
 List<Offset> buildOrthogonalWirePath(Offset start, Offset end) {
   if (start.dx == end.dx || start.dy == end.dy) return [start, end];
 
-  final midX = (start.dx + end.dx) / 2;
-  return [start, Offset(midX, start.dy), Offset(midX, end.dy), end];
+  final left = start.dx <= end.dx ? start : end;
+  final right = identical(left, start) ? end : start;
+  return [start, Offset(left.dx, right.dy), end];
 }
 
 /// Component kind — mirrors the render-dispatch priority in _CircuitComponentPainter.
@@ -34,6 +39,7 @@ class ComponentSnapshot {
   final int id;
   final Offset position;
   final ComponentKind kind;
+  final bool isVertical;
 
   // Battery data
   final double voltage;
@@ -52,6 +58,7 @@ class ComponentSnapshot {
     required this.id,
     required this.position,
     required this.kind,
+    this.isVertical = false,
     this.voltage = 0.0,
     this.resistance = 0.0,
     this.isOpen = true,
@@ -66,6 +73,7 @@ class ComponentSnapshot {
           id == other.id &&
           position == other.position &&
           kind == other.kind &&
+          isVertical == other.isVertical &&
           voltage == other.voltage &&
           resistance == other.resistance &&
           isOpen == other.isOpen &&
@@ -74,7 +82,7 @@ class ComponentSnapshot {
 
   @override
   int get hashCode => Object.hash(
-        id, position, kind, voltage, resistance, isOpen, lightingState, brightness,
+        id, position, kind, isVertical, voltage, resistance, isOpen, lightingState, brightness,
       );
 }
 
@@ -228,6 +236,8 @@ class CircuitRenderSnapshot
         id: entity.id,
         position: Offset(pos.x, pos.y),
         kind: kind,
+        isVertical: entity.get<OrientationComponent>()?.orientation ==
+            ComponentOrientation.vertical,
         voltage: entity.get<VoltageSourceComponent>()?.voltage ?? 0.0,
         resistance: entity.get<ResistanceComponent>()?.resistance ?? 0.0,
         isOpen: entity.get<SwitchComponent>()?.isOpen ?? true,

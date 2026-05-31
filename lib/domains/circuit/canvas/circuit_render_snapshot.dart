@@ -9,23 +9,6 @@ import '../ecs/circuit_ecs_components.dart';
 import '../ecs/connection_system.dart';
 import '../ecs/lighting_state_component.dart';
 
-/// Build an orthogonal (Manhattan) wire path between two points.
-///
-/// If start and end share the same x or y, returns a straight line.
-/// Otherwise, routes via a single L-elbow whose corner sits at the
-/// left-most endpoint's column and the other endpoint's row. The vertical
-/// run therefore hugs the left-most column (the battery's left vertical edge
-/// in a rectangular loop) and the horizontal run hugs the target row,
-/// yielding one corner instead of a mid-span Z dog-leg. The corner is
-/// direction-independent (same result whether called start→end or end→start).
-List<Offset> buildOrthogonalWirePath(Offset start, Offset end) {
-  if (start.dx == end.dx || start.dy == end.dy) return [start, end];
-
-  final left = start.dx <= end.dx ? start : end;
-  final right = identical(left, start) ? end : start;
-  return [start, Offset(left.dx, right.dy), end];
-}
-
 /// Component kind — mirrors the render-dispatch priority in _CircuitComponentPainter.
 ///
 /// RatedPower > Switch > VoltageSource > Resistance (same order as paint()).

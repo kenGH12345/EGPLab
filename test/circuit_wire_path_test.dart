@@ -1,4 +1,4 @@
-import 'package:egplab/domains/circuit/canvas/circuit_render_snapshot.dart';
+import 'package:egplab/core/canvas/physics_draw.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

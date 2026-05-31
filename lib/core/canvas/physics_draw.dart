@@ -164,6 +164,7 @@ class LightSourceOpts {
 /// Options for [PhysicsDraw.drawBattery].
 class BatteryOpts {
   final double voltage;
+  final bool vertical;
   final Color positiveColor;
   final Color negativeColor;
   final Color leadColor;
@@ -171,6 +172,7 @@ class BatteryOpts {
 
   const BatteryOpts({
     this.voltage = 0.0,
+    this.vertical = false,
     this.positiveColor = const Color(0xFFDC2626),
     this.negativeColor = const Color(0xFF1E3A8A),
     this.leadColor = const Color(0xFF0F172A),
@@ -242,6 +244,23 @@ class WireOpts {
     this.color = const Color(0xFF0F172A),
     this.strokeWidth = 2.0,
   });
+}
+
+/// Build an orthogonal (Manhattan) wire path between two points.
+///
+/// If start and end share the same x or y, returns a straight line.
+/// Otherwise, routes via a single L-elbow whose corner sits at the
+/// left-most endpoint's column and the other endpoint's row.
+///
+/// The corner is direction-independent (same result whether called
+/// start→end or end→start), making it safe for bidirectional
+/// connection stores where endpoint order is non-deterministic.
+List<Offset> buildOrthogonalWirePath(Offset start, Offset end) {
+  if (start.dx == end.dx || start.dy == end.dy) return [start, end];
+
+  final left = start.dx <= end.dx ? start : end;
+  final right = identical(left, start) ? end : start;
+  return [start, Offset(left.dx, right.dy), end];
 }
 
 /// Options for [PhysicsDraw.drawBeam].
@@ -575,8 +594,13 @@ class PhysicsDraw {
 
   /// Draw IEC battery symbol at [topLeft].
   ///
-  /// Nominal bounding box: 50×40. Positive terminal (long line) at x=20,
-  /// negative terminal (short line) at x=30. Horizontal leads at y=20.
+  /// Nominal bounding box: 50×40 (horizontal) or 40×50 (vertical).
+  /// When [BatteryOpts.vertical] is false (default): positive terminal (long
+  /// line) at x=20, negative (short) at x=30, horizontal leads at y=20.
+  ///
+  /// When vertical: long line at top (y=0), short line at bottom (y=48),
+  /// leads extend rightward from center-x. Used for textbook-style
+  /// rectangular series-circuit layout with the battery on the left edge.
   static void drawBattery(Canvas canvas, Offset topLeft, BatteryOpts opts) {
     canvas.save();
     final ax = topLeft.dx;
@@ -585,34 +609,76 @@ class PhysicsDraw {
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round;
 
-    // Horizontal leads
-    stroke.color = opts.leadColor;
-    stroke.strokeWidth = opts.strokeWidth;
-    canvas.drawLine(Offset(ax, ay + 20), Offset(ax + 20, ay + 20), stroke);
-    canvas.drawLine(Offset(ax + 30, ay + 20), Offset(ax + 50, ay + 20), stroke);
+    if (!opts.vertical) {
+      // ── Horizontal mode (default) ──────────────────────────
+      // Horizontal leads
+      stroke.color = opts.leadColor;
+      stroke.strokeWidth = opts.strokeWidth;
+      canvas.drawLine(Offset(ax, ay + 20), Offset(ax + 20, ay + 20), stroke);
+      canvas.drawLine(Offset(ax + 30, ay + 20), Offset(ax + 50, ay + 20), stroke);
 
-    // Positive terminal — long line
-    stroke.color = opts.positiveColor;
-    stroke.strokeWidth = 3.0;
-    canvas.drawLine(Offset(ax + 20, ay + 5), Offset(ax + 20, ay + 35), stroke);
+      // Positive terminal — long line
+      stroke.color = opts.positiveColor;
+      stroke.strokeWidth = 3.0;
+      canvas.drawLine(Offset(ax + 20, ay + 5), Offset(ax + 20, ay + 35), stroke);
 
-    // Negative terminal — short line
-    stroke.color = opts.negativeColor;
-    stroke.strokeWidth = 3.0;
-    canvas.drawLine(Offset(ax + 30, ay + 12), Offset(ax + 30, ay + 28), stroke);
+      // Negative terminal — short line
+      stroke.color = opts.negativeColor;
+      stroke.strokeWidth = 3.0;
+      canvas.drawLine(Offset(ax + 30, ay + 12), Offset(ax + 30, ay + 28), stroke);
 
-    // Voltage label
-    if (opts.voltage > 0) {
-      drawCenteredLabel(
-        canvas,
-        Offset(ax + 25, ay - 4),
-        CenteredLabelOpts(
-          text: '${opts.voltage.toStringAsFixed(1)} V',
-          color: const Color(0xFF334155),
-          fontSize: 9,
-        ),
-      );
+      // Voltage label
+      if (opts.voltage > 0) {
+        drawCenteredLabel(
+          canvas,
+          Offset(ax + 25, ay - 4),
+          CenteredLabelOpts(
+            text: '${opts.voltage.toStringAsFixed(1)} V',
+            color: const Color(0xFF334155),
+            fontSize: 9,
+          ),
+        );
+      }
+    } else {
+      // ── Vertical mode (textbook left-edge battery) ─────────
+      // IEC vertical battery: two vertical leads (top/bottom) +
+      // long horizontal line (positive, near top) +
+      // short horizontal line (negative, near bottom).
+      //
+      // Bounding box: 40×48 (nominal). Port center-x = ax+20.
+      // Port positive = (ax+20, ay), negative = (ax+20, ay+48).
+      final cx = ax + 20.0;
+
+      // Vertical leads (connecting to external wires)
+      stroke.color = opts.leadColor;
+      stroke.strokeWidth = opts.strokeWidth;
+      canvas.drawLine(Offset(cx, ay), Offset(cx, ay + 16), stroke);       // top lead
+      canvas.drawLine(Offset(cx, ay + 32), Offset(cx, ay + 48), stroke);  // bottom lead
+
+      // Positive terminal — long horizontal line (width=28)
+      stroke.color = opts.positiveColor;
+      stroke.strokeWidth = 3.5;
+      canvas.drawLine(Offset(cx - 14, ay + 16), Offset(cx + 14, ay + 16), stroke);
+
+      // Negative terminal — short horizontal line (width=16)
+      stroke.color = opts.negativeColor;
+      stroke.strokeWidth = 3.5;
+      canvas.drawLine(Offset(cx - 8, ay + 32), Offset(cx + 8, ay + 32), stroke);
+
+      // Voltage label (left of battery body)
+      if (opts.voltage > 0) {
+        drawCenteredLabel(
+          canvas,
+          Offset(ax - 4, ay + 24),
+          CenteredLabelOpts(
+            text: '${opts.voltage.toStringAsFixed(1)} V',
+            color: const Color(0xFF334155),
+            fontSize: 9,
+          ),
+        );
+      }
     }
+
     canvas.restore();
   }
 

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/canvas/physics_draw.dart';
 import '../../../core/canvas/snapshot_delta.dart';
+import '../../../core/canvas/wire_router.dart';
 import '../../../core/ecs/ecs_index.dart';
 import '../../../core/interactive/interactive.dart';
 import '../../../providers/experiment_provider.dart';
@@ -71,7 +72,7 @@ class ComponentSnapshot {
 
 /// Pre-computed orthogonal wire segment for [_ConnectionPainter].
 ///
-/// Points are computed once during snapshot extraction (via [buildOrthogonalWirePath]),
+/// Points are computed once during snapshot extraction (via [WireRouter]),
 /// so the painter only needs to iterate and draw — zero ECS knowledge.
 class WireSegment {
   final List<Offset> points;
@@ -121,8 +122,10 @@ class CircuitRenderSnapshot
         ComponentKind.switch_ => ElementRole.controlHandle,
         _ => ElementRole.physicalBody,
       };
+      // 开关的 tap 由 circuit_canvas.dart 的 GestureDetector 独占处理，
+      // 避免与 base_experiment_canvas.dart 的 Listener 双重触发。
       final gestures = switch (c.kind) {
-        ComponentKind.switch_ => {GestureKind.tap, GestureKind.hoverEnter, GestureKind.hoverExit},
+        ComponentKind.switch_ => {GestureKind.hoverEnter, GestureKind.hoverExit},
         _ => {GestureKind.tap, GestureKind.hoverEnter, GestureKind.hoverExit},
       };
       targets.add(InteractiveElement(
@@ -236,9 +239,10 @@ class CircuitRenderSnapshot
         ConnectionLinesResource.empty();
 
     final wires = linesResource.lines.map((line) {
-      final points = buildOrthogonalWirePath(
+      final points = WireRouter.route(
         Offset(line.x1, line.y1),
         Offset(line.x2, line.y2),
+        style: WireRouteStyle.orthogonalL,
       );
       return WireSegment(points);
     }).toList();

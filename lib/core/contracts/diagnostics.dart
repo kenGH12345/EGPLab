@@ -26,6 +26,11 @@ enum DiagnosticCode {
   openCircuit,
   overloadBurnout,
   isolatedComponent,
+  // Structural pre-solve reports (domain-agnostic, shared by every
+  // closed-connection experiment; messageZh is customised per domain)
+  openLoop, // source not sitting on a closed loop (distinct from electrical openCircuit)
+  danglingTerminal, // a node/terminal left unwired
+  wireCrossesComponent, // wire segment passes through unrelated component (layout DRC)
 }
 
 /// One line of post-solve diagnostic output.

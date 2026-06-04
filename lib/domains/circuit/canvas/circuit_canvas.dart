@@ -7,20 +7,27 @@
 ///
 /// Physics info panel rendered via [buildOverlayWidgets].
 /// Control panel via [buildControlPanel].
+///
+/// **SRP refactoring**: InfoPanel, ControlPanel, FormulaOverlay, and data
+/// holder classes extracted to [circuit_info_panel.dart] and
+/// [circuit_control_panel.dart]. This file retains only the core Canvas
+/// assembly logic and CustomPainters.
 library;
 
 import 'package:flutter/material.dart';
 
 import '../../../core/canvas/base_experiment_canvas.dart';
 import '../../../core/canvas/canvas_render_config.dart';
-import '../../../core/canvas/experiment_control_panel.dart';
-import '../../../core/canvas/experiment_formula_overlay.dart';
 import '../../../core/canvas/physics_draw.dart';
+import '../../../core/canvas/translated_painter.dart';
+import '../../../core/interactive/interactive_element.dart';
 import '../../../core/interactive/interactive_element_protocol.dart';
 import '../../../providers/experiment_provider.dart';
 import '../ecs/circuit_ecs_components.dart';
 import '../ecs/gauss_solve_system.dart';
 import '../ecs/lighting_state_component.dart';
+import 'circuit_control_panel.dart';
+import 'circuit_info_panel.dart';
 import 'circuit_render_snapshot.dart';
 
 class CircuitCanvas extends BaseExperimentCanvas {
@@ -34,15 +41,55 @@ class CircuitCanvas extends BaseExperimentCanvas {
         );
 
   @override
-  List<Widget> buildPainters(BuildContext context, ExperimentProvider provider) {
-    final snapshot = CircuitRenderSnapshot.fromProvider(provider);
+  Rect? contentBounds(ExperimentProvider provider) {
+    final snap = CircuitRenderSnapshot.fromProvider(provider);
+    return _contentBounds(snap);
+  }
+
+  /// Compute axis-aligned bounding box of all renderable content.
+  static Rect _contentBounds(CircuitRenderSnapshot snap) {
+    var minX = double.infinity;
+    var minY = double.infinity;
+    var maxX = -double.infinity;
+    var maxY = -double.infinity;
+    const w = 50.0, h = 40.0;
+    const vw = 40.0, vh = 50.0; // vertical battery bounding box (swapped)
+    for (final c in snap.components) {
+      final cw = (c.kind == ComponentKind.battery && c.isVertical) ? vw : w;
+      final ch = (c.kind == ComponentKind.battery && c.isVertical) ? vh : h;
+      final px = c.position.dx, py = c.position.dy;
+      if (px < minX) minX = px;
+      if (py < minY) minY = py;
+      if (px + cw > maxX) maxX = px + cw;
+      if (py + ch > maxY) maxY = py + ch;
+    }
+    for (final wire in snap.wires) {
+      for (final p in wire.points) {
+        if (p.dx < minX) minX = p.dx;
+        if (p.dy < minY) minY = p.dy;
+        if (p.dx > maxX) maxX = p.dx;
+        if (p.dy > maxY) maxY = p.dy;
+      }
+    }
+    if (minX.isInfinite) return Rect.zero;
+    return Rect.fromLTRB(minX, minY, maxX, maxY);
+  }
+
+  @override
+  List<Widget> buildPainters(
+    BuildContext context,
+    ExperimentProvider provider, {
+    Offset contentCenterOffset = Offset.zero,
+  }) {
+    final snap = CircuitRenderSnapshot.fromProvider(provider);
+    final off = contentCenterOffset;
     return [
       CustomPaint(
-        painter: _ConnectionPainter(snapshot.wires),
+        painter: TranslatedPainter(wrap: _ConnectionPainter(snap.wires), offset: off),
         size: Size.infinite,
       ),
       CustomPaint(
-        painter: _CircuitComponentPainter(snapshot),
+        painter: TranslatedPainter(wrap: _CircuitComponentPainter(snap), offset: off),
         size: Size.infinite,
       ),
     ];
@@ -51,17 +98,26 @@ class CircuitCanvas extends BaseExperimentCanvas {
   @override
   List<Widget> buildEntityWidgets(
     BuildContext context,
-    ExperimentProvider provider,
-  ) {
-    final snapshot = CircuitRenderSnapshot.fromProvider(provider);
-    return snapshot.components
+    ExperimentProvider provider, {
+    Offset contentCenterOffset = Offset.zero,
+  }) {
+    final snap = CircuitRenderSnapshot.fromProvider(provider);
+    final off = contentCenterOffset;
+    return snap.components
         .where((c) => c.kind == ComponentKind.switch_)
         .map((comp) {
       return Positioned(
-        left: comp.position.dx,
-        top: comp.position.dy,
+        left: comp.position.dx + off.dx,
+        top: comp.position.dy + off.dy,
         child: GestureDetector(
-          onTap: () => provider.toggleSwitch(comp.id),
+          // 延迟 toggleSwitch 到 addPostFrameCallback，避免在 onTap gesture
+          // 回调期间同步调用 notifyListeners() 导致 Consumer 重建，触发
+          // mouse_tracker 的 !_debugDuringDeviceUpdate 断言。
+          onTap: () {
+            WidgetsBinding.instance.addPostFrameCallback((_) {
+              provider.toggleSwitch(comp.id);
+            });
+          },
           behavior: HitTestBehavior.opaque,
           child: SizedBox(width: 50, height: 40),
         ),
@@ -78,15 +134,15 @@ class CircuitCanvas extends BaseExperimentCanvas {
         provider.world.getResource<SolveResultResource>() ??
         SolveResultResource.empty();
 
-    final voltages = <_VoltageInfo>[];
-    final resistances = <_ResistanceInfo>[];
-    final bulbs = <_BulbInfo>[];
+    final voltages = <CircuitVoltageInfo>[];
+    final resistances = <CircuitResistanceInfo>[];
+    final bulbs = <CircuitBulbInfo>[];
 
     for (final entity in provider.components) {
       final v = entity.get<VoltageSourceComponent>();
       if (v != null) {
         final comp = solveResult.perComponent[entity.id];
-        voltages.add(_VoltageInfo(
+        voltages.add(CircuitVoltageInfo(
           entityId: entity.id,
           emf: v.voltage,
           internalR: v.internalResistance,
@@ -97,33 +153,37 @@ class CircuitCanvas extends BaseExperimentCanvas {
       }
 
       final r = entity.get<ResistanceComponent>();
-      if (r != null) {
+      final rated = entity.get<RatedPowerComponent>();
+      final comp = solveResult.perComponent[entity.id];
+
+      // 独立电阻元件（不含 RatedPowerComponent，如电阻器）。
+      // 灯泡同时有 ResistanceComponent + RatedPowerComponent，不出现在这里。
+      if (r != null && rated == null) {
         final sw = entity.get<SwitchComponent>();
         final burnout = entity.get<BurnoutComponent>();
-        final rated = entity.get<RatedPowerComponent>();
-        final comp = solveResult.perComponent[entity.id];
-        resistances.add(_ResistanceInfo(
+        resistances.add(CircuitResistanceInfo(
           entityId: entity.id,
           resistance: r.resistance,
           isOpen: sw?.isOpen,
           isDestroyed: burnout?.destroyed ?? false,
-          ratedPower: rated?.ratedPower,
+          ratedPower: null,
           actualV: comp?.voltage,
           actualI: comp?.current,
           actualP: comp?.power,
         ));
+      }
 
-        if (rated != null) {
-          final lighting = entity.get<LightingStateComponent>();
-          bulbs.add(_BulbInfo(
-            entityId: entity.id,
-            ratedPower: rated.ratedPower,
-            resistance: r.resistance,
-            state: lighting?.state ?? LightingState.off,
-            brightness: lighting?.brightness ?? 0.0,
-            actualPower: comp?.power,
-          ));
-        }
+      // 灯泡（同时有 ResistanceComponent + RatedPowerComponent）
+      if (rated != null && r != null) {
+        final lighting = entity.get<LightingStateComponent>();
+        bulbs.add(CircuitBulbInfo(
+          entityId: entity.id,
+          ratedPower: rated.ratedPower,
+          resistance: r.resistance,
+          state: lighting?.state ?? LightingState.off,
+          brightness: lighting?.brightness ?? 0.0,
+          actualPower: comp?.power,
+        ));
       }
     }
 
@@ -131,12 +191,12 @@ class CircuitCanvas extends BaseExperimentCanvas {
       Positioned(
         left: 12,
         top: 8,
-        child: _CircuitFormulaOverlay(result: solveResult),
+        child: CircuitFormulaOverlay(result: solveResult),
       ),
       Positioned(
         right: 12,
         top: 12,
-        child: _CircuitInfoPanel(
+        child: CircuitInfoPanel(
           voltages: voltages,
           resistances: resistances,
           bulbs: bulbs,
@@ -154,268 +214,12 @@ class CircuitCanvas extends BaseExperimentCanvas {
   @override
   InteractiveElementProtocol? buildInteractiveSnapshot(
     BuildContext context,
-    ExperimentProvider provider,
-  ) {
-    return CircuitRenderSnapshot.fromProvider(provider);
-  }
-}
-
-// ── Data holders for info panel ──
-
-class _VoltageInfo {
-  final int entityId;
-  final double emf;
-  final double internalR;
-  final double? actualV;
-  final double? actualI;
-  final double? actualP;
-
-  const _VoltageInfo({
-    required this.entityId,
-    required this.emf,
-    required this.internalR,
-    this.actualV,
-    this.actualI,
-    this.actualP,
-  });
-}
-
-class _ResistanceInfo {
-  final int entityId;
-  final double resistance;
-  final bool? isOpen;
-  final bool isDestroyed;
-  final double? ratedPower;
-  final double? actualV;
-  final double? actualI;
-  final double? actualP;
-
-  const _ResistanceInfo({
-    required this.entityId,
-    required this.resistance,
-    this.isOpen,
-    required this.isDestroyed,
-    this.ratedPower,
-    this.actualV,
-    this.actualI,
-    this.actualP,
-  });
-}
-
-class _BulbInfo {
-  final int entityId;
-  final double ratedPower;
-  final double resistance;
-  final LightingState state;
-  final double brightness;
-  final double? actualPower;
-
-  const _BulbInfo({
-    required this.entityId,
-    required this.ratedPower,
-    required this.resistance,
-    required this.state,
-    required this.brightness,
-    this.actualPower,
-  });
-}
-
-// ── Info Panel Widget ──
-
-class _CircuitInfoPanel extends StatelessWidget {
-  final List<_VoltageInfo> voltages;
-  final List<_ResistanceInfo> resistances;
-  final List<_BulbInfo> bulbs;
-  final Map<String, double> nodeVoltages;
-
-  const _CircuitInfoPanel({
-    required this.voltages,
-    required this.resistances,
-    required this.bulbs,
-    required this.nodeVoltages,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    if (voltages.isEmpty && resistances.isEmpty && bulbs.isEmpty) {
-      return Container(
-        padding: const EdgeInsets.all(12),
-        decoration: BoxDecoration(
-          color: Colors.grey.shade50,
-          borderRadius: BorderRadius.circular(8),
-          border: Border.all(color: Colors.grey.shade300),
-        ),
-        child: Text('No circuit components in scene',
-            style: TextStyle(color: Colors.grey.shade500, fontSize: 11)),
-      );
-    }
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        if (voltages.isNotEmpty) ...[
-          _sectionHeader('电压源', Colors.orange),
-          ...voltages.asMap().entries.map((e) => _voltageCard(e.key, e.value)),
-        ],
-        if (resistances.isNotEmpty) ...[
-          _sectionHeader('电阻', Colors.blue),
-          ...resistances.asMap().entries.map((e) => _resistanceCard(e.key, e.value)),
-        ],
-        if (bulbs.isNotEmpty) ...[
-          _sectionHeader('灯泡', Colors.amber),
-          ...bulbs.asMap().entries.map((e) => _bulbCard(e.key, e.value)),
-        ],
-        if (nodeVoltages.isNotEmpty) ...[
-          _sectionHeader('节点电压', Colors.teal),
-          ...nodeVoltages.entries.map((e) => _kvRow(e.key, e.value, 'V', Colors.teal)),
-        ],
-      ],
-    );
-  }
-
-  Widget _sectionHeader(String title, Color color) {
-    return Padding(
-      padding: const EdgeInsets.only(top: 8, bottom: 4),
-      child: Row(
-        children: [
-          Container(width: 3, height: 12, decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(1.5))),
-          const SizedBox(width: 6),
-          Text(title, style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: Colors.black87)),
-        ],
-      ),
-    );
-  }
-
-  Widget _voltageCard(int idx, _VoltageInfo v) {
-    return Container(
-      margin: const EdgeInsets.only(bottom: 4),
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(6),
-        border: Border.all(color: Colors.orange.withValues(alpha: 0.3)),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text('V${idx + 1}', style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600)),
-              Text('EMF=${v.emf.toStringAsFixed(1)}V', style: const TextStyle(fontSize: 10, fontFamily: 'monospace')),
-            ],
-          ),
-          if (v.actualV != null) ...[
-            const SizedBox(height: 2),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text('U=${v.actualV!.toStringAsFixed(2)}V', style: TextStyle(fontSize: 9, color: Colors.grey.shade700, fontFamily: 'monospace')),
-                Text('I=${v.actualI!.toStringAsFixed(3)}A', style: TextStyle(fontSize: 9, color: Colors.grey.shade700, fontFamily: 'monospace')),
-                Text('P=${v.actualP!.toStringAsFixed(2)}W', style: TextStyle(fontSize: 9, color: Colors.grey.shade700, fontFamily: 'monospace')),
-              ],
-            ),
-          ],
-        ],
-      ),
-    );
-  }
-
-  Widget _resistanceCard(int idx, _ResistanceInfo r) {
-    var status = '';
-    Color statusColor = Colors.blue;
-    if (r.isOpen == true) { status = ' [断开]'; statusColor = Colors.grey; }
-    if (r.isDestroyed) { status = ' [烧毁]'; statusColor = Colors.red; }
-
-    return Container(
-      margin: const EdgeInsets.only(bottom: 4),
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(6),
-        border: Border.all(color: statusColor.withValues(alpha: 0.3)),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text('R${idx + 1}$status', style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: statusColor)),
-              Text('${r.resistance.toStringAsFixed(1)}Ω', style: const TextStyle(fontSize: 10, fontFamily: 'monospace')),
-            ],
-          ),
-          if (r.actualV != null) ...[
-            const SizedBox(height: 2),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text('U=${r.actualV!.toStringAsFixed(2)}V', style: TextStyle(fontSize: 9, color: Colors.grey.shade700, fontFamily: 'monospace')),
-                Text('I=${r.actualI!.toStringAsFixed(3)}A', style: TextStyle(fontSize: 9, color: Colors.grey.shade700, fontFamily: 'monospace')),
-                Text('P=${r.actualP!.toStringAsFixed(2)}W', style: TextStyle(fontSize: 9, color: Colors.grey.shade700, fontFamily: 'monospace')),
-              ],
-            ),
-          ],
-        ],
-      ),
-    );
-  }
-
-  Widget _bulbCard(int idx, _BulbInfo b) {
-    final stateLabel = switch (b.state) {
-      LightingState.off => '熄灭',
-      LightingState.normal => '正常',
-      LightingState.overload => '过载',
-      LightingState.destroyed => '烧毁',
-    };
-    final stateColor = switch (b.state) {
-      LightingState.off => Colors.grey,
-      LightingState.normal => Colors.green,
-      LightingState.overload => Colors.orange,
-      LightingState.destroyed => Colors.red,
-    };
-
-    return Container(
-      margin: const EdgeInsets.only(bottom: 4),
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(6),
-        border: Border.all(color: stateColor.withValues(alpha: 0.3)),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text('B${idx + 1} $stateLabel', style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: stateColor)),
-              Text('P_rated=${b.ratedPower.toStringAsFixed(1)}W', style: TextStyle(fontSize: 9, fontFamily: 'monospace')),
-            ],
-          ),
-          if (b.actualPower != null) ...[
-            const SizedBox(height: 2),
-            Text('P_actual=${b.actualPower!.toStringAsFixed(2)}W  brightness=${b.brightness.toStringAsFixed(2)}',
-                style: TextStyle(fontSize: 9, color: Colors.grey.shade700, fontFamily: 'monospace')),
-          ],
-        ],
-      ),
-    );
-  }
-
-  Widget _kvRow(String key, double value, String unit, Color color) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 2),
-      child: Row(
-        children: [
-          Container(width: 3, height: 10, decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(1.5))),
-          const SizedBox(width: 6),
-          Expanded(child: Text(key, style: TextStyle(fontSize: 10, color: Colors.grey.shade700))),
-          Text('${value.toStringAsFixed(2)} $unit', style: TextStyle(fontSize: 10, fontWeight: FontWeight.w600, fontFamily: 'monospace')),
-        ],
-      ),
-    );
+    ExperimentProvider provider, {
+    Offset contentCenterOffset = Offset.zero,
+  }) {
+    final snap = CircuitRenderSnapshot.fromProvider(provider);
+    if (contentCenterOffset == Offset.zero) return snap;
+    return _OffsetSnapshot(snap, contentCenterOffset);
   }
 }
 
@@ -430,15 +234,33 @@ class _ConnectionPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
+    if (wires.isEmpty) return;
+
+    // 线样式：不透明黑色，3px 宽度，确保在各种背景下可见
+    final wirePaint = Paint()
+      ..color = const Color(0xFF0F172A) // slate-900，不透明
+      ..strokeWidth = 3.0
+      ..style = PaintingStyle.stroke
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round;
+    final nodePaint = Paint()..color = const Color(0xFF16A34A); // 绿色节点
+
     for (final wire in wires) {
-      PhysicsDraw.drawWire(
-        canvas,
-        WireOpts(
-          points: wire.points,
-          color: Colors.black54,
-          strokeWidth: 2.0,
-        ),
-      );
+      // Draw wire path
+      canvas.save();
+      final path = Path()..moveTo(wire.points[0].dx, wire.points[0].dy);
+      for (final p in wire.points.skip(1)) {
+        path.lineTo(p.dx, p.dy);
+      }
+      canvas.drawPath(path, wirePaint);
+      canvas.restore();
+
+      // Draw green dots at intermediate joints (L-shaped corners)
+      if (wire.points.length > 2) {
+        for (var i = 1; i < wire.points.length - 1; i++) {
+          canvas.drawCircle(wire.points[i], 3.0, nodePaint);
+        }
+      }
     }
   }
 
@@ -484,7 +306,7 @@ class _CircuitComponentPainter extends CustomPainter {
           PhysicsDraw.drawBattery(
             canvas,
             comp.position,
-            BatteryOpts(voltage: comp.voltage),
+            BatteryOpts(voltage: comp.voltage, vertical: comp.isVertical),
           );
         case ComponentKind.resistor:
           PhysicsDraw.drawResistor(
@@ -501,193 +323,29 @@ class _CircuitComponentPainter extends CustomPainter {
       old.snapshot != snapshot;
 }
 
-// ── Circuit Control Panel ──
+/// Wraps a [CircuitRenderSnapshot] and translates all interactive hit-boxes
+/// by [offset] so they align with canvas-translated content.
+class _OffsetSnapshot implements InteractiveElementProtocol {
+  final CircuitRenderSnapshot _inner;
+  final Offset offset;
 
-class CircuitControlPanel extends ExperimentControlPanel {
-  const CircuitControlPanel({super.key, required super.provider});
-
-  @override
-  CircuitControlPanelState createState() => CircuitControlPanelState();
-}
-
-class CircuitControlPanelState
-    extends ExperimentControlPanelState<CircuitControlPanel> {
-  @override
-  String get panelTitle => '电路（欧姆定律）';
+  const _OffsetSnapshot(this._inner, this.offset);
 
   @override
-  Color get accentColor => Colors.orange;
-
-  @override
-  String? get principleDescription => '导体中的电流与导体两端的电压成正比，与导体的电阻成反比';
-
-  @override
-  String? get principleFormula => 'I = U / R';
-
-  @override
-  List<String> get conditionRules => ['P = UI = I²R', '串联: R = R₁+R₂', '并联: 1/R = 1/R₁+1/R₂'];
-  @override
-  List<ParameterSliderConfig> buildParameterSliders() {
-    final configs = <ParameterSliderConfig>[];
-
-    final voltageSources = widget.provider.world
-        .query1<VoltageSourceComponent>()
-        .toList();
-
-    for (var i = 0; i < voltageSources.length; i++) {
-      final (id, v) = voltageSources[i];
-      final idx = i;
-      configs.add(ParameterSliderConfig(
-        label: '电压源${idx + 1} EMF',
-        unit: 'V',
-        min: 0.0,
-        max: 24.0,
-        divisions: 48,
-        initialValue: v.voltage,
-        displayDecimals: 1,
-        onCommit: (val) => _commitVoltage(id, val),
-        color: Colors.orange,
-        formula: 'U = EMF − Ir',
-      ));
-    }
-
-    final resistances = widget.provider.world
-        .query1<ResistanceComponent>()
-        .toList();
-
-    var rIdx = 0;
-    for (final (id, r) in resistances) {
-      final sw = widget.provider.world.getEntity(id)?.get<SwitchComponent>();
-      final burnout =
-          widget.provider.world.getEntity(id)?.get<BurnoutComponent>();
-      if (sw != null || burnout != null) continue;
-
-      final idx = rIdx;
-      configs.add(ParameterSliderConfig(
-        label: '电阻${idx + 1} R',
-        unit: 'Ω',
-        min: 1.0,
-        max: 1000.0,
-        divisions: 100,
-        initialValue: r.resistance,
-        displayDecimals: 0,
-        onCommit: (val) => _commitResistance(id, val),
-        color: Colors.blue,
-        formula: 'I = U / R',
-      ));
-      rIdx++;
-    }
-
-    return configs;
-  }
-
-  @override
-  List<DerivedQuantityConfig> buildDerivedQuantities() {
-    final solveResult =
-        widget.provider.world.getResource<SolveResultResource>() ??
-        SolveResultResource.empty();
-
-    final results = <DerivedQuantityConfig>[];
-
-    for (final entity in widget.provider.components) {
-      final v = entity.get<VoltageSourceComponent>();
-      if (v != null) {
-        final comp = solveResult.perComponent[entity.id];
-        results.add(DerivedQuantityConfig(
-          label: 'EMF',
-          unit: 'V',
-          value: v.voltage.toStringAsFixed(1),
-          color: Colors.orange,
-          formula: '电动势',
-        ));
-        if (comp != null) {
-          results.add(DerivedQuantityConfig(
-            label: '总电流 I',
-            unit: 'A',
-            value: comp.current.toStringAsFixed(3),
-            color: Colors.deepOrange,
-            formula: 'I = U / R_total',
-          ));
-        }
-      }
-
-      final r = entity.get<ResistanceComponent>();
-      if (r != null && entity.get<SwitchComponent>() == null && !(entity.get<BurnoutComponent>()?.destroyed ?? false)) {
-        final comp = solveResult.perComponent[entity.id];
-        if (comp != null) {
-          results.add(DerivedQuantityConfig(
-            label: 'R=${r.resistance.toStringAsFixed(0)}Ω  U',
-            unit: 'V',
-            value: comp.voltage.toStringAsFixed(2),
-            color: Colors.blue,
-            formula: 'U = IR',
-          ));
-        }
-      }
-    }
-
-    return results;
-  }
-
-  void _commitVoltage(int entityId, double voltage) {
-    final world = widget.provider.world;
-    final entity = world.getEntity(entityId);
-    if (entity == null) return;
-    final v = entity.get<VoltageSourceComponent>();
-    if (v == null) return;
-    world.replaceComponent<VoltageSourceComponent>(
-      entityId,
-      VoltageSourceComponent(
-        voltage: voltage,
-        internalResistance: v.internalResistance,
-      ),
-    );
-    widget.provider.tick();
-  }
-
-  void _commitResistance(int entityId, double resistance) {
-    final world = widget.provider.world;
-    final entity = world.getEntity(entityId);
-    if (entity == null) return;
-    final r = entity.get<ResistanceComponent>();
-    if (r == null) return;
-    world.replaceComponent<ResistanceComponent>(
-      entityId,
-      ResistanceComponent(resistance: resistance),
-    );
-    widget.provider.tick();
-  }
-}
-
-class _CircuitFormulaOverlay extends StatelessWidget {
-  final SolveResultResource result;
-
-  const _CircuitFormulaOverlay({required this.result});
-
-  @override
-  Widget build(BuildContext context) {
-    double totalI = 0;
-    double totalV = 0;
-    for (final comp in result.perComponent.values) {
-      totalI += comp.current.abs();
-      totalV += comp.voltage.abs();
-    }
-
-    return ExperimentFormulaOverlay(
-      config: FormulaOverlayConfig(
-        title: '电路（欧姆定律）',
-        formula: 'I = U/R',
-        accentColor: Colors.orange,
-        conditions: const [
-          ConditionRule('P=UI=I²R', Colors.deepOrange),
-          ConditionRule('串联电阻', Colors.brown),
-          ConditionRule('并联电阻', Colors.teal),
-        ],
-        metrics: [
-          MetricEntry(label: 'I=', value: '${totalI.toStringAsFixed(2)} A', valueColor: Colors.orange),
-          MetricEntry(label: 'U=', value: '${totalV.toStringAsFixed(1)} V', valueColor: Colors.orange.shade300),
-        ],
-      ),
-    );
+  List<InteractiveElement> discoverInteractiveElements() {
+    return _inner.discoverInteractiveElements().map((e) {
+      return InteractiveElement(
+        id: e.id,
+        hitBox: Rect.fromCenter(
+          center: Offset(e.hitBox.center.dx + offset.dx,
+                         e.hitBox.center.dy + offset.dy),
+          width: e.hitBox.width,
+          height: e.hitBox.height,
+        ),
+        supportedGestures: e.supportedGestures,
+        role: e.role,
+        metadata: Map.unmodifiable(e.metadata),
+      );
+    }).toList();
   }
 }

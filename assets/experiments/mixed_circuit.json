@@ -1,0 +1,42 @@
+{
+  "domain": "circuit",
+  "gates": ["CS-C1", "CS-C2", "CS-C3", "CS-C4", "CS-C5"],
+  "expectedPhenomena": ["PH-C1", "PH-C3", "PH-C5", "PH-C6"],
+  "referenceReview": {
+    "benchmarkIds": ["NOBOOK虚拟实验室-混联电路探究", "人教版高中物理必修第三册§11.4-混联电路分析"],
+    "reviewNoteZh": "混联标准布局——干路电池→干路开关→干路灯泡串联，然后分叉为两条并联支路，右侧汇流回电池负极"
+  },
+  "solverProfile": { "profileId": "SOLVER-C1", "overrideParams": {} },
+  "metadata": {
+    "title": "混联电路探究",
+    "description": "混联电路：干路串联→分支并联，观察干路/支路开关控制范围差异",
+    "difficulty": "intermediate",
+    "tags": ["circuit", "mixed", "series-parallel"],
+    "objectives": {
+      "knowledge": ["理解混联电路结构", "掌握先并后串等效电阻计算", "理解干路与支路开关差异"],
+      "ability": ["识别混联中的串并联部分", "计算混联各元件电流电压"],
+      "literacy": ["分解复杂电路的分析方法"]
+    }
+  },
+  "components": [
+    {"id": "battery",    "kind": "battery", "props": {"voltage": 9},                        "anchor": {"x": 20, "y": 80}},
+    {"id": "sw_main",    "kind": "switch",  "props": {"isOpen": false},                     "anchor": {"x": 20, "y": 20}},
+    {"id": "bulb_main",  "kind": "bulb",    "props": {"resistance": 18, "ratedPower": 4.5}, "anchor": {"x": 80,  "y": 20}},
+    {"id": "sw_b1",      "kind": "switch",  "props": {"isOpen": false},                     "anchor": {"x": 140, "y": -10}},
+    {"id": "bulb1",      "kind": "bulb",    "props": {"resistance": 18, "ratedPower": 4.5}, "anchor": {"x": 200, "y": -10}},
+    {"id": "sw_b2",      "kind": "switch",  "props": {"isOpen": false},                     "anchor": {"x": 140, "y": 50}},
+    {"id": "bulb2",      "kind": "bulb",    "props": {"resistance": 18, "ratedPower": 4.5}, "anchor": {"x": 200, "y": 50}},
+    {"id": "wn_return",  "kind": "wire_node", "props": {"connects": ["bulb1", "bulb2", "battery/negative"]}, "anchor": {"x": 250, "y": 140}}
+  ],
+  "connections": [
+    {"from": "battery/positive",  "to": "sw_main/a",       "axis": "vertical"},
+    {"from": "sw_main/b",         "to": "bulb_main/a",     "axis": "horizontal"},
+    {"from": "bulb_main/b",       "to": "sw_b1/a",         "axis": "vertical"},
+    {"from": "bulb_main/b",       "to": "sw_b2/a",         "axis": "vertical"},
+    {"from": "sw_b1/b",           "to": "bulb1/a",         "axis": "horizontal"},
+    {"from": "sw_b2/b",           "to": "bulb2/a",         "axis": "horizontal"},
+    {"from": "bulb1/b",           "to": "wn_return/a",     "axis": "vertical"},
+    {"from": "bulb2/b",           "to": "wn_return/a",     "axis": "vertical"},
+    {"from": "wn_return/a",       "to": "battery/negative", "axis": "horizontal"}
+  ]
+}

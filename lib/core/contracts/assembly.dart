@@ -122,12 +122,29 @@ class ConnectionDecl {
   /// Target port reference in "componentId/portKey" format.
   final String to;
 
-  const ConnectionDecl({required this.from, required this.to});
+  /// Preferred wiring axis. When set, the layout DRC validates that the
+  /// generated wire follows this axis and does not cross unrelated components.
+  ///
+  /// - "horizontal": wire primarily runs left↔right (series connections)
+  /// - "vertical":   wire primarily runs up↔down (parallel branch / return)
+  ///
+  /// Null means no axis constraint (legacy, DRC still checks collisions).
+  final String? axis;
 
-  Map<String, dynamic> toJson() => {'from': from, 'to': to};
+  const ConnectionDecl({required this.from, required this.to, this.axis});
+
+  Map<String, dynamic> toJson() => {
+    'from': from,
+    'to': to,
+    if (axis != null) 'axis': axis,
+  };
 
   factory ConnectionDecl.fromJson(Map<String, dynamic> json) =>
-      ConnectionDecl(from: json['from'] as String, to: json['to'] as String);
+      ConnectionDecl(
+        from: json['from'] as String,
+        to: json['to'] as String,
+        axis: json['axis'] as String?,
+      );
 }
 
 /// Simple anchor for component position in 2D canvas.

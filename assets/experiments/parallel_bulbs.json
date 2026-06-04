@@ -1,10 +1,24 @@
 {
   "domain": "circuit",
-  "gates": ["CS-C1", "CS-C2", "CS-C3", "CS-C4", "CS-C5"],
-  "expectedPhenomena": ["PH-C1", "PH-C3", "PH-C5"],
+  "gates": [
+    "CS-C1",
+    "CS-C2",
+    "CS-C3",
+    "CS-C4",
+    "CS-C5"
+  ],
+  "expectedPhenomena": [
+    "PH-C1",
+    "PH-C3",
+    "PH-C5"
+  ],
   "referenceReview": {
-    "benchmarkIds": ["PhET Circuit Construction Kit Simulation", "人教版九年级 §15.3 串并联电路"],
-    "reviewNoteZh": "并联电路基本现象观察，对标 PhET 电路搭建模拟"
+    "benchmarkIds": [
+      "NOBOOK虚拟实验室-并联电路双支路",
+      "人教版九年级§15.3-并联电路图示",
+      "parallel_circuit_analysis.png-用户提供的标准参考图"
+    ],
+    "reviewNoteZh": "教科书式矩形框+并排双支路布局——电池在左外侧、两个灯泡上下并排（形成内框）、左右两侧为汇流条，居中显示于canvas中央"
   },
   "solverProfile": {
     "profileId": "SOLVER-C1",
@@ -12,105 +26,147 @@
   },
   "metadata": {
     "title": "并联灯泡演示",
-    "description": "9V 电池 + 两个 0.5W 灯泡并联，观察并联回路两支路独立工作。",
+    "description": "9V电池+两个灯泡并联，矩形框+并排双支路布局含正负汇流条（居中显示），观察两支路独立工作、电压相等、电流分流的特点。",
     "difficulty": "intermediate",
-    "tags": ["circuit", "parallel", "bulbs"],
+    "tags": [
+      "circuit",
+      "parallel",
+      "bulbs",
+      "dual-branch",
+      "bus-bars"
+    ],
     "conceptualAids": {
       "_aidsNote": "初中阶段不引入辅助概念元件（如虚拟节点、等效电源等），仅使用实物元件教学"
     },
     "objectives": {
       "knowledge": [
-        "理解并联电路的特点：各支路两端电压相等，干路电流等于各支路电流之和",
-        "理解并联电路总电阻的倒数等于各支路电阻倒数之和",
-        "知道并联电路中各支路独立工作、互不影响"
+        "理解并联电路的特点：各支路两端电压相等（U₁=U₂=U源）",
+        "理解干路电流等于各支路电流之和：I总=I₁+I₂",
+        "知道并联电路中各支路独立工作、互不影响（一支路断开不影响其他支路）",
+        "理解并联总电阻公式：1/R总=1/R₁+1/R₂"
       ],
       "ability": [
-        "能识别和连接简单的并联电路",
+        "能识别和绘制简单的并联电路（双支路+汇流条）",
         "会比较串联与并联电路中灯泡亮度的差异并解释原因"
       ],
       "literacy": [
-        "认识家庭电路采用并联方式的原因",
+        "认识家庭电路采用并联方式的原因（各电器独立控制）",
         "体会对比实验的科学方法"
       ]
     },
     "procedure": [
       {
         "phase": "intro",
-        "title": "认识并联电路",
-        "description": "观察9V电池+两个灯泡并联的电路结构，注意两个支路独立连接",
-        "relatedFormulas": ["Ohms Law"],
+        "title": "认识并联电路结构",
+        "description": "观察矩形框+并排双支路的并联电路：电池在左外侧、两个灯泡上下并排、左右两侧形成汇流条",
+        "relatedFormulas": [],
         "relatedComponents": ["battery", "bulb"],
         "objectivesServed": ["knowledge[0]"]
       },
       {
         "phase": "hypothesis",
         "title": "猜想并联特点",
-        "description": "猜想两个灯泡并联时各支路电流和干路电流的关系",
+        "description": "猜想：两个灯泡并联时亮度是否相同？各支路电流和干路电流的关系？如果取下一个灯泡另一个还亮吗？",
         "relatedFormulas": ["Ohms Law"],
         "relatedComponents": ["battery", "bulb"],
-        "objectivesServed": ["knowledge[0]"]
+        "objectivesServed": ["knowledge[0]", "knowledge[2]"]
       },
       {
         "phase": "explore",
         "title": "探究并联电路规律",
-        "description": "观察两个灯泡独立工作，验证各支路互不影响",
+        "description": "观察两个灯泡同时发光且亮度相同；验证两支路互不影响（断开一个另一个仍正常）",
         "relatedFormulas": ["Ohms Law"],
         "relatedComponents": ["battery", "bulb"],
-        "objectivesServed": ["knowledge[2]", "ability[0]"]
+        "objectivesServed": ["knowledge[0]", "knowledge[2]", "ability[0]"]
       },
       {
         "phase": "verify",
-        "title": "对比串联与并联",
-        "description": "对比同规格灯泡在串联和并联时的亮度差异，分析原因",
-        "relatedFormulas": ["Ohms Law"],
+        "title": "验证并联电流电压规律",
+        "description": "测量各支路电流验证I总=I₁+I₂；测量各支路电压验证U₁=U₂=U源",
+        "relatedFormulas": ["Ohms Law", "Parallel resistance"],
         "relatedComponents": ["battery", "bulb"],
-        "objectivesServed": ["ability[1]", "knowledge[1]"]
+        "objectivesServed": ["knowledge[1]", "knowledge[3]", "ability[1]"]
       },
       {
         "phase": "conclude",
-        "title": "总结与应用",
-        "description": "归纳并联电路特点，解释家庭电路采用并联的原因",
-        "relatedFormulas": ["Ohms Law"],
-        "relatedComponents": ["battery", "bulb"],
+        "title": "对比总结与应用",
+        "description": "归纳并联特点（电压相等、电流分流、独立工作）；对比串联差异；解释家庭电路为何用并联",
+        "relatedFormulas": ["Ohms Law", "Series resistance", "Parallel resistance"],
+        "relatedComponents": ["battery", "bulb", "resistor"],
         "objectivesServed": ["literacy[0]", "literacy[1]"]
+      }
+    ],
+    "interactions": [
+      {
+        "type": "toggle",
+        "labelZh": "支路1开关独立控制",
+        "target": "switch_branch1",
+        "effectZh": "断开支路1时仅 bulb1 熄灭，bulb2 保持工作，验证并联支路互不影响"
+      },
+      {
+        "type": "toggle",
+        "labelZh": "支路2开关独立控制",
+        "target": "switch_branch2",
+        "effectZh": "断开支路2时仅 bulb2 熄灭，bulb1 保持工作，验证并联支路互不影响"
+      },
+      {
+        "type": "slider",
+        "labelZh": "调节电池电压",
+        "target": "battery",
+        "effectZh": "改变电源电压，观察两支路灯泡亮度同步变化，验证并联电压相等"
+      }
+    ],
+    "studentInteractions": [
+      {
+        "interactionType": "toggle",
+        "labelZh": "点击支路1开关",
+        "affectedComponent": "switch_branch1",
+        "physicalEffectZh": "控制 bulb1 所在支路通断，不影响 bulb2 所在支路",
+        "sourceRef": "PhET Circuit Construction Kit Simulation - branch switch"
+      },
+      {
+        "interactionType": "toggle",
+        "labelZh": "点击支路2开关",
+        "affectedComponent": "switch_branch2",
+        "physicalEffectZh": "控制 bulb2 所在支路通断，不影响 bulb1 所在支路",
+        "sourceRef": "PhET Circuit Construction Kit Simulation - branch switch"
+      },
+      {
+        "interactionType": "slider",
+        "labelZh": "滑动调节电池电压",
+        "affectedComponent": "battery",
+        "affectedParameter": "voltage",
+        "physicalEffectZh": "改变电源电压，观察两支路灯泡亮度同步变化，验证并联电压相等",
+        "sourceRef": "PhET Circuit Construction Kit Simulation"
       }
     ]
   },
   "components": [
-    {
-      "id": "battery",
-      "kind": "battery",
-      "props": { "voltage": 9.0 },
-      "anchor": { "x": 100, "y": 100 }
-    },
-    {
-      "id": "bulb1",
-      "kind": "bulb",
-      "props": { "resistance": 18.0, "ratedPower": 4.5 },
-      "anchor": { "x": 320, "y": 60 }
-    },
-    {
-      "id": "bulb2",
-      "kind": "bulb",
-      "props": { "resistance": 18.0, "ratedPower": 4.5 },
-      "anchor": { "x": 320, "y": 160 }
-    }
+    {"id": "battery",         "kind": "battery",   "props": {"voltage": 9},                            "anchor": {"x": 10, "y": 20}},
+    {"id": "switch_branch1",  "kind": "switch",    "props": {"isOpen": false},                         "anchor": {"x": 60, "y": 50}},
+    {"id": "bulb1",           "kind": "bulb",      "props": {"resistance": 18, "ratedPower": 4.5},     "anchor": {"x": 120, "y": 50}},
+    {"id": "switch_branch2",  "kind": "switch",    "props": {"isOpen": false},                         "anchor": {"x": 60, "y": 80}},
+    {"id": "bulb2",           "kind": "bulb",      "props": {"resistance": 18, "ratedPower": 4.5},     "anchor": {"x": 120, "y": 80}},
+    {"id": "wire_node",       "kind": "wire_node", "props": {},                                        "anchor": {"x": 170, "y": 20}}
   ],
   "adaptation": {
-    "simplified": "只并联2个相同灯泡，固定电压，观察亮度",
-    "extended": "增加3个以上灯泡并联，引入不同阻值灯泡并联，测量各支路电流验证并联分流特性",
+    "simplified": "只并联2个相同灯泡，固定电压，观察亮度一致性和独立性",
+    "extended": "增加3个以上灯泡并联或混入不同阻值灯泡，测量各支路电流验证并联分流特性",
     "forSpecialNeeds": "提供电路预设方案选择，减少接线操作"
   },
   "organization": {
     "groupSize": 2,
     "roles": ["接线员", "读数记录员"],
-    "timeAllocation": { "intro": 5, "hypothesis": 5, "explore": 15, "verify": 10, "conclude": 5 },
+    "timeAllocation": {"intro": 5, "hypothesis": 5, "explore": 15, "verify": 10, "conclude": 5},
     "materials": "每组1套电路元件（电池、灯泡若干、电流表、导线）、记录表"
   },
   "connections": [
-    { "from": "battery/positive", "to": "bulb1/a" },
-    { "from": "bulb1/b", "to": "battery/negative" },
-    { "from": "battery/positive", "to": "bulb2/a" },
-    { "from": "bulb2/b", "to": "battery/negative" }
+    {"from": "battery/positive",   "to": "switch_branch1/a"},
+    {"from": "battery/positive",   "to": "switch_branch2/a"},
+    {"from": "switch_branch1/b",   "to": "bulb1/a"},
+    {"from": "switch_branch2/b",   "to": "bulb2/a"},
+    {"from": "bulb1/b",            "to": "wire_node/a"},
+    {"from": "bulb2/b",            "to": "wire_node/a"},
+    {"from": "wire_node/a",        "to": "battery/negative"}
   ]
 }

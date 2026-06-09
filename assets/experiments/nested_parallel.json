@@ -1,0 +1,41 @@
+{
+  "domain": "circuit",
+  "layout": {
+    "mode": "auto",
+    "topology": {
+      "source": "battery",
+      "chain": [
+        {"type": "series", "children": ["sw_main", "bulb1"]},
+        {"type": "parallel", "children": [
+          ["sw_a", "bulb2"],
+          ["sw_b", "bulb3", "sw_b1", "bulb4", "sw_b2", "bulb5"],
+          ["res1", "res2"]
+        ]}
+      ]
+    }
+  },
+  "gates": ["CS-C1", "CS-C2", "CS-C3", "CS-C4", "CS-C5"],
+  "expectedPhenomena": ["PH-C1", "PH-C3", "PH-C5", "PH-C6"],
+  "metadata": {
+    "title": "混联电路（主干+分流+回流）",
+    "description": "一级主干路(电源+基准导线+中央灯泡)→二级并联分流(上方灯泡/下方嵌套支路)→回流通路(并联电阻降压限流网络)。大圈套小圈、主路带分路。",
+    "difficulty": "advanced",
+    "tags": ["circuit", "mixed", "parallel-series"]
+  },
+  "components": [
+    {"id": "battery", "kind": "battery",  "props": {"voltage": 9}},
+    {"id": "sw_main", "kind": "switch",   "props": {"isOpen": false}},
+    {"id": "bulb1",   "kind": "bulb",     "props": {"resistance": 18, "ratedPower": 4.5}},
+    {"id": "sw_a",    "kind": "switch",   "props": {"isOpen": false}},
+    {"id": "bulb2",   "kind": "bulb",     "props": {"resistance": 18, "ratedPower": 4.5}},
+    {"id": "sw_b",    "kind": "switch",   "props": {"isOpen": false}},
+    {"id": "bulb3",   "kind": "bulb",     "props": {"resistance": 18, "ratedPower": 4.5}},
+    {"id": "sw_b1",   "kind": "switch",   "props": {"isOpen": false}},
+    {"id": "bulb4",   "kind": "bulb",     "props": {"resistance": 18, "ratedPower": 4.5}},
+    {"id": "sw_b2",   "kind": "switch",   "props": {"isOpen": false}},
+    {"id": "bulb5",   "kind": "bulb",     "props": {"resistance": 18, "ratedPower": 4.5}},
+    {"id": "res1",    "kind": "resistor", "props": {"resistance": 100}},
+    {"id": "res2",    "kind": "resistor", "props": {"resistance": 100}}
+  ],
+  "connections": []
+}

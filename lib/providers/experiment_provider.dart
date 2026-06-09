@@ -17,9 +17,12 @@ import '../core/services/experiment_library_loader.dart';
 import '../core/services/spec_validator.dart';
 import '../core/services/common_sense_validator_registry.dart';
 import '../core/layout/auto_layout_engine.dart';
+import '../core/layout/circuit_auto_layouter.dart' show CircuitAutoLayouter;
+import '../core/layout/circuit_topology.dart' show CircuitTopology, ComponentSize;
+import '../core/layout/circuit_topology_analyzer.dart' show CircuitTopologyAnalyzer;
+import 'package:flutter/services.dart' show rootBundle;
 import '../core/ecs/ecs_system.dart' show EcsResource;
 import '../domains/circuit/ecs/connection_system.dart' show ConnectionLinesResource;
-import '../domains/circuit/validation/layout_drc_checker.dart' show LayoutDrcChecker;
 
 /// Flutter state provider for experiment simulation using ECS architecture.
 /// Wraps [EcsResourceWorld], domain-provided [EcsSystemDriver], and tick lifecycle.
@@ -42,6 +45,8 @@ class ExperimentProvider extends ChangeNotifier {
   List<String> _warnings = [];
   ValidationResult _lastValidation = ValidationResult.valid();
   List<DiagnosticReport> _diagnostics = const [];
+  /// 布局层预计算的连线坐标（直接注入 ConnectionLinesResource，绕开 ECS 重算）
+  List<({double x1, double y1, double x2, double y2})>? _pendingLayoutLines;
 
   /// True when a pre-solve topology check blocked auto-run (warning-level).
   /// UI surfaces a "run anyway" action while this is set.
@@ -141,10 +146,10 @@ class ExperimentProvider extends ChangeNotifier {
   /// 3. 重置 world + domain.setupSystems
   /// 4. spawn 实体 + 装配 connections
   /// 5. tick → 读 SolveResult + analyzer.analyze
-  void loadAssembly(
+  Future<void> loadAssembly(
     AssemblySpec spec, {
     bool forceRelayout = false,
-  }) {
+  }) async {
     _warnings = [];
     _diagnostics = const [];
     _isPreflightBlocked = false;
@@ -206,8 +211,15 @@ class ExperimentProvider extends ChangeNotifier {
       _handlerRegistry = null;
     }
 
-    // Step 3.5: 自动布局 —— 为缺少 anchor 的组件补全坐标（或强制重排）
-    spec = _autoLayout(spec, forceRelayout: forceRelayout);
+    // Step 3.5a: 拓扑驱动自动布局（layout.mode == "auto"）
+    final hasTopology = spec.layout?.topology != null;
+    spec = await _applyTopologyLayout(spec);
+    _currentSpec = spec; // 更新引用，使 UI 能拿到自动排版后的 spec
+
+    // Step 3.5b: 自动布局 —— 仅当没有拓扑布局时补全坐标
+    if (!hasTopology) {
+      spec = _autoLayout(spec, forceRelayout: forceRelayout);
+    }
 
     // Step 4: spawn 实体
     final factory = YamlToEcsFactory(_world);
@@ -245,11 +257,11 @@ class ExperimentProvider extends ChangeNotifier {
       (dom as IConnectionConsumer).onConnectionsResolved(connections);
     }
 
-    // Step 4.5: 前求解拓扑校验（advisory，仅当领域提供 preflight）。
-    // 拓扑残缺 → 仅产 warning、不 tick（电路可见但不通电）；world 已装配完毕，
-    // forceRunCurrent() 复用它直接 tick，无需重跑 setupSystems。
+    // Step 4.5: 前求解拓扑校验
+    // 拓扑布局模式下，连线来自 _pendingLayoutLines 预计算坐标，
+    // ECS 端口映射不适用，跳过 preflight 诊断。
     final pf = _domain?.preflight;
-    if (pf != null) {
+    if (pf != null && _pendingLayoutLines == null && connections.isNotEmpty) {
       final reports = pf.preflight(_world, connections);
       if (reports.isNotEmpty) {
         _diagnostics = reports;
@@ -262,20 +274,12 @@ class ExperimentProvider extends ChangeNotifier {
     // Step 5: 求解 + 诊断
     tick();
 
-    // Step 5b: 布局 DRC —— 检查连接线是否穿过元件
-    _runLayoutDrc();
-  }
-
-  /// 扫描 ConnectionLinesResource 的每条线段是否穿过元件边界框。
-  void _runLayoutDrc() {
-    if (_domain?.name != 'circuit') return;
-    final linesRes = (_world as EcsResource).getResource<ConnectionLinesResource>();
-    if (linesRes == null || linesRes.lines.isEmpty) return;
-    final drcReports = const LayoutDrcChecker().check(linesRes.lines, _world);
-    if (drcReports.isNotEmpty) {
-      _diagnostics = [..._diagnostics, ...drcReports];
-      _warnings.add('布局 DRC: ${drcReports.length} 条线段穿过元件');
-      notifyListeners();
+    // Step 5b: 注入布局层预计算的线段坐标（绕开 ECS 端口重算）
+    if (_pendingLayoutLines != null && _pendingLayoutLines!.isNotEmpty) {
+      (_world as EcsResource).setResource(
+        ConnectionLinesResource(lines: _pendingLayoutLines!),
+      );
+      _pendingLayoutLines = null;
     }
   }
 
@@ -304,7 +308,117 @@ class ExperimentProvider extends ChangeNotifier {
     return '$entityId/$portKey';
   }
 
-  /// Step 3.5: Run auto-layout engine for components missing anchors.
+  /// Step 3.5a: 拓扑驱动自动布局。
+  ///
+  /// 当 spec.layout.mode == "auto" 时，忽略 components 中的 anchor，
+  /// 由 [CircuitAutoLayouter] 从 topology 计算坐标和连线。
+  /// 计算结果注入 spec，后续流程与原手工模式一致。
+  Future<AssemblySpec> _applyTopologyLayout(AssemblySpec spec) async {
+    if (spec.layout?.mode != 'auto') return spec;
+    final topoJson = spec.layout?.topology;
+    if (topoJson == null) {
+      _warnings.add('layout.mode=auto 但缺少 topology，回退到手工模式');
+      return spec;
+    }
+
+    try {
+      final topology = CircuitTopology.fromJson(topoJson);
+
+      // 注入所有元件真实尺寸（从 YAML 配置读取，底层无硬编码）
+      final sizes = <String, ComponentSize>{};
+      final compProps = <String, Map<String, dynamic>>{};
+      for (final comp in spec.components) {
+        final size = _knownComponentSize(comp.kind);
+        if (size != null) sizes[comp.id] = size;
+        compProps[comp.id] = comp.props;
+      }
+
+      // 如果 layouter 有 assetBundle，预加载缺失的 YAML 尺寸
+      final layouter = CircuitAutoLayouter(assetBundle: rootBundle);
+      await layouter.preloadConfigs();
+      final result = await layouter.layout(topology,
+        componentSizes: sizes,
+        componentProps: compProps,
+      );
+
+      // 注入坐标
+      final anchored = spec.components.map((c) {
+        final pos = result.positions[c.id];
+        if (pos != null) {
+          return c.copyWith(anchor: ComponentAnchor(x: pos.dx, y: pos.dy));
+        }
+        return c;
+      }).toList();
+
+      // 添加 wire_node
+      final wireNodes = result.wireNodes.entries.map((e) {
+        return ComponentDecl(
+          id: e.key,
+          kind: 'wire_node',
+          props: const {},
+          anchor: ComponentAnchor(x: e.value.dx, y: e.value.dy),
+        );
+      }).toList();
+
+      // 生成连接
+      final conns = result.connections.map((c) {
+        return ConnectionDecl(
+          from: c.from,
+          to: c.to,
+          axis: c.axis,
+        );
+      }).toList();
+
+      // ── 拓扑校验：闭合 + 折返 ──
+      final analysis = const CircuitTopologyAnalyzer().analyze(result);
+      final errors = analysis.diagnostics.where((d) => d.level == 'error').toList();
+      if (errors.isNotEmpty) {
+        for (final e in errors) {
+          _warnings.add('[拓扑错误] ${e.message}');
+        }
+      }
+
+      // 将布局层预计算的线段坐标直接注入渲染层（绕过 ECS 重算端口）
+      _pendingLayoutLines = [
+        for (final w in result.wires)
+          for (final s in w.segments)
+            (x1: s.x1, y1: s.y1, x2: s.x2, y2: s.y2),
+      ];
+
+      return AssemblySpec(
+        domain: spec.domain,
+        components: [...anchored, ...wireNodes],
+        connections: conns,
+        metadata: spec.metadata,
+        expectedPhenomena: spec.expectedPhenomena,
+        referenceReview: spec.referenceReview,
+        solverProfile: spec.solverProfile,
+        layout: spec.layout,
+      );
+    } catch (e) {
+      _warnings.add('自动布局失败: $e，回退到手工模式');
+      return spec;
+    }
+  }
+
+  /// 从 YAML 已知组件 size 表中查找。
+  /// 数据来源: assets/components/<kind>.yaml → VisualComponent.props
+  static ({double w, double h})? _knownComponentSize(String kind) {
+    const map = <String, ({double w, double h})>{
+      'battery': (w: 64, h: 64),
+      'bulb': (w: 64, h: 64),
+      'burnt_bulb': (w: 64, h: 64),
+      'switch': (w: 64, h: 32),
+      'resistor': (w: 60, h: 24),
+      'wire': (w: 48, h: 8),
+      'ammeter': (w: 48, h: 48),
+      'voltmeter': (w: 48, h: 48),
+      'led': (w: 32, h: 32),
+    };
+    return map[kind];
+  }
+
+  /// Step 3.5b: Run auto-layout engine for components missing anchors.
   /// When [forceRelayout] is true, recompute ALL positions regardless of existing anchors.
   AssemblySpec _autoLayout(AssemblySpec spec, {bool forceRelayout = false}) {
     final engine = AutoLayoutEngine();

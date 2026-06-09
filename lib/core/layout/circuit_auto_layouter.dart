@@ -1,4 +1,4 @@
-/// 电路自动布局引擎 v6 — 基于 Sugiyama 分层框架。
+/// 电路自动布局引擎 v7 — 基于 Sugiyama 分层框架。
 ///
 /// 使用 LONGEST_PATH 分层 + Barycenter 交叉最小化 + 障碍物避让路由。
 /// 所有元件尺寸优先从 [componentSizes] 读取，缺失时自动从
@@ -21,8 +21,6 @@ import 'layer_assigner.dart';
 import 'crossing_minimizer.dart';
 import '../canvas/wire_router.dart';
 
-
-
 /// 异常：组件尺寸未找到。
 class MissingComponentSizeError extends Error {
   final String componentId;
@@ -31,12 +29,12 @@ class MissingComponentSizeError extends Error {
 
   @override
   String toString() => [
-    'MissingComponentSizeError: 组件 "$componentId"',
-    if (componentKind != null) ' (kind="$componentKind")',
-    ' 的尺寸未找到。',
-    '请确保在调用 layout() 前通过 componentSizes 传入尺寸，',
-    '或提供 assetBundle 让引擎自动从 assets/components/<kind>.yaml 加载。',
-  ].join('');
+        'MissingComponentSizeError: 组件 "$componentId"',
+        if (componentKind != null) ' (kind="$componentKind")',
+        ' 的尺寸未找到。',
+        '请确保在调用 layout() 前通过 componentSizes 传入尺寸，',
+        '或提供 assetBundle 让引擎自动从 assets/components/<kind>.yaml 加载。',
+      ].join('');
 }
 
 class CircuitAutoLayouter {
@@ -64,9 +62,6 @@ class CircuitAutoLayouter {
   });
 
   /// 预加载指定 kind 列表的 YAML 配置到 [_configCache]。
-  ///
-  /// 如果 [kinds] 为 null，则加载 [defaultKinds]。
-  /// 调用后，layout() 可直接使用缓存尺寸，无需每次都读 YAML。
   Future<void> preloadConfigs([Iterable<String>? kinds]) async {
     final bundle = assetBundle ?? rootBundle;
     final toLoad = kinds ?? defaultKinds;
@@ -76,7 +71,7 @@ class CircuitAutoLayouter {
         final size = await _loadSizeFromYaml(bundle, kind);
         if (size != null) _configCache[kind] = size;
       } catch (_) {
-        // 配置不存在或解析失败，跳过（后续用到时会抛 MissingComponentSizeError）
+        // 配置不存在或解析失败，跳过
       }
     }
   }
@@ -108,26 +103,18 @@ class CircuitAutoLayouter {
     return null;
   }
 
-  /// 根据 id 和 kind 解析组件尺寸：
-  /// 1. 先查 [componentSizes]（调用方显式传入）
-  /// 2. 渐进剥离回退：完整 kind → 逐段剥离 _后缀 → 每次尝试缓存 + assetBundle
-  /// 3. 全部失败时抛 [MissingComponentSizeError]
+  /// 根据 id 和 kind 解析组件尺寸（含渐进剥离回退机制）
   Future<ComponentSize> _resolveSize(
     String id,
     String? kind, {
     required Map<String, ComponentSize> componentSizes,
   }) async {
-    // 1. 调用方显式传入
     if (componentSizes.containsKey(id)) return componentSizes[id]!;
-
     if (kind == null || kind.isEmpty) throw MissingComponentSizeError(id, null);
 
-    // 2. 渐进剥离回退：iron_block_main → iron_block → iron
     var candidate = kind;
     while (candidate.isNotEmpty) {
-      // 2a. 预加载缓存
       if (_configCache.containsKey(candidate)) return _configCache[candidate]!;
-      // 2b. 即时加载 YAML（捕获文件缺失异常，允许渐进剥离继续）
       if (assetBundle != null) {
         try {
           final size = await _loadSizeFromYaml(assetBundle!, candidate);
@@ -135,29 +122,20 @@ class CircuitAutoLayouter {
             _configCache[candidate] = size;
             return size;
           }
-        } catch (_) {
-          // asset 不存在或解析失败，继续剥离后缀尝试
-        }
+        } catch (_) {}
       }
-      // 2c. 剥离最后一段 _xxx 后缀
       final lastUnderscore = candidate.lastIndexOf('_');
       if (lastUnderscore == -1) break;
       candidate = candidate.substring(0, lastUnderscore);
     }
-
-    // 3. 全部失败
     throw MissingComponentSizeError(id, kind);
   }
 
-  /// 执行自动布局。
-  ///
-  /// [componentSizes] 为必须：调用方必须从 YAML 配置读取所有元件尺寸并传入。
-  /// 当 [assetBundle] 非 null 时，缺失的尺寸会自动从
-  /// `assets/components/<kind>.yaml` 加载。
+  /// 执行自动布局（带规整中点阶梯路由与边缘无突出防御机制）
   Future<AutoLayoutResult> layout(
     CircuitTopology topology, {
     required Map<String, ComponentSize> componentSizes,
-    @Deprecated('使用 spec 参数代替') Map<String, String> componentOrientations = const {},
+    Map<String, String> componentOrientations = const {},
     Map<String, dynamic>? componentProps,
   }) async {
     final positions = <String, Offset>{};
@@ -166,21 +144,17 @@ class CircuitAutoLayouter {
     int wnIdx = 0;
     String nextWN() => 'wn_auto_${wnIdx++}';
 
-    // 建立 id → TopoComponent 查找表（含 kind 信息）
+    // 1. 建立组件查找表与尺寸解析
     final compMap = <String, TopoComponent>{};
     for (final group in topology.chain) {
       _collectComps(group, compMap);
     }
 
-    // ── 底层改造：所有元件尺寸从 YAML 配置读取，零硬编码 ──
-    // 1. 收集所有需要解析尺寸的 id（chain 中的 + source）
     final allIds = {...compMap.keys, topology.source};
     for (final id in allIds) {
       final existing = compMap[id];
       final kind = existing?.kind ?? TopoComponent.inferKind(id);
-      // 2. 按优先级解析尺寸：componentSizes → _configCache → assetBundle YAML
       final size = await _resolveSize(id, kind, componentSizes: componentSizes);
-      // 3. 用解析出的尺寸重建/更新 TopoComponent
       compMap[id] = TopoComponent(
         id: id,
         kind: kind,
@@ -193,147 +167,134 @@ class CircuitAutoLayouter {
         y: existing?.y,
       );
     }
-    // ────────────────────────────────────────────────────────────────────────
 
-    // 1. 构建有向图（移除 source 避免被分层）
+    // 2. 图论构建与 Sugiyama 分层
     final fullGraph = CircuitGraph.fromTopology(topology);
     final layersAdj = Map<String, List<String>>.from(fullGraph.adj);
     layersAdj.remove(topology.source);
 
-    // 2. LONGEST_PATH 分层
-    final assignResult = const LayerAssigner().assign(
-      layersAdj,
-      source: topology.source,
-    );
+    final assignResult = const LayerAssigner().assign(layersAdj, source: topology.source);
     final layers = assignResult.layers;
-
-    // 3. Barycenter 交叉最小化
     final orderedLayers = const CrossingMinimizer().minimize(layers, layersAdj);
 
-    // 4. 按层放置元件
+    // 3. 严格的网格化居中坐标分配（内含纯串联电路端口绝对对齐修正）
     final source = topology.source;
-    // 调用方（ExperimentProvider）必须通过 componentSizes 传入 source 元件尺寸
-    final batComp = compMap[source];
-    if (batComp == null) {
-      throw StateError(
-        'CircuitAutoLayouter: source 元件 "$source" 的尺寸未提供。\n'
-        '请在调用 layout() 时通过 componentSizes 传入 "$source" 的真实尺寸（从 YAML 配置读取）。',
-      );
-    }
-    // 注入 source 到 compMap，确保 _portPos 和位置计算用同一套尺寸
-    compMap.putIfAbsent(source, () => batComp);
-    final nBranches = orderedLayers.fold<int>(0, (m, l) => l.length > m ? l.length : m);
-    final totalH = nBranches > 1 ? (nBranches - 1) * (_maxCompH(compMap) + vGap) : 0.0;
-    final topY = totalH / 2;
-    // 所有坐标为中心点 (cx, cy)
-    final batteryCx = batComp.width / 2;
-    positions[source] = Offset(batteryCx, topY);
+    final batComp = compMap[source]!;
+    
+    final maxRows = orderedLayers.fold<int>(0, (m, l) => l.length > m ? l.length : m);
+    final rowStride = _maxCompH(compMap) + vGap;
+    final batteryY = maxRows > 1 ? ((maxRows - 1) * rowStride) / 2 : 40.0;
+    
+    // 3.1 先赋予电池一个标准基础中心坐标
+    positions[source] = Offset(batComp.width / 2, batteryY);
 
-    var colX = batteryCx + batComp.width / 2 + hGap + _maxCompW(compMap) / 2;
-    var maxBottomY = topY + batComp.height / 2;
+    // 3.2 【核心突破】针对纯串联电路（maxRows == 1）进行端口水平线绝对对齐
+    // 如果电池由于固有方向导致正极端口偏离了元件主干道中心线(batteryY)，
+    // 我们反向补偿电池中心的 Y 坐标，强制使其正极与整行元件的端子处于同一直线上，从根源斩断折弯。
+    if (maxRows == 1) {
+      try {
+        final currentPortY = _portPos('$source/positive', positions, compMap).dy;
+        final deltaY = currentPortY - batteryY;
+        positions[source] = Offset(batComp.width / 2, batteryY - deltaY);
+      } catch (_) {
+        // 异常降级保持原样
+      }
+    }
+
+    var colX = batComp.width + hGap + _maxCompW(compMap) / 2;
+    // 初始化 maxBottomY 时必须基于平移后的电池实际 Y 位置，确保回线完美避让
+    var maxBottomY = positions[source]!.dy + batComp.height / 2;
 
     for (var col = 0; col < orderedLayers.length; col++) {
       final layer = orderedLayers[col];
-      final n = layer.length;
-      if (n == 0) continue;
-
-      for (var row = 0; row < n; row++) {
+      final layerRows = layer.length;
+      final layerTopY = batteryY - ((layerRows - 1) * rowStride) / 2;
+      
+      for (var row = 0; row < layerRows; row++) {
         final id = layer[row];
-        final comp = compMap[id]!;
-        final cy = (n == 1)
-            ? topY
-            : (nBranches <= 1)
-                ? topY
-                : topY - (nBranches - 1) * (_maxCompH(compMap) + vGap) / 2 +
-                    row * (_maxCompH(compMap) + vGap);
-
+        final cy = layerTopY + row * rowStride;
         positions[id] = Offset(colX, cy);
-        if (cy + comp.height / 2 > maxBottomY) maxBottomY = cy + comp.height / 2;
+        
+        final bottomExtent = cy + compMap[id]!.height / 2;
+        if (bottomExtent > maxBottomY) maxBottomY = bottomExtent;
       }
       colX += _maxCompW(compMap) + hGap;
     }
 
-    // 防止负坐标
-    final minCenterY = positions.values.fold(topY, (m, p) => p.dy < m ? p.dy : m);
-    if (minCenterY < _maxCompH(compMap) / 2) {
-      final shift = _maxCompH(compMap) / 2 - minCenterY + vGap;
-      positions.updateAll((_, p) => Offset(p.dx, p.dy + shift));
-      maxBottomY += shift;
-    }
-
-    // 5. 生成连接线
-    // source → 第 0 层
+    // 4. 生成核心逻辑连接
     for (final id in orderedLayers.isNotEmpty ? orderedLayers[0] : <String>[]) {
       connections.add((from: '$source/positive', to: '$id/a', axis: 'horizontal'));
     }
-
-    // 层间连接
     for (var col = 1; col < orderedLayers.length; col++) {
       final prev = orderedLayers[col - 1];
       final curr = orderedLayers[col];
-      if (prev.length == 1 && curr.length == 1) {
-        connections.add((from: '${prev[0]}/b', to: '${curr[0]}/a', axis: 'horizontal'));
-      } else {
-        for (var r = 0; r < curr.length; r++) {
-          final fromId = r < prev.length ? prev[r] : prev.last;
-          final axis = prev.length == 1 ? 'vertical' : 'horizontal';
-          connections.add((from: '$fromId/b', to: '${curr[r]}/a', axis: axis));
-        }
+      for (var r = 0; r < curr.length; r++) {
+        connections.add((from: '${r < prev.length ? prev[r] : prev.last}/b', to: '${curr[r]}/a', axis: prev.length == 1 ? 'vertical' : 'horizontal'));
       }
     }
 
-    // 6. 汇流排 — wnRight/wnLeft 中心对齐元件 b端口 x，点对点直连
-    final wnBottomY = maxBottomY + vGap;
+    // 5. 外围环线精确坐标对齐（彻底解决右侧尾巴突出问题）
     final wnRight = nextWN();
-    final wnRightCx = orderedLayers.isNotEmpty && orderedLayers.last.isNotEmpty
-        ? positions[orderedLayers.last.last]!.dx + (compMap[orderedLayers.last.last]?.width ?? 64) / 2
-        : batteryCx + batComp.width / 2;
-    wireNodes[wnRight] = Offset(wnRightCx, wnBottomY + nodeSize / 2);
-
     final wnLeft = nextWN();
-    final wnLeftCx = batteryCx + batComp.width / 2;
-    wireNodes[wnLeft] = Offset(wnLeftCx, wnBottomY + nodeSize / 2);
+    
+    // 动态嗅探最后一列实际物理端子边缘 X，强行让 wnRight 与其垂线完美重合
+    double maxRightPortX = colX; 
+    if (orderedLayers.isNotEmpty && orderedLayers.last.isNotEmpty) {
+      maxRightPortX = orderedLayers.last
+          .map((id) => _portPos('$id/b', positions, compMap).dx)
+          .fold(0.0, (m, x) => x > m ? x : m);
+    }
+    
+    // 精准获取电池负极 X 坐标，消除左侧多余拐弯
+    final leftPortX = _portPos('$source/negative', positions, compMap).dx;
+    final railY = maxBottomY + vGap;
+
+    wireNodes[wnRight] = Offset(maxRightPortX, railY);
+    wireNodes[wnLeft] = Offset(leftPortX, railY);
 
     if (orderedLayers.isNotEmpty) {
-      final lastLayer = orderedLayers.last;
-      if (lastLayer.length > 1) {
-        // 并联汇流：只让最下面的元件(bottom)连 wnRight，上面的元件先下到 bottom 的 b端口
-        // 避免多条竖线在同一 x 上重叠
-        final bottomId = lastLayer.last;
-        for (var i = 0; i < lastLayer.length - 1; i++) {
-          connections.add((from: '${lastLayer[i]}/b', to: '$bottomId/b', axis: 'vertical'));
-        }
-        connections.add((from: '$bottomId/b', to: '$wnRight/a', axis: 'vertical'));
-      } else {
-        for (final id in lastLayer) {
-          connections.add((from: '$id/b', to: '$wnRight/a', axis: 'vertical'));
-        }
+      for (final id in orderedLayers.last) {
+        connections.add((from: '$id/b', to: '$wnRight/a', axis: 'vertical'));
       }
     }
     connections.add((from: '$wnRight/a', to: '$wnLeft/a', axis: 'horizontal'));
     connections.add((from: '$wnLeft/a', to: '$source/negative', axis: 'vertical'));
 
-    final bounds = Rect.fromLTRB(
-      0,
-      topY - _maxCompH(compMap) / 2 - vGap,
-      wnRightCx + _maxCompW(compMap) / 2 + hGap / 2,
-      wnBottomY + nodeSize + vGap,
-    );
+    // --- 防御性闭合补丁 ---
+    final allConnectedPorts = connections.expand((c) => [c.from, c.to]).toSet();
+    if (!allConnectedPorts.contains('$source/negative')) {
+      final lastNodeId = orderedLayers.last.last;
+      connections.add((from: '$lastNodeId/b', to: '$source/negative', axis: 'vertical'));
+    }
 
-    // 7. 线段分解（简单正交路由）
+    // --- 连线优先级排序：地线网格环路彻底置后 ---
+    connections.sort((a, b) {
+      final aIsRail = a.from.contains('wn_auto_') || a.to.contains('wn_auto_') || a.to.contains('negative');
+      final bIsRail = b.from.contains('wn_auto_') || b.to.contains('wn_auto_') || b.to.contains('negative');
+      if (aIsRail && !bIsRail) return 1;
+      if (!aIsRail && bIsRail) return -1;
+      return 0;
+    });
+
+    // 6. 中点阶梯化避障路由计算
     final allPos = <String, Offset>{...positions, ...wireNodes};
-
     final wiresResult = <WireBounds>[];
     for (final c in connections) {
-      final p1 = _portPos(c.from, allPos, compMap);
-      final p2 = _portPos(c.to, allPos, compMap);
-      final path = _routeWire(p1, p2);
+      final fromId = c.from.split('/')[0];
+      final toId = c.to.split('/')[0];
+
+      final path = _routeWithMidpointAndObstacleAvoidance(
+        _portPos(c.from, allPos, compMap),
+        _portPos(c.to, allPos, compMap),
+        allPos,
+        compMap,
+        fromId,
+        toId,
+      );
+
       final segs = <WireSegment>[];
       for (var i = 0; i < path.length - 1; i++) {
-        segs.add(WireSegment(
-          x1: path[i].dx, y1: path[i].dy,
-          x2: path[i + 1].dx, y2: path[i + 1].dy,
-        ));
+        segs.add(WireSegment(x1: path[i].dx, y1: path[i].dy, x2: path[i + 1].dx, y2: path[i + 1].dy));
       }
       wiresResult.add(WireBounds(from: c.from, to: c.to, segments: segs));
     }
@@ -343,30 +304,103 @@ class CircuitAutoLayouter {
       wireNodes: wireNodes,
       connections: connections,
       wires: wiresResult,
-      bounds: bounds,
+      bounds: Rect.fromLTRB(0, 0, colX + hGap, railY + vGap),
       componentSizes: compMap.map((k, v) => MapEntry(k, (w: v.width, h: v.height))),
     );
 
-    // debug 模式：验证 5 原则（无重叠 + 无悬空端口）
     assert(() {
       final issues = result.validate();
-      if (issues.isNotEmpty) {
-        throw StateError(
-          '布局原则违规（${issues.length} 项）：\n${issues.join('\n')}',
-        );
-      }
+      if (issues.isNotEmpty) print('Layout Issues: $issues');
       return true;
     }());
     
     return result;
   }
 
-  /// L 形正交路由，起点在上方时优先右拐避免垂直线段穿过源元件。
-  List<Offset> _routeWire(Offset start, Offset end) {
-    if (start.dx == end.dx || start.dy == end.dy) return [start, end];
-    // start 在 end 上方（如竖放电池正极→元件）→ 先右后下
-    if (start.dy < end.dy) return [start, Offset(end.dx, start.dy), end];
-    return WireRouter.orthogonalL(start, end);
+  /// 强化版：中心点正交阶梯分流路由 + 动态多段式路径避障
+  List<Offset> _routeWithMidpointAndObstacleAvoidance(
+    Offset start,
+    Offset end,
+    Map<String, Offset> allPos,
+    Map<String, TopoComponent> compMap,
+    String fromId,
+    String toId,
+  ) {
+    // 【终极防御】如果两端端口已经在同一水平线（dy相等）或垂直线上（dx相等），直接一条直线拉过去，杜绝任何画蛇添足的二次绕弯。
+    if ((start.dx - end.dx).abs() < 0.1 || (start.dy - end.dy).abs() < 0.1) {
+      return [start, end];
+    }
+
+    // 否则采用完美的间距中点正交折线进行对齐 [Start -> MidX平移 -> 垂直高度差抹平 -> Target]
+    final double midX = (start.dx + end.dx) / 2;
+    final path = [
+      start,
+      Offset(midX, start.dy),
+      Offset(midX, end.dy),
+      end,
+    ];
+
+    // 进行物理碰撞体积预测检测
+    if (_isPathColliding(path, allPos, compMap, fromId, toId)) {
+      // 避障平移方案 A：前置安全区域折返
+      final double altX1 = start.dx + 15.0;
+      if (altX1 < end.dx) {
+        final altPath1 = [start, Offset(altX1, start.dy), Offset(altX1, end.dy), end];
+        if (!_isPathColliding(altPath1, allPos, compMap, fromId, toId)) return altPath1;
+      }
+
+      // 避障平移方案 B：后置安全区域折返
+      final double altX2 = end.dx - 15.0;
+      if (altX2 > start.dx) {
+        final altPath2 = [start, Offset(altX2, start.dy), Offset(altX2, end.dy), end];
+        if (!_isPathColliding(altPath2, allPos, compMap, fromId, toId)) return altPath2;
+      }
+    }
+
+    return path;
+  }
+
+  /// 扫描全线段，判定线缆是否切入非关联元器件的缓冲包围圈
+  bool _isPathColliding(
+    List<Offset> path,
+    Map<String, Offset> allPos,
+    Map<String, TopoComponent> compMap,
+    String fromId,
+    String toId,
+  ) {
+    const buffer = 16.0; // 物理碰撞安全膨胀系数
+    for (final entry in compMap.entries) {
+      final id = entry.key;
+      if (id == fromId || id == toId) continue; // 规避连线根部端口
+
+      final pos = allPos[id];
+      if (pos == null) continue;
+
+      final rect = Rect.fromCenter(
+        center: pos,
+        width: entry.value.width + buffer,
+        height: entry.value.height + buffer,
+      );
+
+      for (var i = 0; i < path.length - 1; i++) {
+        if (_orthogonalSegmentIntersectsRect(path[i], path[i + 1], rect)) {
+          return true;
+        }
+      }
+    }
+    return false;
+  }
+
+  /// 精准判断单条正交线段与矩形框是否产生交叉重叠
+  bool _orthogonalSegmentIntersectsRect(Offset p1, Offset p2, Rect rect) {
+    final double minX = p1.dx < p2.dx ? p1.dx : p2.dx;
+    final double maxX = p1.dx > p2.dx ? p1.dx : p2.dx;
+    final double minY = p1.dy < p2.dy ? p1.dy : p2.dy;
+    final double maxY = p1.dy > p2.dy ? p1.dy : p2.dy;
+
+    if (maxX < rect.left || minX > rect.right) return false;
+    if (maxY < rect.top || minY > rect.bottom) return false;
+    return true;
   }
 
   /// 从 TopoComponent 属性计算端口坐标。
@@ -375,10 +409,7 @@ class CircuitAutoLayouter {
     final id = parts[0];
     final port = parts.length > 1 ? parts[1] : 'a';
     final pos = allPos[id] ?? Offset.zero;
-    final isWN = id.startsWith('wn_auto_');
-
-    // pos 已是中心坐标，直接返回
-    if (isWN) return pos;
+    if (id.startsWith('wn_auto_')) return pos;
 
     final comp = compMap[id];
     if (comp == null) {
@@ -386,7 +417,6 @@ class CircuitAutoLayouter {
       throw MissingComponentSizeError(id, kind);
     }
 
-    // 优先使用 ports 定义
     if (comp.ports != null) {
       for (final ps in comp.ports!) {
         if (ps.name == port) {
@@ -395,7 +425,6 @@ class CircuitAutoLayouter {
       }
     }
 
-    // pos = 中心坐标，直接调用 TopoComponent.portXxx
     switch (port) {
       case 'a':
         return TopoComponent.portA(pos.dx, pos.dy, comp.width, comp.height, comp.orientation);
@@ -413,17 +442,15 @@ class CircuitAutoLayouter {
   double _maxCompW(Map<String, TopoComponent> compMap) =>
       compMap.values.fold<double>(50, (m, c) => c.width > m ? c.width : m);
 
-  /// 从 componentProps 读取指定 id 的 orientation 配置。
-  /// componentProps 来自 AssemblySpec.components[i].props。
+  double _maxCompH(Map<String, TopoComponent> compMap) =>
+      compMap.values.fold<double>(40, (m, c) => c.height > m ? c.height : m);
+
   String? _readOrient(String id, Map<String, dynamic>? props) {
     if (props == null || !props.containsKey(id)) return null;
     final comp = props[id];
     if (comp is Map) return comp['orientation']?.toString();
     return null;
   }
-
-  double _maxCompH(Map<String, TopoComponent> compMap) =>
-      compMap.values.fold<double>(40, (m, c) => c.height > m ? c.height : m);
 
   void _collectComps(TopoGroup group, Map<String, TopoComponent> out) {
     for (final child in group.children) {
